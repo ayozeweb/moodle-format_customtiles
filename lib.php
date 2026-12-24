@@ -27,6 +27,7 @@ defined('MOODLE_INTERNAL') || die();
 require_once($CFG->dirroot . '/course/format/lib.php');
 
 use core\lang_string;
+use format_customtiles\form\preview_choice;
 use format_customtiles\local\layouts;
 use format_customtiles\local\section_style;
 use format_customtiles\local\skin;
@@ -247,8 +248,8 @@ class format_customtiles extends core_courseformat\base {
                     'label' => new lang_string('layout', 'format_customtiles'),
                     'help' => 'layout',
                     'help_component' => 'format_customtiles',
-                    'element_type' => 'select',
-                    'element_attributes' => [$layoutoptions],
+                    'element_type' => preview_choice::TYPE,
+                    'element_attributes' => ['layout'],
                 ],
                 'layoutmobile' => [
                     'label' => new lang_string('layoutmobile', 'format_customtiles'),
@@ -261,8 +262,8 @@ class format_customtiles extends core_courseformat\base {
                     'label' => new lang_string('skin', 'format_customtiles'),
                     'help' => 'skin',
                     'help_component' => 'format_customtiles',
-                    'element_type' => 'select',
-                    'element_attributes' => [skin::get_options()],
+                    'element_type' => preview_choice::TYPE,
+                    'element_attributes' => ['skin'],
                 ],
                 'basecolor' => [
                     'label' => new lang_string('basecolor', 'format_customtiles'),
@@ -440,6 +441,7 @@ class format_customtiles extends core_courseformat\base {
      */
     public function create_edit_form_elements(&$mform, $forsection = false) {
         global $COURSE;
+        preview_choice::register();
         $elements = parent::create_edit_form_elements($mform, $forsection);
         if ($forsection) {
             $elements = array_merge($elements, $this->add_section_cover_elements($mform));

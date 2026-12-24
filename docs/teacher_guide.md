@@ -14,9 +14,9 @@ TMS/369/2019, Annex IV) out of the box.
 
 | Setting | What it does |
 |---|---|
-| **Course layout** | How sections are shown: Tiles, Large cards, Path, Carousel, Bento or Compact list. |
+| **Course layout** | How sections are shown: Tiles, Large cards, Path, Carousel, Bento or Compact list. Each one is a card with a drawing. |
 | **Layout on mobile** | A different layout for small screens only (for example cards on a computer, carousel on a phone). |
-| **Visual theme** | Light, Dark, Corporate, Vibrant, Minimal, High contrast, or those added by the administrator. All meet WCAG AA contrast. When the site has dark mode enabled and the student chooses it, "Light" is shown as "Dark". |
+| **Visual theme** | Chosen from cards that show its colours, corners and typeface: Light, Dark, Corporate, Vibrant, Minimal, High contrast, or those added by the administrator. All meet WCAG AA contrast. When the site has dark mode enabled and the student chooses it, "Light" is shown as "Dark". |
 | **Accent colour** | Optional. A readable palette is generated from it; a colour without enough contrast is adjusted. |
 | **Show institutional strip** | Logos (funding bodies…) uploaded by the administrator, at the foot of the course. |
 | **Repeat the course name in the header** | Only if your theme does not already show the course name as the page title. |

@@ -1,0 +1,52 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template format_customtiles/local/preview_choice
+
+    Form element: radio buttons on cards with a thumbnail, for the course layout or the visual theme.
+
+    Example context (json):
+    {
+        "id": "id_layout", "elementname": "layout", "label": "Course layout",
+        "choices": [
+            {
+                "id": "id_layout_tiles", "value": "tiles", "name": "Tiles", "checked": true,
+                "description": "Grid of sections.", "layout": {"istiles": true}
+            },
+            {
+                "id": "id_layout_dark", "value": "dark", "name": "Dark", "checked": false,
+                "description": "Light text on a dark background.", "skin": {"tokens": "--fct-bg:#0b1220"}
+            }
+        ]
+    }
+}}
+<fieldset class="fct-choice" id="{{id}}">
+    <legend class="visually-hidden">{{label}}</legend>
+    <div class="fct-choice__grid">
+        {{#choices}}
+        <div class="fct-choice__card">
+            {{#layout}}{{> format_customtiles/local/layout_thumb }}{{/layout}}
+            {{#skin}}{{> format_customtiles/local/skin_thumb }}{{/skin}}
+            <div class="fct-choice__head">
+                <input type="radio" class="fct-choice__radio" name="{{elementname}}" id="{{id}}" value="{{value}}" aria-describedby="{{id}}_desc"{{#checked}} checked{{/checked}}>
+                <label class="fct-choice__name" for="{{id}}">{{name}}</label>
+            </div>
+            <p class="fct-choice__desc" id="{{id}}_desc">{{description}}</p>
+        </div>
+        {{/choices}}
+    </div>
+</fieldset>
