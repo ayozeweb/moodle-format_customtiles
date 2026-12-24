@@ -39,14 +39,15 @@
              alt="" width="480" height="300" loading="{{#eager}}eager{{/eager}}{{^eager}}lazy{{/eager}}"{{#priority}} fetchpriority="high"{{/priority}}
              decoding="async" style="object-position: {{focus}}">
     </picture>
-    <span class="fct-cover__badge">{{displaynum}}</span>
+    {{#displaynum}}<span class="fct-cover__badge">{{displaynum}}</span>{{/displaynum}}
 {{/hascover}}
 {{^hascover}}
     {{#hasicon}}
         <i class="fa-solid fa-{{icon}} fct-cover__icon"></i>
-        <span class="fct-cover__badge">{{displaynum}}</span>
+        {{#displaynum}}<span class="fct-cover__badge">{{displaynum}}</span>{{/displaynum}}
     {{/hasicon}}
     {{^hasicon}}
-        <span class="fct-cover__num">{{displaynum}}</span>
+        {{#displaynum}}<span class="fct-cover__num">{{displaynum}}</span>{{/displaynum}}
+        {{^displaynum}}<i class="fa-solid fa-circle-info fct-cover__icon"></i>{{/displaynum}}
     {{/hasicon}}
 {{/hascover}}

@@ -34,8 +34,9 @@
 .fct-item__title {
   margin: 0;
   font-family: var(--fct-font-heading);
-  font-size: 1rem;
+  font-size: 1.0625rem;
   font-weight: 700;
+  letter-spacing: -.01em;
   line-height: 1.3;
   overflow-wrap: anywhere;
 }
@@ -83,7 +84,18 @@
   font-size: .875rem;
 }
 
-.fct-item .fct-state {
+// State and count share the last line, always at the bottom of the item.
+.fct-item__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--fct-space-1) var(--fct-space-3);
+}
+
+// The bar (or the line, without progress) is pushed to the bottom, so neighbours line up.
+.fct-item :is(.fct-tile__body, .fct-card__body, .fct-slide__body) > .fct-progress,
+.fct-item :is(.fct-tile__body, .fct-card__body, .fct-slide__body) > .fct-item__foot:not(.fct-progress + *) {
   margin-block-start: auto;
 }
 

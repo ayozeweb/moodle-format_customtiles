@@ -102,7 +102,7 @@ class skin {
             'vibrant' => ['radius-s' => '.75rem', 'radius' => '1.5rem', 'radius-l' => '2rem', 'font' => self::FONT_INTER],
             'minimal' => [
                 'radius-s' => '.125rem', 'radius' => '.25rem', 'radius-l' => '.25rem', 'font' => self::FONT_INTER,
-                'shadow-1' => 'none', 'shadow-2' => '0 0 0 1px var(--fct-border)',
+                'shadow-1' => '0 0 0 1px var(--fct-line)', 'shadow-2' => '0 0 0 1px var(--fct-border)',
             ],
             'highcontrast' => [
                 'radius-s' => '.25rem', 'radius' => '.25rem', 'radius-l' => '.25rem',

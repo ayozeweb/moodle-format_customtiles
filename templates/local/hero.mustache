@@ -40,9 +40,11 @@
 }}
 <div class="fct-herowrap">
 <header class="fct-hero{{#hasimage}} fct-hero--image{{/hasimage}}" aria-label="{{#str}} coursecontext, format_customtiles {{/str}}">
-    <div class="fct-hero__media" aria-hidden="true">
-        {{#hasimage}}<img src="{{image}}" alt="" width="1200" height="675" decoding="async" fetchpriority="high">{{/hasimage}}
-    </div>
+    {{#hasimage}}
+        <div class="fct-hero__media" aria-hidden="true">
+            <img src="{{image}}" alt="" width="1200" height="675" decoding="async" fetchpriority="high">
+        </div>
+    {{/hasimage}}
     <div class="fct-hero__body">
         {{#showtitle}}<h2 class="fct-hero__title">{{{title}}}</h2>{{/showtitle}}
         {{#summary}}<p class="fct-hero__summary">{{summary}}</p>{{/summary}}
@@ -55,18 +57,18 @@
         {{/haspills}}
         <div class="fct-hero__actions">
             {{#hasprogress}}
-                <div class="fct-ring" role="img" aria-label="{{#str}} overallprogress, format_customtiles {{/str}}: {{percent}}%. {{progresslabel}}">
-                    <svg viewBox="0 0 36 36" aria-hidden="true" focusable="false">
-                        <circle class="fct-ring__track" cx="18" cy="18" r="15.9155"></circle>
-                        <circle class="fct-ring__value" cx="18" cy="18" r="15.9155"
-                                stroke-dasharray="100" stroke-dashoffset="{{ringoffset}}"></circle>
-                    </svg>
-                    <span class="fct-ring__text" aria-hidden="true">{{percent}}%</span>
+                <div class="fct-hero__progress">
+                    <div class="fct-ring" role="img" aria-label="{{#str}} overallprogress, format_customtiles {{/str}}: {{percent}}%. {{progresslabel}}">
+                        <svg viewBox="0 0 36 36" aria-hidden="true" focusable="false">
+                            <circle class="fct-ring__track" cx="18" cy="18" r="15.9155"></circle>
+                            <circle class="fct-ring__value" cx="18" cy="18" r="15.9155"
+                                    stroke-dasharray="100" stroke-dashoffset="{{ringoffset}}"></circle>
+                        </svg>
+                        <span class="fct-ring__text" aria-hidden="true">{{percent}}%</span>
+                    </div>
+                    <p class="fct-hero__done" aria-hidden="true">{{progresslabel}}</p>
                 </div>
             {{/hasprogress}}
-            <a class="fct-btn fct-btn--secondary" href="{{mapurl}}" data-action="fct-map" data-contextid="{{contextid}}">
-                <span class="fct-btn__label"><i class="fa-solid fa-sitemap" aria-hidden="true"></i> {{#str}} coursemap, format_customtiles {{/str}}</span>
-            </a>
             {{#continue}}
                 <a class="fct-btn fct-btn--primary" href="{{url}}">
                     <span class="fct-btn__label">{{continuelabel}}</span>
@@ -74,6 +76,10 @@
                     <i class="fa-solid fa-arrow-right fct-btn__icon" aria-hidden="true"></i>
                 </a>
             {{/continue}}
+            <a class="fct-btn fct-btn--secondary fct-hero__map" href="{{mapurl}}" data-action="fct-map" data-contextid="{{contextid}}">
+                <i class="fa-solid fa-sitemap" aria-hidden="true"></i>
+                <span class="fct-hero__maplabel">{{#str}} coursemap, format_customtiles {{/str}}</span>
+            </a>
         </div>
     </div>
 </header>

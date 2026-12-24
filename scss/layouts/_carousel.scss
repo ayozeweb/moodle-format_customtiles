@@ -49,7 +49,7 @@
   background: var(--fct-surface);
   box-shadow: var(--fct-shadow-2);
   overflow: hidden;
-  min-block-size: min(70vh, 32rem);
+  min-block-size: min(60vh, 28rem);
 
   &--locked {
     background: var(--fct-surface2);
@@ -64,19 +64,6 @@
   display: grid;
   place-items: center;
   aspect-ratio: 16 / 9;
-  background: linear-gradient(135deg, var(--fct-primary), color-mix(in srgb, var(--fct-primary) 40%, var(--fct-accent)));
-  color: var(--fct-onprimary);
-
-  .fct-slide--locked & {
-    background: var(--fct-surface2);
-    color: var(--fct-muted);
-  }
-}
-
-.fct-slide__num {
-  font-size: 3rem;
-  font-weight: 800;
-  line-height: 1;
 }
 
 .fct-slide__body {
@@ -127,17 +114,17 @@
     content: "";
     position: absolute;
     inset: 50% auto auto 50%;
-    inline-size: .75rem;
-    block-size: .75rem;
-    border-radius: 50%;
+    inline-size: .5rem;
+    block-size: .5rem;
+    border-radius: 999px;
     background: var(--fct-border);
     transform: translate(-50%, -50%);
-    transition: transform var(--fct-dur) var(--fct-ease), background var(--fct-dur) var(--fct-ease);
+    transition: inline-size var(--fct-dur) var(--fct-ease), background var(--fct-dur) var(--fct-ease);
   }
 
   &[aria-current="true"]::before {
     background: var(--fct-primary);
-    transform: translate(-50%, -50%) scale(1.4);
+    inline-size: 1.5rem;
   }
 }
 

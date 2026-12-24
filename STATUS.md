@@ -41,7 +41,12 @@ Plan de mejora: fases 0, 1, 2, 4, 5, 6 y 7 hechas (0.8.0; la app verificada en e
 
 - **Plan de mejora, Fase 2 (0.9.0) — selector de diseño y tema con miniaturas**: en los ajustes del curso, tarjetas con miniatura, nombre y descripción en lugar de dos desplegables (`classes/form/preview_choice.php`, `templates/local/preview_choice.mustache`, `layout_thumb`, `skin_thumb`, `scss/components/_choice.scss`). Incluye los temas del administrador. 6 tests PHPUnit nuevos (80 en total) y 2 escenarios Behat. Comprobado con Playwright a 360, 768 y 1280 px: sin scroll horizontal, tarjetas de 151 px o más, flechas y tabulador, nombre y descripción de cada opción en el árbol de accesibilidad y axe sin violaciones en el bloque «Formato de curso». Falta probarlo con un lector de pantalla real.
 
+- **0.9.0 — revisión visual con criterios actuales**: capturados todos los diseños con un curso realista y retocados cabecera, tarjetas, itinerario, carrusel, bento, lista y página de sección (detalle en `CHANGES.md`). En la portada de prueba a 360 px las secciones empiezan unos 160 px más arriba (693 px frente a 855). axe sin violaciones y sin scroll horizontal en los 6 diseños y los 6 temas a 360, 768 y 1280 px. Un test nuevo comprueba el contraste del texto sobre los tintes en todos los temas.
+
 ## Decisiones
+- **«General» vacía no se pinta** en la portada ni cuenta como sección anterior; sigue en el índice del core, en el mapa y en edición.
+- **Portadas suaves por defecto**: los degradados intensos quedan para las secciones con color propio, que es una elección del docente.
+- **Sin librerías ni tipografías nuevas**: el cambio es CSS sobre los tokens existentes, así que los temas del administrador lo heredan.
 - **Selector con botones de radio nativos y sin JavaScript**: el teclado y el lector de pantalla los resuelve el navegador, y el valor enviado es el mismo que el del desplegable, así que no cambia nada en base de datos ni en copias de seguridad.
 - **El elemento del selector se presenta como «static» ante el core**: Moodle solo busca plantillas de elementos en `core_form`; así se reutiliza su envoltorio (etiqueta y ayuda) sin sobrescribir el renderer.
 - **«Diseño en móvil» sigue siendo un desplegable**: el plan pedía sustituir dos; un tercer juego de tarjetas alargaría mucho el formulario en el móvil, y sus opciones ya se ven dibujadas justo encima.

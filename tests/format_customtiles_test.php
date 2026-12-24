@@ -81,7 +81,8 @@ final class format_customtiles_test extends \advanced_testcase {
         $this->assertTrue($data->variants[0]['iscards']);
         $this->assertTrue($data->variants[1]['iscarousel']);
         $this->assertTrue($data->hascarousel);
-        $this->assertSame(3, $data->tilecount);
+        // The general section is empty, so only the two sections are drawn.
+        $this->assertSame(2, $data->tilecount);
     }
 
     /**
