@@ -15,10 +15,10 @@
 
 // Linear progress bar (value in --fct-pct).
 .fct-progress {
-  block-size: .5rem;
+  flex: none;
+  block-size: .375rem;
   border-radius: 999px;
-  background: var(--fct-surface2);
-  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fct-border) 40%, transparent);
+  background: color-mix(in srgb, var(--fct-border) 28%, transparent);
   overflow: hidden;
 }
 
@@ -29,4 +29,9 @@
   border-radius: inherit;
   background: var(--fct-primary);
   transition: inline-size calc(var(--fct-dur) * 3) var(--fct-ease);
+}
+
+// A finished section turns green, like its state.
+:is(.fct-tile--completed, .fct-card--completed, .fct-slide--completed, .fct-step--completed, .fct-row--completed) .fct-progress__bar {
+  background: var(--fct-success);
 }

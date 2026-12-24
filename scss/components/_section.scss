@@ -57,6 +57,27 @@
     color: var(--fct-text);
   }
 
+  // "Done" is a quiet confirmation, not another button to press; what is pending keeps its outline.
+  .activity-item .btn {
+    border-radius: 999px;
+    background: var(--fct-surface);
+  }
+
+  .activity-item .btn-subtle-success {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--fct-success) 5%, var(--fct-surface));
+    color: var(--fct-success);
+  }
+
+  // On phones the core gives the button a row of its own; "Done" fits beside the name.
+  @media (max-width: 35.99rem) {
+    .activity-grid:not(:has(.fct-catbadge)) .activity-completion:has(.btn-subtle-success) {
+      grid-area: actions;
+      inline-size: auto;
+      margin-block-start: 0;
+    }
+  }
+
   // The core separator above the chips row follows the theme instead of staying white on dark skins.
   .activity-item .activity-afterlink {
     border-color: color-mix(in srgb, var(--fct-border) 35%, transparent);
@@ -157,8 +178,6 @@
   display: grid;
   place-items: center;
   block-size: 4rem;
-  background: linear-gradient(135deg, var(--fct-primary), color-mix(in srgb, var(--fct-primary) 40%, var(--fct-accent)));
-  color: var(--fct-onprimary);
   overflow: hidden;
 }
 

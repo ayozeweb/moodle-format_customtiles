@@ -19,26 +19,26 @@
 }
 
 .fct-hero {
+  // Tint of the course colours behind the text: soft enough to keep AA (see skin_test).
+  --fct-tint-a: color-mix(in srgb, var(--fct-primary) 12%, var(--fct-surface));
+  --fct-tint-b: color-mix(in srgb, var(--fct-accent) 12%, var(--fct-surface));
+
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   margin-block: var(--fct-space-3) var(--fct-space-4);
-  background: var(--fct-surface);
+  background:
+    radial-gradient(110% 160% at 100% 0%, var(--fct-tint-b), transparent 65%),
+    linear-gradient(135deg, var(--fct-tint-a), var(--fct-surface) 75%),
+    var(--fct-surface);
   border-radius: var(--fct-radius-l);
-  box-shadow: var(--fct-shadow-2);
+  box-shadow: var(--fct-shadow-1);
   overflow: hidden;
 }
 
 .fct-hero__media {
   aspect-ratio: 16 / 7;
   inline-size: 100%;
-  max-block-size: 11rem;
-  --fct-glow: color-mix(in srgb, var(--fct-accent) 55%, transparent);
-  --fct-hero-end: color-mix(in srgb, var(--fct-primary) 45%, var(--fct-accent));
-
-  --fct-hero-glow: radial-gradient(120% 140% at 100% 0%, var(--fct-glow), transparent 60%);
-  --fct-hero-base: linear-gradient(135deg, var(--fct-primary), var(--fct-hero-end));
-
-  background: var(--fct-hero-glow), var(--fct-hero-base);
+  max-block-size: 9rem;
 
   img {
     display: block;
@@ -80,30 +80,41 @@
 .fct-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: var(--fct-space-2);
+  gap: var(--fct-space-1) var(--fct-space-3);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
+// Facts of the course: quiet text with an icon, so they do not compete with the buttons.
 .fct-pill {
   display: inline-flex;
   align-items: center;
   gap: .4rem;
-  padding: .25rem .75rem;
-  border-radius: 999px;
-  background: var(--fct-surface2);
-  color: var(--fct-text);
+  color: var(--fct-muted);
   font-size: .875rem;
   line-height: 1.5;
+}
+
+.fct-hero__progress {
+  display: flex;
+  align-items: center;
+  gap: var(--fct-space-3);
+  flex: 1 1 100%;
+}
+
+.fct-hero__done {
+  margin: 0;
+  color: var(--fct-text);
+  font-weight: 600;
 }
 
 // Progress ring.
 .fct-ring {
   position: relative;
   flex: none;
-  inline-size: 4.5rem;
-  block-size: 4.5rem;
+  inline-size: 4rem;
+  block-size: 4rem;
 
   svg {
     display: block;
@@ -119,7 +130,7 @@
 }
 
 .fct-ring__track {
-  stroke: var(--fct-surface2);
+  stroke: color-mix(in srgb, var(--fct-border) 30%, transparent);
 }
 
 .fct-ring__value {
@@ -155,7 +166,7 @@
 }
 
 .fct-btn--primary {
-  flex: 1 1 14rem;
+  flex: 1 1 12rem;
   background: var(--fct-primary);
   color: var(--fct-onprimary);
   box-shadow: var(--fct-shadow-1);
@@ -190,8 +201,31 @@
   grid-row: 1 / span 2;
 }
 
+// On phones the course map is an icon next to the main button; its name stays for assistive technology.
+.fct-hero__map {
+  gap: .5rem;
+  min-inline-size: 3.5rem;
+}
+
+@container fct-hero (max-width: 29.99rem) {
+  .fct-hero__maplabel {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@container fct-hero (min-width: 40rem) {
+  .fct-hero__progress {
+    flex: 0 1 auto;
+  }
+}
+
 @container fct-hero (min-width: 48rem) {
-  .fct-hero {
+  .fct-hero--image {
     grid-template-columns: minmax(0, 1fr) minmax(16rem, 38%);
   }
 
@@ -205,5 +239,9 @@
   .fct-hero__body {
     padding: var(--fct-space-4);
     align-content: center;
+  }
+
+  .fct-hero__summary {
+    font-size: 1.0625rem;
   }
 }

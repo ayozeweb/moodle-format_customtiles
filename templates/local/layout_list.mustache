@@ -34,7 +34,7 @@
 <ol class="fct-list" data-for="ct_list">
     {{#tiles}}
         <li class="fct-row fct-item fct-row--{{state}}{{#iscurrent}} fct-row--current{{/iscurrent}}" data-section-id="{{id}}">
-            <span class="fct-row__num" aria-hidden="true">{{displaynum}}</span>
+            <span class="fct-row__num" aria-hidden="true">{{#displaynum}}{{displaynum}}{{/displaynum}}{{^displaynum}}<i class="fa-solid fa-circle-info"></i>{{/displaynum}}</span>
             <div class="fct-row__main">
                 <h3 class="fct-item__title">
                     {{#locked}}<span class="fct-item__name">{{{name}}}</span>{{/locked}}

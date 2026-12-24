@@ -136,7 +136,7 @@ class content extends content_base {
                 }
             }
             if ($data->showtiles) {
-                $data->tiles = $model->get_sections();
+                $data->tiles = $model->get_listed_sections();
                 $data->hastiles = !empty($data->tiles);
                 $data->emptycourse = empty($data->tiles);
                 $data->tilecount = count($data->tiles);

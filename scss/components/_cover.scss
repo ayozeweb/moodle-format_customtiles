@@ -25,6 +25,46 @@
   overflow: hidden;
 }
 
+// Without an image or a colour of its own, a cover is a soft tint of the course colours.
+.fct-tile__cover,
+.fct-card__cover,
+.fct-slide__cover,
+.fct-sechead__cover {
+  --fct-glow: color-mix(in srgb, var(--fct-cover-b, var(--fct-accent)) 45%, var(--fct-surface));
+  --fct-from: color-mix(in srgb, var(--fct-cover-a, var(--fct-primary)) 30%, var(--fct-surface));
+  --fct-to: color-mix(in srgb, var(--fct-cover-a, var(--fct-primary)) 12%, var(--fct-surface));
+
+  background:
+    radial-gradient(75% 130% at 100% 0%, var(--fct-glow), transparent 70%),
+    linear-gradient(135deg, var(--fct-from), var(--fct-to));
+  color: var(--fct-text);
+}
+
+.fct-item:nth-child(3n + 2) {
+  --fct-cover-a: var(--fct-accent);
+  --fct-cover-b: var(--fct-primary);
+}
+
+.fct-item:nth-child(3n) {
+  --fct-cover-a: color-mix(in srgb, var(--fct-primary) 50%, var(--fct-accent));
+  --fct-cover-b: var(--fct-primary);
+}
+
+.fct-item:is(.fct-tile--locked, .fct-card--locked, .fct-slide--locked) :is(.fct-tile__cover, .fct-card__cover, .fct-slide__cover) {
+  background: color-mix(in srgb, var(--fct-border) 16%, var(--fct-surface));
+  color: var(--fct-muted);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .fct-item .fct-cover__img {
+    transition: transform .5s var(--fct-ease);
+  }
+
+  .fct-item:hover .fct-cover__img {
+    transform: scale(1.04);
+  }
+}
+
 .fct-cover__img {
   position: absolute;
   inset: 0;
@@ -34,8 +74,9 @@
 }
 
 .fct-cover__num {
-  font-size: 2rem;
-  font-weight: 800;
+  font-size: 2.5rem;
+  font-weight: 700;
+  letter-spacing: -.03em;
   line-height: 1;
 }
 

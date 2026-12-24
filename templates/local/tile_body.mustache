@@ -41,6 +41,8 @@
          aria-valuenow="{{percent}}" aria-label="{{progresslabel}}">
         <span class="fct-progress__bar" style="--fct-pct: {{percent}}%"></span>
     </div>
-    <p class="fct-item__meta">{{progresslabel}}</p>
 {{/hasprogress}}
-<p class="fct-state fct-state--{{state}}"><i class="fa-solid {{stateicon}}" aria-hidden="true"></i> <span>{{statelabel}}</span></p>
+<div class="fct-item__foot">
+    <p class="fct-state fct-state--{{state}}"><i class="fa-solid {{stateicon}}" aria-hidden="true"></i> <span>{{statelabel}}</span></p>
+    {{#hasprogress}}<p class="fct-item__meta">{{progresslabel}}</p>{{/hasprogress}}
+</div>

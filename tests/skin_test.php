@@ -64,6 +64,25 @@ final class skin_test extends \advanced_testcase {
     }
 
     /**
+     * Text stays readable on the tints of the course colours: the header (12 %) and the covers without
+     * an image, where the number is large text (45 %).
+     */
+    public function test_tints_keep_contrast(): void {
+        foreach (skin::get_all() as $id => $tokens) {
+            foreach (['primary', 'accent'] as $colour) {
+                $tint = color::mix($tokens['surface'], $tokens[$colour], 0.12);
+                foreach (['text', 'muted'] as $fg) {
+                    $this->assertGreaterThanOrEqual(4.5, color::contrast($tokens[$fg], $tint), "Skin $id: $fg on $colour tint");
+                }
+                $cover = color::mix($tokens['surface'], $tokens[$colour], 0.45);
+                $this->assertGreaterThanOrEqual(3.0, color::contrast($tokens['text'], $cover), "Skin $id: number on $colour");
+            }
+            $done = color::mix($tokens['surface'], $tokens['success'], 0.05);
+            $this->assertGreaterThanOrEqual(4.5, color::contrast($tokens['success'], $done), "Skin $id: done button");
+        }
+    }
+
+    /**
      * The high contrast skin reaches AAA (7:1) for text.
      */
     public function test_highcontrast_is_aaa(): void {

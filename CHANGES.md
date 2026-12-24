@@ -10,7 +10,20 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
   themes defined by the administrator. The cards are native radio buttons, so they work with the keyboard, with
   screen readers and without JavaScript, and fit two per row at 360 px.
 
+### Changed
+- Visual refresh of the course page, in every layout and theme:
+  - Header: without a course image it is a soft tint of the course colours instead of an empty band; facts are quiet
+    text, and progress and "Continue" come together. On phones the course map is an icon beside the main button.
+  - Sections: hairline edges and lighter shadows, soft covers when there is no image or colour, and one last line
+    with the state and the count. A finished section has a green bar.
+  - Learning path: finished steps are shorter, so the step in progress stands out. Compact list: one surface with
+    lines between rows. Bento: lower covers and a larger featured section. Carousel: the current dot is a pill.
+  - Section page: "Done" is a quiet label beside the activity name on phones, not a full-width button.
+- The general section is not drawn on the course page while it is empty.
+
 ### Fixed
+- The main button said "Start the course" to students with completed activities but no remembered one.
+- The numbers of the learning path count the general section no more: they match the numbers of the other layouts.
 - A theme of the administrator whose id is made only of digits could not be chosen in the course settings.
 - When the stored theme or layout no longer exists, the settings show the default one, as the course page does.
 
