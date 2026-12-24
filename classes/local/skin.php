@@ -199,7 +199,8 @@ class skin {
             $options[$id] = get_string_manager()->string_exists('skin_' . $id, 'format_customtiles')
                 ? get_string('skin_' . $id, 'format_customtiles') : $id;
         }
-        return array_merge($options, self::get_custom_names());
+        // Not array_merge(): it would renumber a theme whose id is made of digits.
+        return array_replace($options, self::get_custom_names());
     }
 
     /**

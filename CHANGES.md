@@ -2,14 +2,22 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [0.9.0] - Unreleased
 
 ### Added
+- Course settings: the layout and the visual theme are chosen from cards with a thumbnail and a short description
+  instead of two drop-down menus. Each theme is drawn with its own colours, corners and typeface, including the
+  themes defined by the administrator. The cards are native radio buttons, so they work with the keyboard, with
+  screen readers and without JavaScript, and fit two per row at 360 px.
 - `docs/conformidad_sepe.md`: conformity matrix against Annex IV of Orden TMS/369/2019, with literal quotes from the BOE,
   tests and a prioritised list of gaps.
 
 ### Changed
 - README and teacher guides no longer say that the format meets Annex IV on its own.
+
+### Fixed
+- A theme of the administrator whose id is made only of digits could not be chosen in the course settings.
+- When the stored theme or layout no longer exists, the settings show the default one, as the course page does.
 
 ## [0.8.0] - 2026-12-24
 
