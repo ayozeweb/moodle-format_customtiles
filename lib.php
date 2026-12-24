@@ -411,6 +411,27 @@ class format_customtiles extends core_courseformat\base {
     }
 
     /**
+     * Duplicate a section with its cover image.
+     *
+     * The core copies the options (with the name of the cover), but it does not know the plugin's files.
+     *
+     * @param section_info $originalsection
+     * @return section_info
+     */
+    #[\Override]
+    public function duplicate_section(section_info $originalsection): section_info {
+        $newsection = parent::duplicate_section($originalsection);
+        if ((string)($originalsection->ct_cover ?? '') === '') {
+            return $newsection;
+        }
+        section_style::copy_cover($this->courseid, (int)$originalsection->id, (int)$newsection->id);
+        // The WebP flag is never taken from submitted data (see update_section_format_options()): set it here.
+        $this->update_format_options(['ct_coverwebp' => (int)($originalsection->ct_coverwebp ?? 0)], (int)$newsection->id);
+        rebuild_course_cache($this->courseid, true);
+        return get_fast_modinfo($this->courseid)->get_section_info_by_id($newsection->id);
+    }
+
+    /**
      * Edit form elements.
      *
      * @param MoodleQuickForm $mform

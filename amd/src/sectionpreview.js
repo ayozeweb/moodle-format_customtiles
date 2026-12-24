@@ -67,9 +67,15 @@ const setup = (root) => {
         input.after(picker);
     });
 
+    // Percentage typed in a field; the centre when it is empty (0 is the edge of the image, not "empty").
+    const percentage = (name) => {
+        const value = parseInt((field(name) || {}).value, 10);
+        return Number.isNaN(value) ? 50 : Math.max(0, Math.min(100, value));
+    };
+
     const updateFocus = () => {
-        const x = Math.max(0, Math.min(100, parseInt((field('focusx') || {}).value, 10) || 50));
-        const y = Math.max(0, Math.min(100, parseInt((field('focusy') || {}).value, 10) || 50));
+        const x = percentage('focusx');
+        const y = percentage('focusy');
         if (image) {
             image.style.objectPosition = x + '% ' + y + '%';
         }

@@ -27,6 +27,7 @@ namespace format_customtiles;
 use core\hook\output\before_http_headers;
 use core\hook\output\before_standard_top_of_body_html_generation;
 use format_customtiles\local\context_info;
+use format_customtiles\local\text;
 
 /**
  * Hook callbacks.
@@ -74,7 +75,11 @@ class hook_callbacks {
         $data = \format_customtiles\local\skin::for_format($format) + [
             'wrapped' => true,
             'backurl' => (new \moodle_url('/course/section.php', ['id' => $cminfo->get_section_info()->id]))->out(false),
-            'backlabel' => get_string('backto', 'format_customtiles', $format->get_section_name($cminfo->get_section_info())),
+            'backlabel' => get_string(
+                'backto',
+                'format_customtiles',
+                text::plain($format->get_section_name($cminfo->get_section_info()))
+            ),
             'contextid' => \context_course::instance($PAGE->course->id)->id,
             'parts' => array_map(fn($text, $i) => ['text' => $text, 'last' => $i === $last], $parts, array_keys($parts)),
             'mapurl' => (new \moodle_url('/course/format/customtiles/map.php', ['id' => $PAGE->course->id]))->out(false),

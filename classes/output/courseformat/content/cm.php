@@ -53,7 +53,7 @@ class cm extends cm_base {
         if (isset($assignments[$cmid])) {
             $category = $assignments[$cmid];
             $badge = api::export_badge($category);
-            $badge['label'] = get_string('catbadgelabel', 'format_customtiles', $category['name']);
+            $badge['label'] = get_string('catbadgelabel', 'format_customtiles', $badge['name']);
             // The core cm template has no badge slot for formats, so the badge goes in the after-link area.
             $data->afterlink = $output->render_from_template('format_customtiles/local/catbadge', $badge) .
                 ($data->afterlink ?? '');

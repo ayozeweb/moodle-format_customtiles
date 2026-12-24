@@ -47,4 +47,12 @@ $observers = [
         'eventname' => '\core\event\course_completed',
         'callback' => '\format_customtiles\observer::course_completed',
     ],
+    [
+        'eventname' => '\core\event\course_reset_ended',
+        'callback' => '\format_customtiles\observer::course_reset_ended',
+    ],
+    [
+        'eventname' => '\core\event\course_section_deleted',
+        'callback' => '\format_customtiles\observer::course_section_deleted',
+    ],
 ];

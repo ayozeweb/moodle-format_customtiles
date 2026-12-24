@@ -29,6 +29,7 @@ use context_course;
 use core_form\dynamic_form;
 use format_customtiles\local\color;
 use format_customtiles\local\section_style as style;
+use format_customtiles\local\text;
 use moodle_url;
 use section_info;
 
@@ -118,6 +119,7 @@ class section_style extends dynamic_form {
         $section = $this->get_section();
         $format = \core_courseformat\base::instance($section->course);
         $look = style::export($section, (int)$section->course);
+        $name = text::plain($format->get_section_name($section));
 
         $mform->addElement('hidden', 'sectionid');
         $mform->setType('sectionid', PARAM_INT);
@@ -135,7 +137,7 @@ class section_style extends dynamic_form {
                     ['data-region' => 'cover']
                 ) .
                 \html_writer::div(
-                    \html_writer::tag('p', s($format->get_section_name($section)), ['class' => 'fct-item__title',
+                    \html_writer::tag('p', s($name), ['class' => 'fct-item__title',
                         'data-region' => 'title']) .
                     \html_writer::tag('p', '', ['class' => 'fct-item__meta', 'data-region' => 'subtitle']) .
                     \html_writer::tag('p', '', ['class' => 'fct-item__meta', 'data-region' => 'time']),
@@ -148,7 +150,7 @@ class section_style extends dynamic_form {
             \html_writer::tag('p', get_string('focushelp', 'format_customtiles'), ['class' => 'fct-sectionpreview__hint',
                 'data-region' => 'focushint', 'hidden' => empty($look['hascover']) ? 'hidden' : null]),
             'fct-root fct-sectionpreview',
-            ['data-region' => 'fct-sectionpreview', 'data-name' => $format->get_section_name($section)]
+            ['data-region' => 'fct-sectionpreview', 'data-name' => $name]
         );
         $mform->addElement('html', $preview);
 

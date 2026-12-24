@@ -25,6 +25,7 @@
 namespace format_customtiles;
 
 use format_customtiles\local\course_data;
+use format_customtiles\local\section_style;
 
 /**
  * Observer methods.
@@ -87,6 +88,29 @@ class observer {
             course_data::preference_name($courseid),
             course_data::visit_preference_name($courseid),
         ]);
+    }
+
+    /**
+     * A course was reset: the completion data may be gone, and the core deletes it without an event per user.
+     *
+     * @param \core\event\course_reset_ended $event
+     */
+    public static function course_reset_ended(\core\event\course_reset_ended $event): void {
+        \cache::make('format_customtiles', 'progress')->purge();
+    }
+
+    /**
+     * A section was deleted: remove its cover files.
+     *
+     * @param \core\event\course_section_deleted $event
+     */
+    public static function course_section_deleted(\core\event\course_section_deleted $event): void {
+        get_file_storage()->delete_area_files(
+            (int)$event->contextid,
+            'format_customtiles',
+            section_style::FILEAREA,
+            (int)$event->objectid
+        );
     }
 
     /**

@@ -26,6 +26,7 @@ require_once(__DIR__ . '/../../../config.php');
 
 use core\output\notification;
 use format_customtiles\api;
+use format_customtiles\local\text;
 
 $courseid = required_param('id', PARAM_INT);
 $course = get_course($courseid);
@@ -70,7 +71,7 @@ foreach ($modinfo->get_section_info_all() as $num => $section) {
         foreach ($categories as $category) {
             $options[] = [
                 'value' => (int)$category->id,
-                'label' => $category->code . ' · ' . format_string($category->name),
+                'label' => $category->code . ' · ' . text::plain(format_string($category->name)),
                 'selected' => $selected === (int)$category->id,
             ];
         }

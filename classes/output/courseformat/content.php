@@ -29,6 +29,7 @@ use format_customtiles\local\course_data;
 use format_customtiles\local\hero;
 use format_customtiles\local\layouts;
 use format_customtiles\local\skin;
+use format_customtiles\local\text;
 use renderer_base;
 
 /**
@@ -109,7 +110,7 @@ class content extends content_base {
             $data->hasctx = !empty($parts);
             if (empty($data->backurl)) {
                 $data->backurl = (new \moodle_url('/course/view.php', ['id' => $course->id]))->out(false);
-                $data->backlabel = get_string('backto', 'format_customtiles', $data->coursename);
+                $data->backlabel = get_string('backto', 'format_customtiles', text::plain($data->coursename));
             }
         }
 
@@ -185,7 +186,7 @@ class content extends content_base {
         if ($view['parent']) {
             // A unit goes back to the section that contains it.
             $data->backurl = $view['parent']['url'];
-            $data->backlabel = get_string('backto', 'format_customtiles', $view['parent']['name']);
+            $data->backlabel = get_string('backto', 'format_customtiles', text::plain($view['parent']['name']));
         }
     }
 

@@ -2,7 +2,7 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow [Semantic Versioning](https://semver.org/).
 
-## [0.8.0] - 2026-11-22
+## [0.8.0] - 2026-12-24
 
 ### Added
 - Moodle app support, checked with the official app 5.3 (browser build) on phone and tablet widths, light and dark
@@ -18,6 +18,15 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 - Text written by teachers is escaped for Angular in the app template: braces become the constant expression
   `{{ '{' }}`. HTML entities were checked with Angular's own compiler and do not protect (they are decoded before
   expressions are looked for).
+- Design view: the section name in the title of the appearance form is no longer read back as HTML.
+
+### Fixed
+- Duplicating a section copies its cover image (the copy pointed to files that did not exist).
+- Deleting a section deletes its cover files.
+- Resetting the completion of a course refreshes the progress at once (it could show old figures for 15 minutes).
+- Names with "&" were shown as "&amp;amp;" in the context line, the category badges and legend, the category
+  pages, the appearance form and the Moodle app.
+- Appearance form: a focal point of 0 was previewed as 50.
 
 ### Changed
 - The course header data moved to `\format_customtiles\local\hero`, shared by the course page and the app.

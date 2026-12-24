@@ -28,6 +28,7 @@
 namespace format_customtiles;
 
 use format_customtiles\local\color;
+use format_customtiles\local\text;
 
 /**
  * Activity categories API.
@@ -225,7 +226,7 @@ class api {
         $category = (array)$category;
         $bg = color::normalise($category['color'] ?? '') ?? '#1d4ed8';
         return [
-            'code' => $category['code'], 'name' => $category['name'], 'icon' => $category['icon'] ?? '',
+            'code' => $category['code'], 'name' => text::plain((string)$category['name']), 'icon' => $category['icon'] ?? '',
             'hasicon' => !empty($category['icon']), 'style' => '--fct-cat-bg:' . $bg . ';--fct-cat-fg:' . color::readable_on($bg),
         ];
     }
