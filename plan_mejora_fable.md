@@ -182,11 +182,11 @@ Tareas que se prevén. Confirmarlas o descartarlas con la matriz.
 
 - [x] **Jerarquía módulo → UF con progreso agregado** (D4), hecho en 0.5.0. Usar las subsecciones delegadas del core (`mod_subsection`) como unidades formativas dentro de una sección-módulo. Calcular y mostrar progreso por UF y por módulo. Extender `course_data` y su caché, con test de que no se introducen consultas N+1.
 - [~] (suma de UF hecha; falta el campo de curso «horas totales» para compararla) Duración por módulo como suma de sus UF, y total del curso frente a las horas de la especialidad (campo de curso «horas totales»).
-- [ ] **Informe de seguimiento para el tutor** (D5). **[DECISIÓN]** Si vive aquí o en `local_customreport`. Recomendación: este plugin expone datos y `local_customreport` informa. En ese caso:
-  - [ ] Servicios web `format_customtiles_get_course_structure` y `format_customtiles_get_user_progress`, con capacidad propia y tests.
-  - [ ] Documento de contrato `docs/api.md` con versión, para que `local_customreport` no dependa de clases internas.
+- [x] **Informe de seguimiento para el tutor** (D5). Decidido el 24-12-2026: vive en `local_customreport` y aquí se exponen los datos. Recomendación: este plugin expone datos y `local_customreport` informa. En ese caso:
+  - [x] Servicios web `format_customtiles_get_course_structure` y `format_customtiles_get_user_progress`, con capacidad propia y tests.
+  - [x] Documento de contrato `docs/api.md` con versión, para que `local_customreport` no dependa de clases internas.
   - [ ] Eventos propios si hacen falta (por ejemplo, «sección completada»).
-- [ ] Vista «Mi progreso» para el alumno: resumen por módulo y UF, actividades evaluables pendientes agrupadas por categoría (AF, AE, PP, PO), imprimible.
+- [x] Vista «Mi progreso» para el alumno: resumen por módulo y UF, actividades evaluables pendientes agrupadas por categoría (AF, AE, PP, PO), imprimible. Hecho con totales por categoría; no hay lista aparte de pendientes.
 - [ ] Bloque de información del curso en el hero, opcional: tutor o tutores con forma de contacto, enlace a la guía didáctica, calendario de sesiones. Configurable por el docente.
 - [ ] Declaración de accesibilidad del formato (`docs/accesibilidad.md`): qué se ha comprobado, cómo y qué queda fuera.
 - [ ] Preset de categorías: revisar las siglas con el propietario. El preset actual trae AF, AE, PP y PO. Las skills internas del propietario mencionan también AU, VC/SA, FD, MC, GF y EC. **[DECISIÓN]** cuáles incluir.

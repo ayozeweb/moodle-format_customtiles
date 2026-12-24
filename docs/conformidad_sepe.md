@@ -4,7 +4,7 @@
 > vez la plataforma, los contenidos, la tutoría y la documentación del centro. Este documento dice qué parte toca al
 > formato, qué la cubre y qué falta. No sustituye la verificación del servicio público de empleo.
 
-Versión analizada: 0.8.0 (`c457370`). Fecha: 24-12-2026.
+Versión analizada: 0.9.0, en revisión. Fecha: 24-12-2026.
 
 ## Resumen
 
@@ -16,26 +16,26 @@ analizan aquí en 46 filas; los otros 143 son de contenidos, tutoría o document
 | Estado | Filas | Significado |
 |---|---|---|
 | **Cubierto** | 10 | La parte del formato está hecha y la demuestra una prueba automática que pasa. |
-| **Cubierto (a mano)** | 4 | La parte del formato está hecha y se comprobó a mano en la fecha indicada. |
-| **Parcial** | 9 | Falta una parte, o falta demostrarla. |
-| **Carencia** | 2 | No existe la función. |
+| **Cubierto (a mano)** | 5 | La parte del formato está hecha y se comprobó a mano en la fecha indicada. |
+| **Parcial** | 10 | Falta una parte, o falta demostrarla. |
+| **Carencia** | 0 | No existe la función. |
 | Otro componente | 21 | No depende del formato. |
 
 «Cubierto» se refiere siempre a la parte del formato: un contenido mal hecho puede incumplir el mismo indicador.
 
-Las pruebas citadas pasaron en la [integración continua del 22-11-2026](https://github.com/ayozeweb/moodle-format_customtiles/actions/runs/45071776334) sobre `c457370`: 69 tests
-de PHPUnit y 19 escenarios de Behat. No se han vuelto a ejecutar para escribir este documento.
+Las pruebas citadas pasaron en la [integración continua del 24-12-2026](https://github.com/ayozeweb/moodle-format_customtiles/actions/runs/51593122338)
+sobre `74d0f56`: 92 tests de PHPUnit y 23 escenarios de Behat.
 
 ## Carencias por prioridad
 
 ### Prioridad 1: el indicador puede fallar en una verificación
 
-1. **Informe de seguimiento para el alumnado al terminar cada módulo o bloque (A106, B68).** No existe. Encaja con la
-   vista «Mi progreso» prevista en la fase 3b, que debe poder imprimirse por módulo.
-2. **Seguimiento del progreso para el tutor (A101).** El formato no ofrece a otros plugins datos de progreso. Hay que decidir si el
-   informe vive aquí o en `local_customreport`; el plan recomienda lo segundo, con servicios web en este plugin.
-3. **Aviso cuando falta el seguimiento de finalización (A107, B69).** Sin él no hay barra de progreso y nadie avisa al
-   docente. Es un cambio pequeño.
+1. **Informe de seguimiento para el alumnado al terminar cada módulo o bloque (A106, B68).** Hecho en la 0.9.0: cada
+   sección y unidad tiene un informe imprimible. Queda por confirmar si basta con que el alumnado lo abra o si hay que
+   avisarle o enviárselo al terminar.
+2. **Seguimiento del progreso para el tutor (A101).** El informe vive en `local_customreport` (decisión del 24-12-2026).
+   Este plugin ya ofrece los datos ([api.md](api.md)); falta que `local_customreport` los use.
+3. ~~**Aviso cuando falta el seguimiento de finalización (A107, B69).**~~ Hecho en la 0.9.0.
 4. **Chat (A14, B14, A84).** No es del formato, pero afecta a cualquier sitio con Moodle 5.3: el módulo Chat ya no
    viene en el núcleo. El anexo II exige «como mínimo, de un servicio de mensajería, un foro y un chat».
 
@@ -49,8 +49,8 @@ de PHPUnit y 19 escenarios de Behat. No se han vuelto a ejecutar para escribir e
 
 ### Prioridad 3: ajustes menores
 
-9. **Título del mapa (A31, B27).** Añadir el nombre del curso al título de `map.php`.
-10. **Actividades restringidas en el mapa (A1, B1).** Mostrarlas como bloqueadas, con su motivo, en lugar de omitirlas.
+9. ~~**Título del mapa (A31, B27).**~~ Hecho en la 0.9.0.
+10. ~~**Actividades restringidas en el mapa (A1, B1).**~~ Hecho en la 0.9.0.
 11. **Pruebas automáticas de tamaño de letra y de enlaces (A24, A28).** Fallarían si un cambio baja de 10 puntos o quita
     la distinción visual de un enlace.
 12. **Barra de contexto en ventanas emergentes y modo seguro (A2, B2).** Falta comprobar si aparece.
@@ -103,7 +103,7 @@ del texto. Cuando una fila tiene los dos números y una sola cita, el texto es i
 
 | N.º | Cita literal | Corresponde a | Qué lo cubre | Prueba | Estado |
 |---|---|---|---|---|---|
-| **A1 y B1** | «Existencia de un mapa de navegación que muestre el contenido de forma clara y organizada.» | Formato | Mapa del curso con secciones, unidades, actividades y estados, en panel y en página propia (`map.php`), a un toque desde la cabecera y la barra de contexto. No lista las actividades que el alumno tiene restringidas. | [orientation_test.php](../tests/orientation_test.php): `test_course_map`, `test_map_fragment`. [hierarchy_test.php](../tests/hierarchy_test.php): `test_map_nests_units`. [course_page.feature](../tests/behat/course_page.feature): «The course map lists every section and activity» | **Cubierto** |
+| **A1 y B1** | «Existencia de un mapa de navegación que muestre el contenido de forma clara y organizada.» | Formato | Mapa del curso con secciones, unidades, actividades y estados, en panel y en página propia (`map.php`), a un toque desde la cabecera y la barra de contexto. Las actividades restringidas salen como bloqueadas, con el motivo, si el docente permite verlas. | [orientation_test.php](../tests/orientation_test.php): `test_course_map`, `test_map_fragment`. [hierarchy_test.php](../tests/hierarchy_test.php): `test_map_nests_units`. [progress_report_test.php](../tests/progress_report_test.php): `test_restricted_activities`. [course_page.feature](../tests/behat/course_page.feature): «The course map lists every section and activity» | **Cubierto** |
 | **A2 y B2** | «Existencia de información de contexto (que permite el alumnado identificar en todo momento su posición en relación con el contenido global de la acción formativa).» | Formato (dentro de cada recurso, el material) | Barra de contexto en la página de sección y en la de actividad: «Módulo · Unidad 2 de 2», «Actividad 2 de 3». Sin comprobar en actividades que se abren en ventana emergente o en modo seguro. | [orientation_test.php](../tests/orientation_test.php): `test_context_line_for_activity`. [hierarchy_test.php](../tests/hierarchy_test.php): `test_unit_navigation_and_context`. [course_page.feature](../tests/behat/course_page.feature) | **Cubierto** |
 | **A3 y B3** | «Navegación flexible y autónoma (acceso en cualquier momento a puntos concretos del contenido, retroceso o revisión de contenidos anteriores y avance a los futuros, acceso a recursos de aprendizaje adicionales, restauración de las acciones realizadas volviendo a un contenido ya visitado, etc.).» | Formato y material | Acceso directo desde la portada y el mapa, sección anterior y siguiente, vuelta a la sección. Las restricciones de acceso que ponga el docente limitan esta libertad. | [orientation_test.php](../tests/orientation_test.php): `test_section_view_export`. [hierarchy_test.php](../tests/hierarchy_test.php): `test_unit_navigation_and_context`. [course_page.feature](../tests/behat/course_page.feature): «Opening a section shows its header…» | **Cubierto** |
 | **A4 y B4** | «Interfaz (iconos, menús, botones, etc.) configurada de forma lógica, bien definida y con un diseño uniforme.» | Formato, tema y material | Los seis diseños comparten iconos, botones y colores. Que la interfaz sea «lógica y bien definida» es una valoración de quien inspecciona. | Sin prueba. Capturas en [screenshots](screenshots/) | **Parcial** |
@@ -143,7 +143,7 @@ del texto. Cuando una fila tiene los dos números y una sola cita, el texto es i
 | **A28 y B24** | «Tamaño de letra (tamaño de la fuente) suficientemente grande como para no dificultar la legibilidad del texto (no es inferior a 10 puntos que se considera el tamaño mínimo aceptable).» | Formato y material | El texto más pequeño del formato es de 0,875 rem: 14 px o 10,5 puntos con el tamaño normal del navegador. | Lectura de todos los `font-size` de [scss](../scss/), 24-12-2026 | **Cubierto (a mano)** |
 | **A29 y B25** | «Uso de mayúsculas restringido a lo estrictamente necesario (pueden ser difíciles de leer y puede que no se visualicen correctamente en algunos lectores de pantalla).» | Formato y material | Ningún estilo convierte texto a mayúsculas. | Búsqueda de `text-transform` en [scss](../scss/), 24-12-2026 | **Cubierto (a mano)** |
 | **A30 y B26** | «Disponibilidad de cualquier funcionalidad de la página utilizando el teclado, a menos que la funcionalidad no se pueda lograr de cualquier manera conocida usando un teclado (por ejemplo, dibujo a mano alzada).» | Formato, Moodle y material | Todo se alcanza con teclado y el foco es visible. El gesto de deslizar tiene botones equivalentes. | Recorrido del 18-11-2026 en [rendimiento.md](rendimiento.md). Botones: [carousel.feature](../tests/behat/carousel.feature) | **Cubierto (a mano)** |
-| **A31 y B27** | «Identificación de todas las páginas del material virtual de aprendizaje a través de su título o encabezado, que describe su temática o propósito e indica su localización.» | Formato, Moodle y material | Secciones y actividades usan el título de Moodle. El título de `map.php` es «Mapa del curso», sin decir de qué curso. | Lectura de [map.php](../map.php), 24-12-2026 | **Parcial** |
+| **A31 y B27** | «Identificación de todas las páginas del material virtual de aprendizaje a través de su título o encabezado, que describe su temática o propósito e indica su localización.» | Formato, Moodle y material | Secciones y actividades usan el título de Moodle. El mapa y el informe de progreso llevan el nombre del curso en el título. | Comprobado en el navegador, 24-12-2026 | **Cubierto (a mano)** |
 | **A32 y B28** | «Existencia de un enlace al contenido principal, visible en la parte superior de la página, que permite saltar la navegación y acceder de forma directa a dicho contenido sin necesidad de usar botones, mapa de contenidos, migas de pan (para usuarios de teclado o lector de pantalla).» | Formato | «Saltar al contenido», primer elemento de la página que recibe el foco. | [orientation_test.php](../tests/orientation_test.php): `test_skip_link`. [course_page.feature](../tests/behat/course_page.feature): «The skip link and the context line are present for students» | **Cubierto** |
 
 ### Dimensión pedagógica: lo que depende de la plataforma
@@ -155,11 +155,11 @@ del texto. Cuando una fila tiene los dos números y una sola cita, el texto es i
 | **A99 y B59** | «Existencia de una consulta accesible al alumnado sobre los resultados obtenidos en las actividades y trabajos de evaluación desarrollados durante el proceso de aprendizaje.» | Moodle | Libro de calificaciones. | Comprobar en cada curso | Otro componente |
 | **A100** | «Existencia de monitorización o registro de la entrada, duración y frecuencia de permanencia del alumnado en la acción formativa (número de accesos/visitas al contenido/recursos, tiempo y periodicidad de la conexión), mediante las que el tutor-formador puede determinar el ritmo de aprendizaje e intervenir de forma explícita para incentivarlo e impulsarlo.» | Moodle y `local_customreport` | Moodle registra los accesos. La duración de la conexión necesita un informe añadido. | No aplica al formato | Otro componente |
 | **B64** | «Existencia de monitorización o registro de la entrada y tiempo de permanencia del alumnado en la acción formativa (número de accesos/visitas al contenido/recursos y duración de la conexión), cuya consulta está accesible al tutor, entre cuyas funciones, está llevar un control de estos registros.» | Moodle y `local_customreport` | Igual que A100. | No aplica al formato | Otro componente |
-| **A101** | «Disponibilidad de herramientas que registran, de forma continua y sistemática, el progreso del aprendizaje de cada participante: contenidos completados, actividades de aprendizaje y evaluación realizadas y resultados obtenidos en las mismas, a disposición del tutor-formador para que efectúe el control y supervisión de la evolución del aprendizaje de cada alumno (progreso / dificultades de aprendizaje) y la determinación de su rendimiento.» | Moodle, formato y `local_customreport` | El formato calcula el progreso del alumno que está conectado. No tiene vista ni servicio web para el tutor. | Sin función | **Carencia** |
+| **A101** | «Disponibilidad de herramientas que registran, de forma continua y sistemática, el progreso del aprendizaje de cada participante: contenidos completados, actividades de aprendizaje y evaluación realizadas y resultados obtenidos en las mismas, a disposición del tutor-formador para que efectúe el control y supervisión de la evolución del aprendizaje de cada alumno (progreso / dificultades de aprendizaje) y la determinación de su rendimiento.» | Moodle, formato y `local_customreport` | El formato ofrece la estructura del curso y el progreso de cada alumno a otros plugins, con permiso propio y respeto de los grupos ([api.md](api.md)). El informe del tutor es de `local_customreport`, que todavía no usa estos datos: calcula los suyos. | [progress_api_test.php](../tests/progress_api_test.php): `test_user_progress`, `test_permissions` | **Parcial** |
 | **A102** | «Disponibilidad de herramientas que trazan, de forma continua y sistemática, la participación de cada alumno en las actividades de aprendizaje como foros, debates, chats, etc., a disposición del tutor- formador para que valore el grado en que dicha participación se produce, así como el tipo y cuantía de las aportaciones del alumnado, y realice el seguimiento y control de su participación a lo largo del módulo/unidad formativa» | Moodle y `local_customreport` | Informes de participación y registros de Moodle. | No aplica al formato | Otro componente |
 | **A105 y B67** | A: «Existencia de un registro de la participación del alumnado en las actividades de aprendizaje propuestas (traza en foros, debates, chats, etc.), cuya consulta está accesible al tutor, entre cuyas funciones, está llevar un control de los registros de participación y, a partir de la valoración que el tutor-formador hace del grado en que dicha participación se produce y del tipo y cuantía de las aportaciones del alumnado, se realiza el seguimiento de su aprendizaje forma continua y sistemática a lo largo del módulo/unidad formativa.»<br><br>B: «Existencia de un registro de la participación del alumnado en las actividades de aprendizaje propuestas (traza en foros, debates, chats, etc.), cuya consulta está accesible al tutor, entre cuyas funciones, está llevar un control de los registros de participación y, a partir de la valoración que el tutor-formador hace del grado en que dicha participación se produce y del tipo y cuantía de las aportaciones del alumnado, se realiza el seguimiento de su aprendizaje forma continua y sistemática a lo largo de la especialidad formativa.» | Moodle y `local_customreport` | Igual que A102. | No aplica al formato | Otro componente |
-| **A106 y B68** | A: «Suministro al alumnado, al término de cada módulo o unidad formativa, de un informe de seguimiento.»<br><br>B: «Suministro al alumnado, al término de cada apartado o bloque de formación, de un informe de seguimiento.» | Formato o `local_customreport` | No existe. El alumno ve porcentajes y estados, pero no recibe un informe al terminar un módulo o bloque. | Sin función | **Carencia** |
-| **A107 y B69** | A: «Existencia de una barra de progreso disponible por módulo/unidad formativa sobre el progreso en el aprendizaje del alumnado.»<br><br>B: «Existencia de una barra de progreso disponible por apartado o bloque de formación sobre el progreso en el aprendizaje del alumnado.» | Formato | Barra en cada sección, y en la página de cada unidad. La sección suma sus unidades. **Solo aparece si el curso y las actividades tienen activado el seguimiento de finalización**, y el formato no avisa al docente cuando falta. | [course_data_test.php](../tests/course_data_test.php): `test_progress_and_cache`. [hierarchy_test.php](../tests/hierarchy_test.php): `test_progress_aggregates_units`. [course_page.feature](../tests/behat/course_page.feature): «Progress and the continue button follow the completion of activities» | **Cubierto** |
+| **A106 y B68** | A: «Suministro al alumnado, al término de cada módulo o unidad formativa, de un informe de seguimiento.»<br><br>B: «Suministro al alumnado, al término de cada apartado o bloque de formación, de un informe de seguimiento.» | Formato o `local_customreport` | Informe imprimible del curso, de cada sección y de cada unidad, con actividades, fechas y calificaciones. Se abre desde la portada y desde la sección en cualquier momento. No se envía ni se avisa al terminar. | [progress_report_test.php](../tests/progress_report_test.php): `test_course_report`, `test_section_and_unit_report`, `test_hidden_grades`. [progress_report.feature](../tests/behat/progress_report.feature): «A student follows their progress in the course and in a section» | **Parcial** |
+| **A107 y B69** | A: «Existencia de una barra de progreso disponible por módulo/unidad formativa sobre el progreso en el aprendizaje del alumnado.»<br><br>B: «Existencia de una barra de progreso disponible por apartado o bloque de formación sobre el progreso en el aprendizaje del alumnado.» | Formato | Barra en cada sección, y en la página de cada unidad. La sección suma sus unidades. **Solo aparece si el curso y las actividades tienen activado el seguimiento de finalización**. En modo edición, el formato avisa al docente cuando falta y enlaza con el ajuste. | [course_data_test.php](../tests/course_data_test.php): `test_progress_and_cache`. [hierarchy_test.php](../tests/hierarchy_test.php): `test_progress_aggregates_units`. [progress_report_test.php](../tests/progress_report_test.php): `test_tracking_notice`. [course_page.feature](../tests/behat/course_page.feature): «Progress and the continue button follow the completion of activities» | **Cubierto** |
 | **A108** | «Inclusión de herramientas mediante las que el tutor-formador puede establecer la agenda y calendario de la acción formativa.» | Moodle | Calendario del curso. El formato muestra las fechas del curso y los avisos de plazo. | [orientation_test.php](../tests/orientation_test.php): `test_due_states` (solo avisos) | Otro componente |
 | **A109** | «A lo largo de la acción formativa/módulo formativo (generalmente a la mitad de su desarrollo) se solicita expresamente al alumnado participante que valore la calidad del propio programa de formación (contenidos, actividades de aprendizaje, tutorías, etc.).» | Centro | Encuesta en mitad del curso. | Comprobar en cada curso | Otro componente |
 | **A111** | «Se dispone y está documentada la utilización de un foro/chat de tutores-formadores, no visible para el alumnado.» | Centro | Foro oculto para el alumnado. | Comprobar en cada curso | Otro componente |
@@ -181,14 +181,14 @@ que toca al formato:
 
 | Tarea prevista en el plan | Respaldo en la orden |
 |---|---|
-| Vista «Mi progreso» del alumno | **Confirmada**: A106 y B68 |
-| Datos para el informe del tutor | **Confirmada**: A101. Falta decidir dónde vive el informe |
+| Vista «Mi progreso» del alumno | **Hecha** en la 0.9.0: A106 y B68 |
+| Datos para el informe del tutor | **Hechos** en la 0.9.0: A101. El informe vive en `local_customreport` |
 | Declaración de accesibilidad | Útil como prueba de A19 a A32. La orden no la pide |
 | Horas totales del curso | No la pide como función de la plataforma |
 | Tutor, guía y calendario en la cabecera | No la pide. Ayuda a que la guía esté siempre accesible (A147) |
 | Más siglas en el preset de categorías | Sin respaldo en el Anexo IV |
 
-A la lista conviene añadir el aviso de finalización sin activar, la medición del 80/20 y la prueba de impresión.
+El aviso de finalización sin activar también está hecho. Conviene añadir la medición del 80/20 y la prueba de impresión.
 
 ## Apéndice: indicadores ajenos al formato
 

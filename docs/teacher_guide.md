@@ -40,7 +40,15 @@ conditions on the activities.
   previous/next navigation (also by swiping).
 - **Course map**: the whole structure with the state of every section and activity, one tap away from the header
   and the context bar. It prints well.
+- **My progress**: a report of the course, a section or a unit, with what is completed and when, the visible grades and
+  the total per category. It opens from the course header and from each section, and can be printed or saved as PDF.
+  Everyone sees only their own.
 - **Deadline notices** on dated activities: "Due today", "Due in 3 days", "Overdue".
+
+**Without completion tracking there is no progress.** If it is off in the course, or a section has no activity with
+completion conditions, you will see a notice in edit mode with a link to set it up.
+
+![Tracking notice](screenshots/edit-tracking-notice-360.png)
 
 ## 3. Modules and units
 

@@ -23,6 +23,7 @@ Requirements: Moodle 5.3 (MOODLE_503_STABLE), PHP 8.3/8.4.
 | Teachers / Docentes | [Teacher guide](docs/teacher_guide.md) | [Guía docente](docs/guia_docente.md) |
 | Administrators / Administración | [Admin guide](docs/admin_guide.md) | [Guía de administración](docs/guia_admin.md) |
 | Performance and compatibility / Rendimiento y compatibilidad | — | [rendimiento.md](docs/rendimiento.md) |
+| API | — | [api.md](docs/api.md) |
 | Moodle app / App de Moodle | — | [app_movil.md](docs/app_movil.md) |
 | SEPE conformity / Conformidad SEPE | — | [conformidad_sepe.md](docs/conformidad_sepe.md) |
 | Releases / Publicación | — | [publicacion.md](docs/publicacion.md) |
@@ -41,13 +42,14 @@ To rebuild the CSS: `npm install && npm run build:css` (the compiled `styles.css
 * **Visual themes**: Light, Dark, Corporate, Vibrant, Minimal, High contrast (AAA) + extra themes defined by the administrator; accent colour with automatic WCAG AA correction; local OFL fonts (Inter, Atkinson Hyperlegible).
 * **Sections**: cover image (responsive `srcset`), icon, colour/gradient, subtitle, estimated time, with live preview in the section form.
 * **Progress and states**: per section and overall (MUC-cached, invalidated by completion events); locked (with reason), hidden, pending, in progress, completed and new — always icon + text + colour.
+* **My progress**: printable report of the course, a section or a unit, with dates, grades and totals per category. Teachers get a notice when completion tracking is missing.
 * **Activity categories**: administrator-defined (SEPE preset: AF, AE, PP, PO), badge on each activity, legend, public API `\format_customtiles\api`.
 * **Orientation / accessibility**: course map, context line (“Module · Activity 4 of 9”), skip link, print stylesheet, optional institutional logo strip (you upload the logos; none included), `prefers-reduced-motion`, touch targets ≥ 44 px.
 * Backup/restore of options, covers and categories; Privacy API (last visited activity as user preference).
 
 ### Public API
 
-`\format_customtiles\api::get_categories()`, `get_course_assignments($courseid)` (cmid → code, name, colour, icon), `set_activity_category()`, `load_sepe_preset()`.
+`\format_customtiles\api::get_categories()`, `get_course_assignments($courseid)` (cmid → code, name, colour, icon), `set_activity_category()`, `load_sepe_preset()`. Course structure and progress of a user: `get_course_structure()` and `get_user_progress()`, also as web services. See [docs/api.md](docs/api.md) (in Spanish).
 
 ### Development
 
@@ -89,7 +91,8 @@ Para recompilar el CSS: `npm install && npm run build:css` (el `styles.css` comp
 * **Temas visuales**: Claro, Oscuro, Corporativo, Vibrante, Minimal y Alto contraste (AAA) + temas adicionales del administrador; color de acento con corrección automática a contraste WCAG AA; tipografías locales OFL (Inter, Atkinson Hyperlegible).
 * **Secciones**: portada (con `srcset`), icono, color/degradado, subtítulo y tiempo estimado, con vista previa en vivo.
 * **Progreso y estados**: por sección y global (caché MUC invalidada por eventos de finalización); bloqueada (con motivo), oculta, pendiente, en curso, completada y nueva — siempre icono + texto + color.
-* **Categorías de actividad**: definidas por el administrador (preset SEPE: AF, AE, PP, PO), insignia en cada actividad, leyenda y API pública.
+* **Mi progreso**: informe imprimible del curso, de una sección o de una unidad, con fechas, calificaciones y totales por categoría. El docente recibe un aviso cuando falta el seguimiento de finalización.
+* **Categorías de actividad**: definidas por el administrador (preset SEPE: AF, AE, PP, PO), insignia en cada actividad, leyenda y API pública, que también da la estructura y el progreso del curso ([docs/api.md](docs/api.md)).
 * **Orientación / accesibilidad**: mapa del curso, línea de contexto («Módulo · Actividad 4 de 9»), enlace «Saltar al contenido», hoja de impresión, franja institucional opcional (los logotipos los subes tú; no se incluye ninguno), `prefers-reduced-motion`, objetivos táctiles ≥ 44 px.
 * Backup/restauración de opciones, portadas y categorías; Privacy API (última actividad visitada como preferencia de usuario).
 
@@ -123,6 +126,8 @@ Layout and theme picker / Selector de diseño y tema: <img src="docs/screenshots
 Teacher design view / Vista de diseño del docente: <img src="docs/screenshots/edit-design-360.png" width="120" alt="edit-design-360"> <img src="docs/screenshots/edit-appearance-360.png" width="120" alt="edit-appearance-360"> <img src="docs/screenshots/edit-design-1280.png" width="240" alt="edit-design-1280"> <img src="docs/screenshots/edit-appearance-1280.png" width="240" alt="edit-appearance-1280"> <img src="docs/screenshots/edit-palette-1280.png" width="240" alt="edit-palette-1280">
 
 Deadlines / Plazos: <img src="docs/screenshots/view-due-360.png" width="120" alt="Deadline chips 360px">
+
+My progress / Mi progreso: <img src="docs/screenshots/view-report-360.png" width="120" alt="Progress report 360px"> <img src="docs/screenshots/view-report-768.png" width="160" alt="Progress report 768px"> <img src="docs/screenshots/view-report-1280.png" width="240" alt="Progress report 1280px">
 
 Course map panel / Panel del mapa del curso: <img src="docs/screenshots/view-map-panel-360.png" width="120" alt="Course map panel 360px">
 

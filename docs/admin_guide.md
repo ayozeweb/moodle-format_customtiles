@@ -51,6 +51,7 @@ To make this the default format of new courses: **Site administration → Course
 |---|---|---|
 | `format/customtiles:managecategories` | Manager | Create, edit and delete site categories. |
 | `format/customtiles:assigncategories` | Editing teacher and manager | Assign categories to the activities of a course. |
+| `format/customtiles:viewprogress` | Teacher, editing teacher and manager | Read the structure and the progress of participants from other plugins or web services ([api.md](api.md), in Spanish). Separate groups are respected. |
 
 Section appearance (design view) uses the core permission to edit the course (`moodle/course:update`).
 

@@ -41,7 +41,15 @@ y configura la finalización de las actividades.
   navegación anterior/siguiente (también deslizando el dedo).
 - **Mapa del curso**: estructura completa con el estado de cada sección y actividad, a un toque desde la cabecera
   y desde la barra de contexto. Se imprime bien.
+- **Mi progreso**: informe del curso, de una sección o de una unidad, con lo completado y su fecha, las calificaciones
+  visibles y el total por categoría. Se abre desde la cabecera del curso y desde cada sección, y se imprime o guarda en PDF.
+  Cada persona ve solo el suyo.
 - **Avisos de plazo** en las actividades con fecha: «Vence hoy», «Vence en 3 días», «Fuera de plazo».
+
+**Sin seguimiento de finalización no hay progreso.** Si está desactivado en el curso, o alguna sección no tiene ninguna
+actividad con condiciones de finalización, verás un aviso en modo edición con un enlace para configurarlo.
+
+![Aviso de seguimiento](screenshots/edit-tracking-notice-360.png)
 
 ## 3. Módulos y unidades formativas
 

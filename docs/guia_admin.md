@@ -53,6 +53,7 @@ Valores por defecto del curso → Formato**.
 |---|---|---|
 | `format/customtiles:managecategories` | Gestor | Crear, editar y borrar categorías del sitio. |
 | `format/customtiles:assigncategories` | Profesor (editor) y gestor | Asignar categorías a las actividades de un curso. |
+| `format/customtiles:viewprogress` | Profesor, profesor (editor) y gestor | Leer la estructura y el progreso de los participantes desde otros plugins o servicios web ([api.md](api.md)). Respeta los grupos separados. |
 
 El aspecto de las secciones (vista de diseño) usa los permisos del core para editar secciones
 (`moodle/course:update`).

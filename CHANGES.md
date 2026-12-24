@@ -12,10 +12,21 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 - `docs/conformidad_sepe.md`: conformity matrix against Annex IV of Orden TMS/369/2019, with literal quotes from the BOE,
   tests and a prioritised list of gaps.
 
+- "My progress": a printable report of the whole course, of one section or of one unit, with completion dates, the grades the
+  gradebook shows and totals per activity category. It opens from the course header and from each section.
+- Edit mode: a notice tells the teacher why students see no progress (completion tracking off in the site or the course, or
+  sections without tracked activities) and links to the setting.
+- Course structure and progress of a user for other plugins, through `\format_customtiles\api` and two web services, with the
+  new capability `format/customtiles:viewprogress`. The contract is in `docs/api.md`.
+- The course map lists restricted activities as locked, with the reason.
+
 ### Changed
+- The title of the course map page includes the course name.
 - README and teacher guides no longer say that the format meets Annex IV on its own.
 
 ### Fixed
+- The course page failed with an error when a section was locked by two or more conditions, and the reason of a condition on
+  another activity showed internal tags instead of its name.
 - A theme of the administrator whose id is made only of digits could not be chosen in the course settings.
 - When the stored theme or layout no longer exists, the settings show the default one, as the course page does.
 

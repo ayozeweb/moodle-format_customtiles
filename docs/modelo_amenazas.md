@@ -37,6 +37,8 @@ Cada control enlaza a la prueba que lo demuestra. «Manual» significa que se co
 | 9 | Preferencias de usuario | Retención tras borrar el curso; exportación incompleta | Borrado al eliminar el curso y al desinstalar; exportación por la Privacy API | `security_test::test_cleanup_on_delete`, `format_customtiles_test::test_uninstall_cleanup`, `course_data_test::test_privacy_export` |
 | 10 | Ajuste «temas visuales adicionales» | Inyección de CSS desde el ajuste de administración | Formato `id|Nombre|preset|#color` validado; el color pasa por el generador de paleta | `skin_test::test_custom_skins` |
 | 11 | JavaScript | XSS vía DOM | `textContent` y `setAttribute`; el HTML del mapa llega del servidor ya renderizado | Revisión de código |
+| 12 | `progress.php` | Ver el progreso o las calificaciones de otra persona; calificaciones ocultas | No admite un usuario como parámetro: solo muestra el propio. Las calificaciones respetan `moodle/grade:view`, el ajuste del curso y lo oculto | `progress_report_test::test_course_report`, `test_hidden_grades`, `test_no_report_for_closed_sections` |
+| 13 | Servicios web y API de progreso | Un alumno, o un tutor de otro grupo, lee el progreso de otra persona | `validate_context`, capacidad `format/customtiles:viewprogress`, persona matriculada y grupos separados. Fuera de los servicios predefinidos | `progress_api_test::test_permissions`, `test_structure` |
 
 ## Riesgos aceptados o pendientes
 

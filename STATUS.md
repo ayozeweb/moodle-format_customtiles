@@ -41,7 +41,12 @@ Plan de mejora: fases 0, 1, 2, 4, 5, 6 y 7 hechas (0.8.0; la app verificada en e
 
 - **Plan de mejora, Fase 2 (0.9.0) — selector de diseño y tema con miniaturas**: en los ajustes del curso, tarjetas con miniatura, nombre y descripción en lugar de dos desplegables (`classes/form/preview_choice.php`, `templates/local/preview_choice.mustache`, `layout_thumb`, `skin_thumb`, `scss/components/_choice.scss`). Incluye los temas del administrador. 6 tests PHPUnit nuevos (80 en total) y 2 escenarios Behat. Comprobado con Playwright a 360, 768 y 1280 px: sin scroll horizontal, tarjetas de 151 px o más, flechas y tabulador, nombre y descripción de cada opción en el árbol de accesibilidad y axe sin violaciones en el bloque «Formato de curso». Falta probarlo con un lector de pantalla real.
 
+- **Plan de mejora, Fase 3b, carencias de prioridad 1 y 3 (0.9.0, versión `2026122402`)**: informe «Mi progreso» imprimible (curso, sección o unidad), aviso al docente cuando falta el seguimiento de finalización, API y servicios web de estructura y progreso con capacidad propia (`docs/api.md`), actividades restringidas en el mapa y nombre del curso en su título. Corregido un error fatal en la portada con secciones bloqueadas por varias condiciones. 92 tests PHPUnit en local (PostgreSQL 16).
+
 ## Decisiones
+- **El informe del tutor vive en `local_customreport`** (decisión de Ayoze, 24-12-2026): este plugin solo expone los datos. Los servicios no se añaden a ningún servicio predefinido.
+- **«Mi progreso» solo muestra el propio**: no acepta un usuario como parámetro, para no abrir otra vía hacia los datos de otras personas.
+- **Progreso de otra persona**: el core solo carga la finalización de todo el curso de una vez para quien está conectado; para los demás haría una consulta por actividad, así que `course_data` la lee en una sola.
 - **Selector con botones de radio nativos y sin JavaScript**: el teclado y el lector de pantalla los resuelve el navegador, y el valor enviado es el mismo que el del desplegable, así que no cambia nada en base de datos ni en copias de seguridad.
 - **El elemento del selector se presenta como «static» ante el core**: Moodle solo busca plantillas de elementos en `core_form`; así se reutiliza su envoltorio (etiqueta y ayuda) sin sobrescribir el renderer.
 - **«Diseño en móvil» sigue siendo un desplegable**: el plan pedía sustituir dos; un tercer juego de tarjetas alargaría mucho el formulario en el móvil, y sus opciones ya se ven dibujadas justo encima.
@@ -109,10 +114,10 @@ Plan de mejora: fases 0, 1, 2, 4, 5, 6 y 7 hechas (0.8.0; la app verificada en e
 
 ## Bloqueos
 - Lector de pantalla (NVDA/VoiceOver) no disponible en el entorno: el recorrido lo tiene que hacer el propietario.
-- Fase 3b: decidir si el informe del tutor vive aquí o en `local_customreport`, y confirmar con el servicio público de empleo qué norma se aplica a los certificados actuales (ver `docs/conformidad_sepe.md`).
+- Fase 3b: confirmar con el servicio público de empleo qué norma se aplica a los certificados actuales (ver `docs/conformidad_sepe.md`).
 
 ## Siguiente paso
-Fase 3b, empezando por las carencias de prioridad 1 de `docs/conformidad_sepe.md`: informe de seguimiento por módulo para el alumno, datos para el tutor y aviso cuando falta el seguimiento de finalización. Pendiente del propietario: probar la app en un dispositivo físico, recorrido con lector de pantalla, decisión sobre logotipos públicos, fusionar en `main` con la etiqueta v0.8.0 y, tras un piloto, pasar a BETA y enviarlo al directorio de plugins.
+Que `local_customreport` use los datos de `docs/api.md` (cambio en ese repositorio) y seguir con las carencias de prioridad 2 de `docs/conformidad_sepe.md` (80/20, impresión). Pendiente del propietario: probar la app en un dispositivo físico, recorrido con lector de pantalla, decisión sobre logotipos públicos, fusionar en `main` con la etiqueta v0.8.0 y, tras un piloto, pasar a BETA y enviarlo al directorio de plugins.
 
 ## Siguiente paso (histórico)
 Hito 2: hero con «Continuar», rejilla Tiles responsive, estados y progreso por sección (con MUC).
