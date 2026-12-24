@@ -37,17 +37,17 @@ class context_info {
      *
      * @param \core_courseformat\base $format
      * @param \section_info $section
-     * @return string[] names
+     * @return string[] names, as plain text
      */
     public static function section_trail(\core_courseformat\base $format, \section_info $section): array {
         $trail = [];
         if ($section->is_delegated() && ($component = $section->get_component_instance())) {
             $parent = $component->get_parent_section();
             if ($parent) {
-                $trail[] = $format->get_section_name($parent);
+                $trail[] = text::plain($format->get_section_name($parent));
             }
         }
-        $trail[] = $format->get_section_name($section);
+        $trail[] = text::plain($format->get_section_name($section));
         return $trail;
     }
 
@@ -88,7 +88,7 @@ class context_info {
         if ($position !== false) {
             $parts[] = get_string('sectionxofy', 'format_customtiles', ['x' => $position + 1, 'y' => count($numbers)]);
         } else {
-            $parts[] = $format->get_section_name($section);
+            $parts[] = text::plain($format->get_section_name($section));
         }
         return $parts;
     }

@@ -27,6 +27,7 @@ require_once($CFG->libdir . '/adminlib.php');
 
 use core\output\notification;
 use format_customtiles\api;
+use format_customtiles\local\text;
 
 admin_externalpage_setup('format_customtiles_categories');
 
@@ -52,7 +53,7 @@ if ($action === 'delete' && $id) {
     }
     echo $OUTPUT->header();
     echo $OUTPUT->confirm(
-        get_string('confirmdeletecat', 'format_customtiles', s($category->code . ' · ' . format_string($category->name))),
+        get_string('confirmdeletecat', 'format_customtiles', s($category->code) . ' · ' . format_string($category->name)),
         new single_button(
             new moodle_url($pageurl, ['action' => 'delete', 'id' => $id, 'confirm' => 1, 'sesskey' => sesskey()]),
             get_string('delete'),
@@ -89,7 +90,7 @@ foreach (api::get_categories() as $category) {
     $badge = api::export_badge($category);
     $rows[] = [
         'code' => $category->code,
-        'name' => format_string($category->name),
+        'name' => text::plain(format_string($category->name)),
         'color' => $category->color,
         'style' => $badge['style'],
         'editurl' => (new moodle_url($pageurl, ['action' => 'edit', 'id' => $category->id]))->out(false),

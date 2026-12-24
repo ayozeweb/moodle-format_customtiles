@@ -27,6 +27,7 @@ namespace format_customtiles\output;
 use format_customtiles\local\course_data;
 use format_customtiles\local\hero;
 use format_customtiles\local\skin;
+use format_customtiles\local\text;
 
 /**
  * Course page in the Moodle app (see db/mobile.php).
@@ -92,7 +93,14 @@ JS;
         course_data::register_visit((int)$course->id);
         $hero = hero::export($model, $format, true);
 
-        $sections = array_values($model->get_sections());
+        // The template escapes everything (see escape()), so names formatted by the core go in as plain text.
+        $sections = array_map(
+            fn($s) => ['name' => text::plain($s['name'])] + $s,
+            array_values($model->get_sections())
+        );
+        if (!empty($hero->continue)) {
+            $hero->continue->name = text::plain($hero->continue->name);
+        }
         // The "Section x of y" line counts as the course page does: without the general section.
         $count = count(array_filter($sections, fn($s) => $s['num'] > 0));
         foreach ($sections as $i => &$section) {

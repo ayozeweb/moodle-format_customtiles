@@ -91,5 +91,10 @@ function xmldb_format_customtiles_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026112200, 'format', 'customtiles');
     }
 
+    if ($oldversion < 2026122400) {
+        // 0.8.0, last review: new event observers (course reset, section deleted); nothing to migrate.
+        upgrade_plugin_savepoint(true, 2026122400, 'format', 'customtiles');
+    }
+
     return true;
 }

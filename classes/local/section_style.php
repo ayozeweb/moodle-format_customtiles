@@ -257,6 +257,22 @@ class section_style {
     }
 
     /**
+     * Copy the cover files of a section to another section of the same course.
+     *
+     * @param int $courseid
+     * @param int $fromid section id
+     * @param int $toid section id
+     */
+    public static function copy_cover(int $courseid, int $fromid, int $toid): void {
+        $fs = get_file_storage();
+        $contextid = \context_course::instance($courseid)->id;
+        $fs->delete_area_files($contextid, 'format_customtiles', self::FILEAREA, $toid);
+        foreach ($fs->get_area_files($contextid, 'format_customtiles', self::FILEAREA, $fromid, 'id', false) as $file) {
+            $fs->create_file_from_storedfile(['itemid' => $toid], $file);
+        }
+    }
+
+    /**
      * Name of the WebP variant of a cover.
      *
      * @param string $filename

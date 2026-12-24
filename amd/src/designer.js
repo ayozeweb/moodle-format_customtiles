@@ -30,7 +30,7 @@ import {setUserPreference} from 'core_user/repository';
 import {init as initPreview} from 'format_customtiles/sectionpreview';
 
 /**
- * Visible name of the section a button belongs to.
+ * Name of the section a button belongs to, as HTML (already escaped by the server): modal titles are HTML.
  *
  * @param {HTMLElement} button
  * @returns {String}
@@ -38,7 +38,7 @@ import {init as initPreview} from 'format_customtiles/sectionpreview';
 const nameOf = (button) => {
     const holder = button.closest('.fct-designunits__item, [data-region="fct-designtile"]');
     const name = holder ? holder.querySelector('[data-region="name"]') : null;
-    return name ? name.textContent.trim() : '';
+    return name ? name.innerHTML.trim() : '';
 };
 
 /**
