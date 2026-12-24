@@ -1,0 +1,32 @@
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+// Linear progress bar (value in --fct-pct).
+.fct-progress {
+  block-size: .5rem;
+  border-radius: 999px;
+  background: var(--fct-surface2);
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fct-border) 40%, transparent);
+  overflow: hidden;
+}
+
+.fct-progress__bar {
+  display: block;
+  inline-size: var(--fct-pct, 0%);
+  block-size: 100%;
+  border-radius: inherit;
+  background: var(--fct-primary);
+  transition: inline-size calc(var(--fct-dur) * 3) var(--fct-ease);
+}

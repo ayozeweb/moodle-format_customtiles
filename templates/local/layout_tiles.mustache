@@ -1,0 +1,46 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template format_customtiles/local/layout_tiles
+
+    Responsive grid of section tiles.
+
+    Example context (json):
+    {
+        "tiles": [
+            {
+                "id": 1, "num": 1, "displaynum": "1", "name": "Section", "url": "#", "state": "inprogress",
+                "statelabel": "In progress", "stateicon": "fa-circle-half-stroke",
+                "summary": "Summary", "activitieslabel": "3 activities", "hasprogress": true,
+                "percent": 33, "progresslabel": "1 of 3 completed"
+            }
+        ]
+    }
+}}
+<ul class="fct-tiles{{#isbento}} fct-tiles--bento{{/isbento}}" data-for="ct_tiles">
+    {{#tiles}}
+        <li class="fct-tile fct-item fct-tile--{{state}}{{#iscurrent}} fct-tile--current{{/iscurrent}}" data-section-id="{{id}}">
+            <div class="fct-tile__cover{{#hascolor}} fct-has-color{{/hascolor}}" aria-hidden="true"
+                 style="--fct-vt: fct-cover-{{id}};{{#hascolor}}{{coverstyle}}{{/hascolor}}">
+                {{> format_customtiles/local/cover }}
+            </div>
+            <div class="fct-tile__body">
+                {{> format_customtiles/local/tile_body }}
+            </div>
+        </li>
+    {{/tiles}}
+</ul>

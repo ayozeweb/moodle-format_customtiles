@@ -1,0 +1,97 @@
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+// Large cards: one per row, cover beside the text from 37.5rem of available width.
+.fct-cards {
+  display: grid;
+  gap: var(--fct-space-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fct-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  border-radius: var(--fct-radius);
+  background: var(--fct-surface);
+  box-shadow: var(--fct-shadow-1);
+  overflow: hidden;
+  transition: box-shadow var(--fct-dur) var(--fct-ease);
+
+  &:hover {
+    box-shadow: var(--fct-shadow-2);
+  }
+
+  &--current {
+    box-shadow: 0 0 0 2px var(--fct-primary), var(--fct-shadow-1);
+  }
+
+  &--locked {
+    background: var(--fct-surface2);
+  }
+}
+
+.fct-card__cover {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 6;
+  background: linear-gradient(135deg, var(--fct-primary), color-mix(in srgb, var(--fct-primary) 40%, var(--fct-accent)));
+  color: var(--fct-onprimary);
+
+  .fct-card--locked & {
+    background: var(--fct-surface2);
+    color: var(--fct-muted);
+  }
+}
+
+.fct-card__num {
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.fct-card__body {
+  padding: var(--fct-space-3) var(--fct-space-3) var(--fct-space-4);
+}
+
+.fct-cards .fct-item__summary {
+  display: block;
+}
+
+@container fct-main (min-width: 37.5rem) {
+  .fct-card {
+    grid-template-columns: minmax(10rem, 32%) minmax(0, 1fr);
+  }
+
+  .fct-card__cover {
+    aspect-ratio: auto;
+    min-block-size: 9rem;
+  }
+
+  .fct-cards .fct-item__title {
+    font-size: 1.25rem;
+  }
+
+  .fct-card__body {
+    padding: var(--fct-space-4);
+  }
+}
+
+@container fct-main (min-width: 64rem) {
+  .fct-cards {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

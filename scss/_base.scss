@@ -1,0 +1,57 @@
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+.fct-root {
+  font-family: var(--fct-font);
+  font-size: max(1rem, var(--fct-fs-base));
+  line-height: var(--fct-lh);
+  color: var(--fct-text);
+
+  :where(a, button, [tabindex]):focus-visible {
+    outline: var(--fct-focus);
+    outline-offset: 2px;
+    border-radius: var(--fct-radius-s);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fct-root *,
+  .fct-root *::before,
+  .fct-root *::after {
+    animation-duration: 0s;
+    animation-iteration-count: 1;
+    transition-duration: 0s;
+    scroll-behavior: auto;
+  }
+}
+
+// Course overview page: the skin background (matters for dark skins) with a small inner gutter.
+.fct-root--page {
+  padding: var(--fct-space-2) var(--fct-space-2) var(--fct-space-3);
+  border-radius: var(--fct-radius-l);
+  background: var(--fct-bg);
+}
+
+@media (min-width: 48rem) {
+  .fct-root--page {
+    padding-inline: var(--fct-space-4);
+  }
+}
+
+// Right-to-left languages: arrows and chevrons point the way the reading goes (the layouts already use
+// logical properties, so only the direction of these icons changes).
+[dir="rtl"] :is(.fct-root, .fct-secnav) :is(.fa-arrow-left, .fa-arrow-right, .fa-chevron-left, .fa-chevron-right) {
+  transform: scaleX(-1);
+}

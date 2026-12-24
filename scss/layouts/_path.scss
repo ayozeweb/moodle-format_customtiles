@@ -1,0 +1,108 @@
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+// Learning path: vertical route with connected nodes.
+.fct-path {
+  --fct-node: 2.75rem;
+
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: none;
+}
+
+.fct-step {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--fct-node) minmax(0, 1fr);
+  column-gap: var(--fct-space-3);
+  padding-block-end: var(--fct-space-3);
+
+  // Connector to the next step; filled when this step is completed.
+  &:not(:last-child)::before {
+    content: "";
+    position: absolute;
+    inset-block: var(--fct-node) 0;
+    inset-inline-start: calc(var(--fct-node) / 2 - 2px);
+    inline-size: 4px;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--fct-border) 45%, var(--fct-surface));
+  }
+
+  &--completed:not(:last-child)::before {
+    background: var(--fct-success);
+  }
+}
+
+.fct-step__node {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  inline-size: var(--fct-node);
+  block-size: var(--fct-node);
+  border-radius: 50%;
+  border: 3px solid var(--fct-primary);
+  background: var(--fct-surface);
+  color: var(--fct-primary);
+  font-weight: 800;
+
+  .fct-step--completed & {
+    background: var(--fct-success);
+    border-color: var(--fct-success);
+    color: var(--fct-surface);
+  }
+
+  .fct-step--inprogress & {
+    background: var(--fct-primary);
+    color: var(--fct-onprimary);
+  }
+
+  .fct-step--locked & {
+    border-style: dashed;
+    border-color: var(--fct-border);
+    color: var(--fct-muted);
+    background: var(--fct-surface2);
+  }
+}
+
+.fct-step__card {
+  flex: none;
+  border-radius: var(--fct-radius);
+  background: var(--fct-surface);
+  box-shadow: var(--fct-shadow-1);
+
+  .fct-step--locked & {
+    background: var(--fct-surface2);
+    box-shadow: none;
+  }
+
+  .fct-step--current & {
+    box-shadow: 0 0 0 2px var(--fct-primary), var(--fct-shadow-1);
+  }
+}
+
+.fct-path .fct-item__summary {
+  display: block;
+}
+
+.fct-step.fct-item:focus-within {
+  outline: none;
+
+  .fct-step__card {
+    outline: var(--fct-focus);
+    outline-offset: 2px;
+  }
+}

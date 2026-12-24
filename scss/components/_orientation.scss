@@ -1,0 +1,292 @@
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+// Orientation: skip link, context bar, course map, secondary button and print rules.
+.fct-skip {
+  position: fixed;
+  inset-block-start: .5rem;
+  inset-inline-start: .5rem;
+  z-index: 2000;
+  padding: .75rem 1rem;
+  border-radius: .5rem;
+  background: #111827;
+  color: #fff;
+  font-weight: 700;
+  transform: translateY(-200%);
+
+  &:focus,
+  &:focus-visible {
+    transform: none;
+    color: #fff;
+    outline: 3px solid #fde047;
+    outline-offset: 2px;
+  }
+}
+
+.fct-ctxbar {
+  display: flex;
+  align-items: center;
+  gap: var(--fct-space-2);
+  margin-block: var(--fct-space-2) var(--fct-space-3);
+  padding: .125rem var(--fct-space-2);
+  border-radius: var(--fct-radius);
+  background: var(--fct-surface2);
+  color: var(--fct-text);
+  font-size: .9375rem;
+}
+
+// One line: the text truncates, the controls keep their 44 px.
+.fct-ctxbar__text {
+  flex: 1 1 auto;
+  min-inline-size: 0;
+  margin: 0;
+  padding-inline-start: var(--fct-space-2);
+  display: flex;
+  align-items: center;
+  gap: .35rem;
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+// Long section names shorten; the position ("Activity 3 of 9") is always shown in full.
+.fct-ctxbar__part {
+  min-inline-size: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.fct-ctxbar__part--keep,
+.fct-ctxbar__sep {
+  flex: none;
+}
+
+.fct-ctxbar__back,
+.fct-ctxbar__map {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: .4rem;
+  min-inline-size: var(--fct-touch);
+  min-block-size: var(--fct-touch);
+  border-radius: var(--fct-radius);
+  color: var(--fct-primary);
+  font-weight: 600;
+}
+
+.fct-ctxbar__back + .fct-ctxbar__text {
+  padding-inline-start: 0;
+}
+
+.fct-ctxbar__map {
+  padding-inline: var(--fct-space-2);
+}
+
+// Phones: the context bar already says where you are and takes you back, so the breadcrumb
+// (which repeats it) gives its room to the content, unless the course asks to keep it.
+@media (max-width: 47.99rem) {
+  body.format-customtiles:not(.editing, .fct-keepcrumb) #page-navbar {
+    display: none;
+  }
+}
+
+@media (max-width: 29.99rem) {
+  .fct-ctxbar__maplabel {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.fct-btn--secondary {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  background: var(--fct-surface2);
+  color: var(--fct-text);
+  box-shadow: inset 0 0 0 1px var(--fct-border);
+
+  &:hover,
+  &:focus-visible {
+    color: var(--fct-text);
+    text-decoration: none;
+    background: var(--fct-surface);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--fct-text);
+    outline-offset: 3px;
+  }
+}
+
+.fct-map {
+  max-inline-size: 60rem;
+  padding: var(--fct-space-3);
+  border-radius: var(--fct-radius-l);
+  background: var(--fct-bg);
+  color: var(--fct-text);
+
+  a {
+    color: var(--fct-primary);
+  }
+}
+
+.fct-map__sections,
+.fct-map__activities {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.fct-map__section {
+  margin-block-end: var(--fct-space-4);
+  padding: var(--fct-space-3);
+  border-radius: var(--fct-radius);
+  background: var(--fct-surface);
+  box-shadow: var(--fct-shadow-1);
+  break-inside: avoid;
+}
+
+.fct-map__sectiontitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fct-space-2) var(--fct-space-3);
+  margin: 0 0 var(--fct-space-2);
+  font-size: 1.125rem;
+}
+
+.fct-map__activities li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fct-space-2);
+  min-block-size: var(--fct-touch);
+  padding-block: .25rem;
+  border-block-start: 1px solid color-mix(in srgb, var(--fct-border) 30%, transparent);
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--fct-touch);
+  }
+}
+
+.fct-herowrap .fct-hero__actions {
+  align-items: stretch;
+}
+
+// Print: content and course map only.
+@media print {
+  .fct-skip,
+  .fct-ctxbar__map,
+  .fct-btn,
+  .fct-carousel__nav,
+  .fct-legend summary::marker {
+    display: none;
+  }
+
+  .fct-root {
+    color: #000;
+    background: #fff;
+  }
+
+  .fct-hero,
+  .fct-tile,
+  .fct-card,
+  .fct-step__card,
+  .fct-slide,
+  .fct-map__section,
+  .fct-legend {
+    box-shadow: none;
+    border: 1px solid #999;
+    break-inside: avoid;
+  }
+
+  .fct-hero__media,
+  .fct-tile__cover,
+  .fct-card__cover,
+  .fct-slide__cover,
+  .fct-cover__img {
+    display: none;
+  }
+
+  .fct-carousel__track {
+    display: block;
+    overflow: visible;
+  }
+
+  .fct-slide {
+    margin-block-end: var(--fct-space-3);
+    min-block-size: 0;
+  }
+
+  .fct-item__summary {
+    display: block;
+  }
+
+  .fct-legend:not([open]) .fct-legend__list {
+    display: grid;
+  }
+
+  .fct-item__link::after {
+    display: none;
+  }
+}
+
+// Touch targets inside the format: map links and the core completion buttons on section pages.
+.fct-map a,
+.fct-root .activity-completion .btn {
+  min-block-size: var(--fct-touch);
+}
+
+.fct-map__sectiontitle a,
+.fct-map > p a {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: var(--fct-touch);
+}
+
+// Units inside a section of the course map.
+.fct-map__units {
+  margin: var(--fct-space-2) 0 0;
+  padding: 0 0 0 var(--fct-space-3);
+  list-style: none;
+  border-inline-start: 3px solid color-mix(in srgb, var(--fct-primary) 45%, transparent);
+}
+
+.fct-map__unit {
+  padding-block: var(--fct-space-2);
+}
+
+.fct-map__unittitle {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--fct-space-2) var(--fct-space-3);
+  margin: 0;
+  font-size: 1rem;
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--fct-touch);
+  }
+}

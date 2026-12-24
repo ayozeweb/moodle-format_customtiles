@@ -1,0 +1,180 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template format_customtiles/local/content
+
+    Course page: skin wrapper, hero and the selected layout. In edit mode (or inside a
+    section) the core content is rendered so the reactive editor keeps working.
+
+    Example context (json):
+    {
+        "skin": "light",
+        "tokens": "--fct-primary:#1d4ed8",
+        "layout": "tiles",
+        "isindex": true,
+        "contextid": 1,
+        "mapurl": "#",
+        "hasctx": true,
+        "parts": [{"text": "Section", "last": true}],
+        "haslogos": true,
+        "logos": [{"src": "#", "alt": "Logo"}],
+        "haslegend": true,
+        "legend": [{"code": "AF", "name": "Training activity", "style": "--fct-cat-bg:#1d4ed8;--fct-cat-fg:#ffffff"}],
+        "showtiles": true,
+        "hastiles": true,
+        "tilecount": 1,
+        "variants": [{"cssclass": "", "istiles": true}],
+        "hero": {
+            "title": "Example course",
+            "summary": "A short description.",
+            "hasprogress": true,
+            "percent": 40,
+            "ringoffset": 60,
+            "progresslabel": "2 of 5 completed",
+            "haspills": true,
+            "pills": [{"icon": "fa-layer-group", "text": "6 sections"}],
+            "continue": {"url": "#", "name": "Activity"},
+            "continuelabel": "Continue where you left off"
+        },
+        "tiles": [
+            {
+                "id": 1, "num": 1, "displaynum": "1", "name": "Section", "url": "#", "state": "inprogress",
+                "statelabel": "In progress", "stateicon": "fa-circle-half-stroke",
+                "summary": "Summary", "activitieslabel": "3 activities", "hasprogress": true,
+                "percent": 33, "progresslabel": "1 of 3 completed"
+            }
+        ]
+    }
+}}
+<div class="fct-root{{#showtiles}} fct-root--page{{/showtiles}}{{#sectionview}} fct-root--page fct-root--section{{/sectionview}}" data-fct-skin="{{skin}}" data-fct-layout="{{layout}}" style="{{tokens}}">
+    {{#hasctx}}
+        {{> format_customtiles/local/ctxbar }}
+    {{/hasctx}}
+    {{#sechead}}
+        <div class="fct-main">
+            {{> format_customtiles/local/section_header }}
+        </div>
+    {{/sechead}}
+    {{#candesign}}
+        {{> format_customtiles/local/design_toolbar }}
+    {{/candesign}}
+    {{#isindex}}
+        {{#hero}}
+            {{> format_customtiles/local/hero }}
+        {{/hero}}
+    {{/isindex}}
+    {{#showtiles}}
+        <div class="fct-main" id="fct-main">
+            <h2 class="accesshide">{{{title}}}</h2>
+            {{#hastiles}}
+                {{#variants}}
+                    <div class="fct-variant {{cssclass}}">
+                        {{#istiles}}{{> format_customtiles/local/layout_tiles }}{{/istiles}}
+                        {{#iscards}}{{> format_customtiles/local/layout_cards }}{{/iscards}}
+                        {{#ispath}}{{> format_customtiles/local/layout_path }}{{/ispath}}
+                        {{#isbento}}{{> format_customtiles/local/layout_tiles }}{{/isbento}}
+                        {{#islist}}{{> format_customtiles/local/layout_list }}{{/islist}}
+                        {{#iscarousel}}{{> format_customtiles/local/layout_carousel }}{{/iscarousel}}
+                    </div>
+                {{/variants}}
+            {{/hastiles}}
+        </div>
+        {{#js}}
+            require(['core_courseformat/local/content'], function(component) {
+                component.init('#page', {}, null, null);
+            });
+            {{#hascarousel}}
+            require(['format_customtiles/carousel'], function(carousel) {
+                carousel.init();
+            });
+            {{/hascarousel}}
+        {{/js}}
+    {{/showtiles}}
+    {{#showdesign}}
+        <div class="fct-main">
+            {{> format_customtiles/local/design_grid }}
+        </div>
+        {{#js}}
+            {{! The course index and the reactive course editor need the core content component. }}
+            require(['core_courseformat/local/content'], function(component) {
+                component.init('#page', {}, null, null);
+            });
+        {{/js}}
+    {{/showdesign}}
+    {{#emptycourse}}
+        <p class="fct-empty"><i class="fa-regular fa-folder-open" aria-hidden="true"></i> {{#str}} emptycourse, format_customtiles {{/str}}</p>
+    {{/emptycourse}}
+    {{^showtiles}}
+        {{^showdesign}}
+            {{> core_courseformat/local/content }}
+        {{/showdesign}}
+    {{/showtiles}}
+    {{#emptysection}}
+        <p class="fct-empty"><i class="fa-regular fa-folder-open" aria-hidden="true"></i> {{#str}} emptysection, format_customtiles {{/str}}</p>
+    {{/emptysection}}
+    {{#hassecnav}}
+        {{#secnav}}
+            <nav class="fct-secnav" aria-label="{{#str}} sectionnavigation, format_customtiles {{/str}}" data-region="fct-secnav">
+                {{#hasprevious}}
+                    <a class="fct-secnav__link fct-secnav__link--prev" href="{{previousurl}}" rel="prev" data-action="fct-prev">
+                        <i class="fa-solid fa-arrow-left" aria-hidden="true"></i>
+                        <span><span class="fct-secnav__hint">{{#str}} prevslide, format_customtiles {{/str}}</span>
+                        <span class="fct-secnav__name">{{{previousname}}}</span></span>
+                    </a>
+                {{/hasprevious}}
+                {{#hasnext}}
+                    <a class="fct-secnav__link fct-secnav__link--next" href="{{nexturl}}" rel="next" data-action="fct-next">
+                        <span><span class="fct-secnav__hint">{{#str}} nextslide, format_customtiles {{/str}}</span>
+                        <span class="fct-secnav__name">{{{nextname}}}</span></span>
+                        <i class="fa-solid fa-arrow-right" aria-hidden="true"></i>
+                    </a>
+                {{/hasnext}}
+            </nav>
+        {{/secnav}}
+    {{/hassecnav}}
+    {{#js}}
+        require(['format_customtiles/mapsheet'], function(mapsheet) {
+            mapsheet.init();
+        });
+        {{#hassecnav}}
+        require(['format_customtiles/swipenav'], function(swipenav) {
+            swipenav.init();
+        });
+        {{/hassecnav}}
+    {{/js}}
+    {{#haslogos}}
+        <div class="fct-strip" role="group" aria-label="{{#str}} logosaria, format_customtiles {{/str}}">
+            {{#logos}}<img src="{{src}}" alt="{{alt}}" height="48" loading="lazy">{{/logos}}
+        </div>
+    {{/haslogos}}
+    {{#haslegend}}
+        <details class="fct-legend">
+            <summary>{{#str}} legendtitle, format_customtiles {{/str}}</summary>
+            <ul class="fct-legend__list" aria-label="{{#str}} legend, format_customtiles {{/str}}">
+                {{#legend}}
+                    <li>
+                        <span class="fct-catbadge" style="{{style}}">
+                            {{#hasicon}}<i class="fa-solid fa-{{icon}}" aria-hidden="true"></i>{{/hasicon}}
+                            {{code}}
+                        </span>
+                        {{name}}
+                    </li>
+                {{/legend}}
+            </ul>
+        </details>
+    {{/haslegend}}
+</div>

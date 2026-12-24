@@ -1,0 +1,46 @@
+// This file is part of Moodle - http://moodle.org/
+//
+// Moodle is free software: you can redistribute it and/or modify
+// it under the terms of the GNU General Public License as published by
+// the Free Software Foundation, either version 3 of the License, or
+// (at your option) any later version.
+//
+// Moodle is distributed in the hope that it will be useful,
+// but WITHOUT ANY WARRANTY; without even the implied warranty of
+// MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+// GNU General Public License for more details.
+//
+// You should have received a copy of the GNU General Public License
+// along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+
+// Design tokens shared by every skin. Colour tokens (--fct-bg, --fct-primary...) are injected
+// per course by format_customtiles\local\skin::css_variables(), so only shape, spacing and
+// typography tokens live here. They inherit from Boost variables when they exist.
+.fct-root {
+  --fct-font-base: var(--bs-body-font-family, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif);
+  --fct-font: var(--fct-font-base);
+  --fct-font-heading: var(--fct-font);
+  --fct-fs-base: 1rem;
+  --fct-scale: 1.25;
+  --fct-lh: 1.55;
+  --fct-radius-s: .5rem;
+  --fct-radius: 1rem;
+  --fct-radius-l: 1.5rem;
+  --fct-shadow-1: 0 1px 2px rgb(15 23 42 / 8%), 0 1px 3px rgb(15 23 42 / 6%);
+  --fct-shadow-2: 0 4px 12px rgb(15 23 42 / 10%), 0 2px 4px rgb(15 23 42 / 6%);
+  --fct-space-1: .25rem;
+  --fct-space-2: .5rem;
+  --fct-space-3: 1rem;
+  --fct-space-4: 1.5rem;
+  --fct-space-5: 2.5rem;
+  --fct-touch: 2.75rem; // 44px minimum touch target.
+  --fct-focus: 3px solid var(--fct-primary);
+  --fct-ease: cubic-bezier(.2, .7, .2, 1);
+  --fct-dur: .2s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fct-root {
+    --fct-dur: 0s;
+  }
+}
