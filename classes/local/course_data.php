@@ -195,12 +195,28 @@ class course_data {
         $cache = \cache::make('format_customtiles', 'progress');
         $key = $this->userid . '_' . $this->course->id;
         $stored = $cache->get($key);
-        if (is_array($stored) && ($stored['rev'] ?? null) === (int)$this->course->cacherev) {
+        if (is_array($stored) && ($stored['rev'] ?? null) === (int)$this->course->cacherev && $this->can_open_all($stored['all'])) {
             return $this->progress = $stored;
         }
         $this->progress = $this->compute_progress();
         $cache->set($key, $this->progress);
         return $this->progress;
+    }
+
+    /**
+     * Whether the user can still open every activity of the cached figures. Access can change without a new
+     * course revision (a group left, a date reached), and then the figures have to be computed again.
+     *
+     * @param int[] $cmids
+     * @return bool
+     */
+    private function can_open_all(array $cmids): bool {
+        foreach ($cmids as $cmid) {
+            if (empty($this->modinfo->cms[$cmid]->uservisible)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /**
@@ -483,6 +499,10 @@ class course_data {
             'hasunits' => false,
         ] + section_style::export($section, (int)$this->course->id);
         if ($locked) {
+            // Only the name and the reason, as the core does: no details of what is inside.
+            $item['subtitle'] = '';
+            $item['minutes'] = 0;
+            $item['timelabel'] = '';
             $item['hascolor'] = false;
             $item['hascover'] = false;
         }
