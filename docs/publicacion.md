@@ -58,6 +58,10 @@ La 0.7.0 se comprobó así el 18-11-2026: instalación limpia del zip, actualiza
 curso con portada, categorías SEPE, unidad y alumno (la tarea creó las copias WebP y se conservaron las
 asignaciones), página del curso sin errores de JavaScript a 360 px y desinstalación sin restos.
 
+La 0.8.0 (`2026122400`) se comprobó el 24-12-2026: instalación limpia del zip en Moodle 5.3.2+, actualización desde
+el zip de la 0.7.1 con portada, icono, categoría y unidad (todo se conservó), curso abierto como alumno a 360, 768 y
+1280 px y formulario de aspecto como administrador, sin errores de JavaScript, y desinstalación sin restos.
+
 ## 4. Nueva versión de Moodle
 
 El flujo **Core watch** (`.github/workflows/core-watch.yml`) se ejecuta cada lunes contra `MOODLE_503_STABLE` y
