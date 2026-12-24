@@ -114,6 +114,25 @@ final class mobile_test extends \advanced_testcase {
     }
 
     /**
+     * At signs are always literal text, in names and in the course summary.
+     */
+    public function test_escaping_at_sign(): void {
+        $this->assertSame('ana&#64;example.com', mobile::escape('ana@example.com'));
+
+        $this->resetAfterTest();
+        [$course, $user] = $this->setup_course();
+        $this->setAdminUser();
+        update_course((object)['id' => $course->id, 'summary' => 'Contact: ana@example.com', 'summaryformat' => FORMAT_HTML]);
+        $section = get_fast_modinfo($course->id)->get_section_info(1);
+        course_update_section($course, $section, ['name' => 'Unit @ home']);
+        $this->setUser($user);
+        $html = mobile::mobile_course_view(['courseid' => $course->id])['templates'][0]['html'];
+        $this->assertStringContainsString('ana&#64;example.com', $html);
+        $this->assertStringContainsString('Unit &#64; home', $html);
+        $this->assertStringNotContainsString('@', $html);
+    }
+
+    /**
      * Only courses of this format.
      */
     public function test_other_format(): void {
