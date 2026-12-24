@@ -69,6 +69,11 @@
             {{> format_customtiles/local/section_header }}
         </div>
     {{/sechead}}
+    {{#hastrackingnotice}}
+        {{#trackingnotice}}
+            {{> format_customtiles/local/trackingnotice }}
+        {{/trackingnotice}}
+    {{/hastrackingnotice}}
     {{#candesign}}
         {{> format_customtiles/local/design_toolbar }}
     {{/candesign}}

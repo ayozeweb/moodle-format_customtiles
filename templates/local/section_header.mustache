@@ -24,7 +24,7 @@
     {
         "id": 4, "num": 2, "displaynum": "2", "state": "inprogress", "statelabel": "In progress",
         "stateicon": "fa-circle-half-stroke", "subtitle": "First steps", "timelabel": "1 h 30 min",
-        "activitieslabel": "3 activities", "hasprogress": true, "percent": 33,
+        "activitieslabel": "3 activities", "hasprogress": true, "percent": 33, "reporturl": "#",
         "progresslabel": "1 of 3 completed", "hasicon": true, "icon": "flask",
         "hascolor": true, "coverstyle": "--fct-c1:#0e7490;--fct-c2:#155e75;--fct-fg:#ffffff"
     }
@@ -46,6 +46,7 @@
         <div class="fct-sechead__row">
             <p class="fct-state fct-state--{{state}}"><i class="fa-solid {{stateicon}}" aria-hidden="true"></i> <span>{{statelabel}}</span></p>
             {{#hasprogress}}<p class="fct-item__meta">{{progresslabel}}</p>{{/hasprogress}}
+            {{#reporturl}}<a class="fct-sechead__report" href="{{reporturl}}"><i class="fa-solid fa-file-lines" aria-hidden="true"></i> {{#str}} followupreport, format_customtiles {{/str}}</a>{{/reporturl}}
         </div>
         {{> format_customtiles/local/units }}
     </div>

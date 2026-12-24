@@ -36,7 +36,9 @@ $url = new moodle_url('/course/format/customtiles/map.php', ['id' => $courseid])
 $PAGE->set_url($url);
 $PAGE->set_context($context);
 $PAGE->set_pagelayout('incourse');
-$PAGE->set_title(get_string('coursemap', 'format_customtiles'));
+$PAGE->set_title(get_string('coursemapof', 'format_customtiles', \format_customtiles\local\text::plain(
+    format_string($course->fullname, true, ['context' => $context])
+)));
 $PAGE->set_heading($course->fullname);
 $PAGE->navbar->add(get_string('coursemap', 'format_customtiles'));
 

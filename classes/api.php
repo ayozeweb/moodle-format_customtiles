@@ -15,10 +15,10 @@
 // along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Public API: activity categories.
+ * Public API: activity categories, course structure and progress.
  *
- * Other plugins (for example local_customreport) can use this class to read and import the
- * categories assigned to the activities of a course.
+ * Other plugins (for example local_customreport) can use this class to read the categories assigned to the
+ * activities of a course, its structure and the progress of its students. The contract is in docs/api.md.
  *
  * @package    format_customtiles
  * @copyright  2026 Ayoze M de Paz Paz
@@ -28,10 +28,12 @@
 namespace format_customtiles;
 
 use format_customtiles\local\color;
+use format_customtiles\local\course_data;
+use format_customtiles\local\section_style;
 use format_customtiles\local\text;
 
 /**
- * Activity categories API.
+ * Activity categories, course structure and progress API.
  *
  * @package    format_customtiles
  * @copyright  2026 Ayoze M de Paz Paz
@@ -159,7 +161,7 @@ class api {
             'code' => \core_text::substr(preg_replace('/[^A-Za-z0-9_-]/', '', strtoupper(trim($data->code))), 0, 20),
             'name' => \core_text::substr(trim(clean_param($data->name, PARAM_TEXT)), 0, 100),
             'color' => color::normalise($data->color ?? '') ?? '#1d4ed8',
-            'icon' => isset(\format_customtiles\local\section_style::get_icons()[$icon]) ? $icon : '',
+            'icon' => isset(section_style::get_icons()[$icon]) ? $icon : '',
             'timemodified' => $now,
         ];
         if (!empty($data->id)) {
@@ -214,6 +216,193 @@ class api {
         if ($check) {
             require_capability('format/customtiles:managecategories', \context_system::instance());
         }
+    }
+
+    /**
+     * Structure of a course: its sections, each followed by its units, with their activities.
+     *
+     * @param int $courseid
+     * @param bool $checkcapability false only for trusted internal callers (reports with their own permissions,
+     *                              scheduled tasks): they get the hidden sections and activities as well
+     * @return array[] sections ['id', 'num', 'parentid' (0 for sections), 'name', 'visible', 'minutes',
+     *                 'activities' => [['cmid', 'modname', 'name', 'visible', 'tracked', 'category' (code or '')]]]
+     */
+    public static function get_course_structure(int $courseid, bool $checkcapability = true): array {
+        $format = self::require_format($courseid);
+        $context = \context_course::instance($courseid);
+        $seehiddensections = true;
+        $seehiddenactivities = true;
+        if ($checkcapability) {
+            require_capability('format/customtiles:viewprogress', $context);
+            $seehiddensections = has_capability('moodle/course:viewhiddensections', $context);
+            $seehiddenactivities = has_capability('moodle/course:viewhiddenactivities', $context);
+        }
+        $modinfo = get_fast_modinfo($courseid);
+        $completion = new \completion_info($modinfo->get_course());
+        $categories = self::get_course_assignments($courseid);
+
+        $export = function (
+            \section_info $section,
+            int $parentid
+        ) use (
+            $format,
+            $modinfo,
+            $completion,
+            $categories,
+            $seehiddenactivities
+        ): array {
+            $activities = [];
+            foreach ($modinfo->sections[$section->section] ?? [] as $cmid) {
+                $cm = $modinfo->cms[$cmid];
+                if (!$cm->url || $cm->get_delegated_section_info() || (!$cm->visible && !$seehiddenactivities)) {
+                    continue;
+                }
+                $activities[] = [
+                    'cmid' => (int)$cm->id,
+                    'modname' => $cm->modname,
+                    'name' => text::plain($cm->get_formatted_name()),
+                    'visible' => (bool)$cm->visible,
+                    'tracked' => $completion->is_enabled($cm) != COMPLETION_TRACKING_NONE,
+                    'category' => $categories[(int)$cm->id]['code'] ?? '',
+                ];
+            }
+            return [
+                'id' => (int)$section->id,
+                'num' => (int)$section->section,
+                'parentid' => $parentid,
+                'name' => text::plain((string)$format->get_section_name($section)),
+                'visible' => (bool)$section->visible,
+                'minutes' => (int)(section_style::export($section, (int)$modinfo->get_course_id())['minutes'] ?? 0),
+                'activities' => $activities,
+            ];
+        };
+
+        $out = [];
+        foreach ($modinfo->get_listed_section_info_all() as $num => $section) {
+            if (!$section->visible && !$seehiddensections) {
+                continue;
+            }
+            $out[] = $export($section, 0);
+            foreach ($modinfo->sections[$num] ?? [] as $cmid) {
+                $unit = $modinfo->cms[$cmid]->get_delegated_section_info();
+                if ($unit && ($unit->visible || $seehiddensections)) {
+                    $out[] = $export($unit, (int)$section->id);
+                }
+            }
+        }
+        return $out;
+    }
+
+    /**
+     * Whether the current user may see the progress of a user in a course: their own, or that of the
+     * participants of their groups with format/customtiles:viewprogress.
+     *
+     * @param int $courseid
+     * @param int $userid
+     * @return bool
+     */
+    public static function can_view_progress(int $courseid, int $userid): bool {
+        global $CFG, $USER;
+        require_once($CFG->libdir . '/grouplib.php');
+        if (!isloggedin() || isguestuser() || isguestuser($userid)) {
+            return false;
+        }
+        $context = \context_course::instance($courseid);
+        if (!is_enrolled($context, $userid)) {
+            return false;
+        }
+        if ((int)$USER->id === $userid) {
+            return true;
+        }
+        return has_capability('format/customtiles:viewprogress', $context)
+            && groups_user_groups_visible(get_course($courseid), $userid);
+    }
+
+    /**
+     * Progress of a user in a course, with the same figures the user sees on the course page.
+     *
+     * Only what the user can open is counted. The figures of a section include those of its units, so
+     * sections and units must not be added together.
+     *
+     * @param int $courseid
+     * @param int $userid
+     * @param bool $checkcapability false only for trusted internal callers (reports with their own permissions,
+     *                              scheduled tasks)
+     * @return array ['enabled' (completion is on), 'done', 'total', 'percent' (null when nothing is tracked),
+     *               'sections' => [['id', 'done', 'total', 'percent']],
+     *               'activities' => [['cmid', 'completed', 'timecompleted' (0 if not completed)]]]
+     */
+    public static function get_user_progress(int $courseid, int $userid, bool $checkcapability = true): array {
+        global $DB;
+        $format = self::require_format($courseid);
+        if ($checkcapability && !self::can_view_progress($courseid, $userid)) {
+            throw new \required_capability_exception(
+                \context_course::instance($courseid),
+                'format/customtiles:viewprogress',
+                'nopermissions',
+                ''
+            );
+        }
+        $model = new course_data($format, $userid);
+        $progress = $model->get_progress();
+        $percent = fn(int $done, int $total): ?int => $total ? (int)floor(100 * $done / $total) : null;
+
+        $sections = [];
+        foreach (get_fast_modinfo($courseid, $userid)->get_section_info_all() as $num => $section) {
+            $row = $progress['sections'][$num] ?? null;
+            if (!$row) {
+                continue;
+            }
+            $sections[] = ['id' => (int)$section->id, 'done' => $row['done'], 'total' => $row['tracked'],
+                'percent' => $percent($row['done'], $row['tracked'])];
+        }
+
+        $activities = [];
+        if ($model->has_tracking()) {
+            $times = $DB->get_records_sql_menu(
+                "SELECT cmc.coursemoduleid, cmc.timemodified
+                   FROM {course_modules_completion} cmc
+                   JOIN {course_modules} cm ON cm.id = cmc.coursemoduleid
+                  WHERE cm.course = :courseid AND cmc.userid = :userid",
+                ['courseid' => $courseid, 'userid' => $userid]
+            );
+            $pending = array_flip($progress['pending']);
+            $cms = get_fast_modinfo($courseid)->cms;
+            $completion = new \completion_info($format->get_course());
+            foreach ($progress['all'] as $cmid) {
+                if (!isset($cms[$cmid]) || !$completion->is_enabled($cms[$cmid])) {
+                    continue;
+                }
+                $completed = !isset($pending[$cmid]);
+                $activities[] = ['cmid' => $cmid, 'completed' => $completed,
+                    'timecompleted' => $completed ? (int)($times[$cmid] ?? 0) : 0];
+            }
+        }
+        return [
+            'enabled' => $model->has_tracking(),
+            'done' => $progress['done'],
+            'total' => $progress['tracked'],
+            'percent' => $percent($progress['done'], $progress['tracked']),
+            'sections' => $sections,
+            'activities' => $activities,
+        ];
+    }
+
+    /**
+     * The format object of a course that uses Custom tiles.
+     *
+     * @param int $courseid
+     * @return \core_courseformat\base
+     */
+    private static function require_format(int $courseid): \core_courseformat\base {
+        global $CFG;
+        require_once($CFG->dirroot . '/course/lib.php');
+        require_once($CFG->libdir . '/completionlib.php');
+        $format = course_get_format($courseid);
+        if ($format->get_format() !== 'customtiles') {
+            throw new \moodle_exception('notcustomtiles', 'format_customtiles');
+        }
+        return $format;
     }
 
     /**

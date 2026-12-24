@@ -1,0 +1,51 @@
+{{!
+    This file is part of Moodle - http://moodle.org/
+
+    Moodle is free software: you can redistribute it and/or modify
+    it under the terms of the GNU General Public License as published by
+    the Free Software Foundation, either version 3 of the License, or
+    (at your option) any later version.
+
+    Moodle is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+    GNU General Public License for more details.
+
+    You should have received a copy of the GNU General Public License
+    along with Moodle.  If not, see <http://www.gnu.org/licenses/>.
+}}
+{{!
+    @template format_customtiles/local/report_activities
+
+    Activities of a section or unit in the progress report.
+
+    Example context (json):
+    {
+        "activitylist": [
+            {
+                "name": "Page", "url": "#", "icon": "#", "locked": false, "reason": "", "showstate": true,
+                "state": "completed", "stateicon": "fa-circle-check", "statelabel": "Completed",
+                "completedon": "3/12/26", "grade": "8.00",
+                "badge": {"code": "AE", "name": "Assessable activity", "label": "Category: Assessable activity",
+                    "style": "--fct-cat-bg:#b45309;--fct-cat-fg:#ffffff", "hasicon": false}
+            }
+        ]
+    }
+}}
+<ul class="fct-report__activities">
+    {{#activitylist}}
+        <li class="fct-report__activity">
+            <div class="fct-report__name">
+                <img src="{{icon}}" alt="" width="20" height="20">
+                {{#locked}}<span>{{{name}}}</span>{{/locked}}
+                {{^locked}}<a href="{{url}}">{{{name}}}</a>{{/locked}}
+                {{#badge}}{{> format_customtiles/local/catbadge }}{{/badge}}
+            </div>
+            <div class="fct-report__result">
+                {{#showstate}}<span class="fct-state fct-state--{{state}}"><i class="fa-solid {{stateicon}}" aria-hidden="true"></i> {{^completedon}}{{statelabel}}{{/completedon}}{{#completedon}}{{#str}} reportcompletedon, format_customtiles, {{completedon}} {{/str}}{{/completedon}}</span>{{/showstate}}
+                {{#grade}}<span class="fct-report__grade">{{#str}} reportgrade, format_customtiles, {{grade}} {{/str}}</span>{{/grade}}
+            </div>
+            {{#locked}}<div class="fct-item__reason">{{{reason}}}</div>{{/locked}}
+        </li>
+    {{/activitylist}}
+</ul>

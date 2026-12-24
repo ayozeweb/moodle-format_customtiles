@@ -36,8 +36,8 @@
                 "hasunits": true,
                 "units": [{"name": "Unit 1", "url": "#", "state": "completed", "statelabel": "Completed",
                     "stateicon": "fa-circle-check", "locked": false, "hasactivities": false, "activitylist": []}],
-                "activitylist": [{"name": "Page", "url": "#", "icon": "#", "tracked": true, "done": true,
-                    "statelabel": "Completed"}]
+                "activitylist": [{"name": "Page", "url": "#", "icon": "#", "showstate": true, "state": "completed",
+                    "stateicon": "fa-circle-check", "statelabel": "Completed", "locked": false}]
             }
         ]
     }
@@ -60,8 +60,9 @@
                         {{#activitylist}}
                             <li>
                                 <img src="{{icon}}" alt="" width="20" height="20">
-                                <a href="{{url}}">{{{name}}}</a>
-                                {{#tracked}}<span class="fct-state fct-state--{{#done}}completed{{/done}}{{^done}}pending{{/done}}">{{statelabel}}</span>{{/tracked}}
+                                {{#locked}}<span>{{{name}}}</span>{{/locked}}{{^locked}}<a href="{{url}}">{{{name}}}</a>{{/locked}}
+                                {{#showstate}}<span class="fct-state fct-state--{{state}}"><i class="fa-solid {{stateicon}}" aria-hidden="true"></i> {{statelabel}}</span>{{/showstate}}
+                                {{#locked}}<div class="fct-item__reason">{{{reason}}}</div>{{/locked}}
                             </li>
                         {{/activitylist}}
                     </ul>
@@ -80,8 +81,9 @@
                                         {{#activitylist}}
                                             <li>
                                                 <img src="{{icon}}" alt="" width="20" height="20">
-                                                <a href="{{url}}">{{{name}}}</a>
-                                                {{#tracked}}<span class="fct-state fct-state--{{#done}}completed{{/done}}{{^done}}pending{{/done}}">{{statelabel}}</span>{{/tracked}}
+                                                {{#locked}}<span>{{{name}}}</span>{{/locked}}{{^locked}}<a href="{{url}}">{{{name}}}</a>{{/locked}}
+                                                {{#showstate}}<span class="fct-state fct-state--{{state}}"><i class="fa-solid {{stateicon}}" aria-hidden="true"></i> {{statelabel}}</span>{{/showstate}}
+                                                {{#locked}}<div class="fct-item__reason">{{{reason}}}</div>{{/locked}}
                                             </li>
                                         {{/activitylist}}
                                     </ul>

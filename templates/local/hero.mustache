@@ -26,6 +26,7 @@
         "contextid": 1,
         "summary": "A short description.",
         "mapurl": "#",
+        "reporturl": "#",
         "hasimage": true,
         "image": "https://example.com/cover.jpg",
         "hasprogress": true,
@@ -67,6 +68,11 @@
             <a class="fct-btn fct-btn--secondary" href="{{mapurl}}" data-action="fct-map" data-contextid="{{contextid}}">
                 <span class="fct-btn__label"><i class="fa-solid fa-sitemap" aria-hidden="true"></i> {{#str}} coursemap, format_customtiles {{/str}}</span>
             </a>
+            {{#reporturl}}
+                <a class="fct-btn fct-btn--secondary" href="{{reporturl}}">
+                    <span class="fct-btn__label"><i class="fa-solid fa-chart-simple" aria-hidden="true"></i> {{#str}} myprogress, format_customtiles {{/str}}</span>
+                </a>
+            {{/reporturl}}
             {{#continue}}
                 <a class="fct-btn fct-btn--primary" href="{{url}}">
                     <span class="fct-btn__label">{{continuelabel}}</span>

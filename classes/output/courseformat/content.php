@@ -28,8 +28,10 @@ use core_courseformat\output\local\content as content_base;
 use format_customtiles\local\course_data;
 use format_customtiles\local\hero;
 use format_customtiles\local\layouts;
+use format_customtiles\local\progress_report;
 use format_customtiles\local\skin;
 use format_customtiles\local\text;
+use format_customtiles\local\tracking_check;
 use renderer_base;
 
 /**
@@ -124,10 +126,15 @@ class content extends content_base {
             }
             $model = new course_data($this->format);
             $data->hero = hero::export($model, $this->format, !$editing);
+            if (!$editing && !empty($data->hero->hasprogress)) {
+                $data->hero->reporturl = progress_report::url((int)$course->id);
+            }
             $data->showtiles = !$editing;
             if ($editing && has_capability('moodle/course:update', \context_course::instance($course->id))) {
                 // Edit mode: the teacher switches between the core structure view and the design view.
                 $data->candesign = true;
+                $data->trackingnotice = tracking_check::export($model, $course);
+                $data->hastrackingnotice = $data->trackingnotice !== null;
                 $data->courseid = (int)$course->id;
                 $data->designview = (bool)get_user_preferences('format_customtiles_designview', 0);
                 if ($data->designview) {
@@ -171,6 +178,9 @@ class content extends content_base {
             return;
         }
         $data->sechead = $view['item'] + ['eager' => true, 'priority' => true];
+        if ($view['item']['hasprogress']) {
+            $data->sechead['reporturl'] = progress_report::url((int)$this->format->get_courseid(), $sectionid);
+        }
         $data->emptysection = $view['item']['activities'] === 0 && !$view['item']['hasunits'];
         $previous = $view['previous'];
         $next = $view['next'];

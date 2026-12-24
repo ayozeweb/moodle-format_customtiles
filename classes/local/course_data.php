@@ -57,7 +57,7 @@ class course_data {
     private const VISIT_GAP = 30 * MINSECS;
 
     /** @var string[] State => icon (Font Awesome) used together with a text label. */
-    private const STATE_ICONS = [
+    public const STATE_ICONS = [
         self::STATE_LOCKED => 'fa-lock',
         self::STATE_HIDDEN => 'fa-eye-slash',
         self::STATE_PENDING => 'fa-circle',
@@ -89,8 +89,10 @@ class course_data {
         global $USER;
         $this->format = $format;
         $this->course = $format->get_course();
-        $this->modinfo = $format->get_modinfo();
         $this->userid = $userid ?? (int)$USER->id;
+        // For another user (progress API), what counts is what that user can see, not the current one.
+        $this->modinfo = $this->userid === (int)$USER->id
+            ? $format->get_modinfo() : get_fast_modinfo($this->course, $this->userid);
     }
 
     /**
@@ -204,6 +206,28 @@ class course_data {
     }
 
     /**
+     * Completion states of another user, in one query: the core loads the whole course at once (and caches it)
+     * for the current user only, and would issue one query per activity for anybody else.
+     *
+     * @return array|null cmid => completion state, null for the current user
+     */
+    private function load_other_user_states(): ?array {
+        global $DB, $USER;
+        if ($this->userid === (int)$USER->id) {
+            return null;
+        }
+        // What the user can see is checked activity by activity: load all the contexts at once.
+        \context_helper::preload_course($this->course->id);
+        return $DB->get_records_sql_menu(
+            "SELECT cmc.coursemoduleid, cmc.completionstate
+               FROM {course_modules_completion} cmc
+               JOIN {course_modules} cm ON cm.id = cmc.coursemoduleid
+              WHERE cm.course = :courseid AND cmc.userid = :userid",
+            ['courseid' => $this->course->id, 'userid' => $this->userid]
+        );
+    }
+
+    /**
      * Compute the figures for all sections with one pass (completion data of the whole course is loaded once).
      *
      * Sub-sections (units) are counted inside the section that contains them: the figures of a section
@@ -214,6 +238,7 @@ class course_data {
     private function compute_progress(): array {
         $completion = new \completion_info($this->course);
         $tracking = $this->has_tracking();
+        $states = $tracking ? $this->load_other_user_states() : null;
         $previousvisit = self::get_previous_visit((int)$this->course->id, $this->userid);
 
         // Own figures of every section (units included), and where each unit sits in its parent.
@@ -244,8 +269,9 @@ class course_data {
                     continue;
                 }
                 $row['tracked']++;
-                $data = $completion->get_data($cm, true, $this->userid);
-                if (in_array((int)$data->completionstate, [COMPLETION_COMPLETE, COMPLETION_COMPLETE_PASS])) {
+                $state = $states === null
+                    ? (int)$completion->get_data($cm, true)->completionstate : (int)($states[$cm->id] ?? 0);
+                if (in_array($state, [COMPLETION_COMPLETE, COMPLETION_COMPLETE_PASS])) {
                     $row['done']++;
                 } else {
                     $row['pending'][] = (int)$cm->id;
@@ -438,7 +464,7 @@ class course_data {
             'stateicon' => self::STATE_ICONS[$state],
             'is' . $state => true,
             'locked' => $locked,
-            'reason' => $locked ? (string)$section->availableinfo : '',
+            'reason' => $locked ? self::reason($section, $this->course) : '',
             'summary' => $locked ? '' : $this->excerpt($section, $context),
             'activities' => $row['activities'],
             'activitieslabel' => plural::activities((int)$row['activities']),
@@ -462,6 +488,18 @@ class course_data {
             $item['hascover'] = false;
         }
         return $item;
+    }
+
+    /**
+     * Why a section is locked, as HTML. With several conditions the core gives an object instead of a string,
+     * and names of activities come as tags to replace: format_info() solves both.
+     *
+     * @param \section_info $section
+     * @param \stdClass $course
+     * @return string
+     */
+    private static function reason(\section_info $section, \stdClass $course): string {
+        return $section->availableinfo ? \core_availability\info::format_info($section->availableinfo, $course) : '';
     }
 
     /**
