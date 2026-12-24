@@ -172,9 +172,9 @@ Criterios de aceptación:
 
 #### 3a. Matriz de conformidad (M, Opus)
 
-- [ ] **[DECISIÓN]** Pedir al propietario el texto vigente del Anexo IV y cualquier guía o lista de verificación del SEPE/SCE que use en inspecciones. Sin esos documentos, esta fase no puede cerrarse.
-- [ ] Crear `docs/conformidad_sepe.md` con una fila por requisito: apartado y cita literal, si aplica al formato de curso o a otro componente (plataforma, contenidos, tutoría), funcionalidad que lo cubre, prueba automática que lo demuestra, estado (cubierto / parcial / fuera de alcance).
-- [ ] Separar con claridad lo que es responsabilidad de este plugin de lo que corresponde a `local_customreport`, al tema o a la configuración del sitio. Un formato de curso no puede «cumplir el Anexo IV» por sí solo, y la documentación no debe sugerirlo.
+- [~] (texto oficial tomado del BOE el 24-12-2026; faltan las listas de verificación del SCE, si las hay) **[DECISIÓN]** Pedir al propietario el texto vigente del Anexo IV y cualquier guía o lista de verificación del SEPE/SCE que use en inspecciones. Sin esos documentos, esta fase no puede cerrarse.
+- [x] Crear `docs/conformidad_sepe.md` con una fila por requisito: apartado y cita literal, si aplica al formato de curso o a otro componente (plataforma, contenidos, tutoría), funcionalidad que lo cubre, prueba automática que lo demuestra, estado (cubierto / parcial / fuera de alcance).
+- [x] Separar con claridad lo que es responsabilidad de este plugin de lo que corresponde a `local_customreport`, al tema o a la configuración del sitio. Un formato de curso no puede «cumplir el Anexo IV» por sí solo, y la documentación no debe sugerirlo.
 
 #### 3b. Implementación (L, Sonnet tras fijar la matriz)
 

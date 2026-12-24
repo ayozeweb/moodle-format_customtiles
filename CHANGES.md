@@ -2,6 +2,15 @@
 
 Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Added
+- `docs/conformidad_sepe.md`: conformity matrix against Annex IV of Orden TMS/369/2019, with literal quotes from the BOE,
+  tests and a prioritised list of gaps.
+
+### Changed
+- README and teacher guides no longer say that the format meets Annex IV on its own.
+
 ## [0.8.0] - 2026-11-22
 
 ### Added

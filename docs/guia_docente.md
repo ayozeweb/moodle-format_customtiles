@@ -3,8 +3,9 @@
 *[English version](teacher_guide.md)*
 
 Custom tiles es un formato de curso para Moodle 5.3 que muestra las secciones como un panel visual, pensado
-primero para el móvil, y que cumple de serie los requisitos de usabilidad y accesibilidad de la teleformación
-para el empleo (SEPE/SCE, Orden TMS/369/2019, Anexo IV).
+primero para el móvil, y que ayuda con los requisitos de usabilidad y accesibilidad de la teleformación para el
+empleo (SEPE/SCE, Orden TMS/369/2019, Anexo IV). No los cumple por sí solo: la
+[matriz de conformidad](conformidad_sepe.md) dice qué depende del formato y qué de la plataforma, los contenidos y el centro.
 
 ## 1. Activarlo en un curso
 

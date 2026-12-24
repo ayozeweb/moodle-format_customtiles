@@ -2,9 +2,10 @@
 
 *[Versión en español](guia_docente.md)*
 
-Custom tiles is a course format for Moodle 5.3 that shows sections as a visual, mobile-first dashboard and meets
+Custom tiles is a course format for Moodle 5.3 that shows sections as a visual, mobile-first dashboard and helps with
 the usability and accessibility requirements of Spanish public employment e-learning (SEPE/SCE, Orden
-TMS/369/2019, Annex IV) out of the box.
+TMS/369/2019, Annex IV). It does not meet them on its own: the [conformity matrix](conformidad_sepe.md) (in Spanish)
+says what depends on the format and what on the platform, the content and the training centre.
 
 ## 1. Turning it on for a course
 

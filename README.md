@@ -4,8 +4,9 @@
 
 A Moodle 5.3 course format that makes courses beautiful, visual and *mobile-first*.
 One course can be shown with different layouts (tiles, cards, path, carousel…) and visual
-themes (palettes, shapes), while meeting the usability and accessibility requirements checked by
-Spanish public employment services (SEPE/SCE, Orden TMS/369/2019, Annex IV) without looking like an "official template".
+themes (palettes, shapes). It helps with the usability and accessibility checks of Spanish public employment services
+(SEPE/SCE, Orden TMS/369/2019, Annex IV) without looking like an "official template". No course format can meet Annex IV
+on its own: see the [conformity matrix](docs/conformidad_sepe.md) (in Spanish) for what is covered and what is missing.
 
 * Mobile-first (360 px up), touch targets ≥ 44 px, container queries, `prefers-reduced-motion`.
 * Design tokens as CSS variables (`--fct-*`) inheriting from Boost when available.
@@ -23,6 +24,7 @@ Requirements: Moodle 5.3 (MOODLE_503_STABLE), PHP 8.3/8.4.
 | Administrators / Administración | [Admin guide](docs/admin_guide.md) | [Guía de administración](docs/guia_admin.md) |
 | Performance and compatibility / Rendimiento y compatibilidad | — | [rendimiento.md](docs/rendimiento.md) |
 | Moodle app / App de Moodle | — | [app_movil.md](docs/app_movil.md) |
+| SEPE conformity / Conformidad SEPE | — | [conformidad_sepe.md](docs/conformidad_sepe.md) |
 | Releases / Publicación | — | [publicacion.md](docs/publicacion.md) |
 | Security / Seguridad | [SECURITY.md](SECURITY.md) | [Modelo de amenazas](docs/modelo_amenazas.md) |
 
@@ -62,8 +64,9 @@ Status and roadmap: see [STATUS.md](STATUS.md). License: GPL v3 or later.
 
 Formato de curso para Moodle 5.3 que hace los cursos bonitos, visuales y pensados primero para móvil y tablet.
 Un mismo curso puede mostrarse con distintos *layouts* (tiles, tarjetas, itinerario, carrusel…) y temas visuales,
-y cumple de serie los requisitos de usabilidad y accesibilidad de los servicios públicos de empleo (SEPE/SCE,
-Orden TMS/369/2019, Anexo IV) sin parecer una «plantilla oficial».
+y ayuda con los requisitos de usabilidad y accesibilidad que verifican los servicios públicos de empleo (SEPE/SCE,
+Orden TMS/369/2019, Anexo IV) sin parecer una «plantilla oficial». Ningún formato de curso cumple el Anexo IV por sí
+solo: la [matriz de conformidad](docs/conformidad_sepe.md) dice qué está cubierto y qué falta.
 
 * Mobile-first (desde 360 px), objetivos táctiles ≥ 44 px, *container queries*, respeto de `prefers-reduced-motion`.
 * Tokens de diseño como variables CSS (`--fct-*`) que heredan de Boost cuando existen.

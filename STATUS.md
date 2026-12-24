@@ -1,7 +1,7 @@
 # STATUS
 
 ## Hito actual
-Plan de mejora: fases 0, 1, 2, 4, 5, 6 y 7 hechas (0.8.0; la app verificada en el navegador), más la jerarquía módulo → unidad. Queda la 3 (Anexo IV).
+Plan de mejora: fases 0, 1, 2, 4, 5, 6 y 7 hechas (0.8.0; la app verificada en el navegador), más la jerarquía módulo → unidad. De la 3 está hecha la 3a (matriz del Anexo IV, `docs/conformidad_sepe.md`); queda la 3b.
 
 ## Hecho
 - Plugin `format_customtiles` 0.1.0 ALPHA (Moodle 5.3, `requires 2026100200`), instala sin errores.
@@ -98,10 +98,10 @@ Plan de mejora: fases 0, 1, 2, 4, 5, 6 y 7 hechas (0.8.0; la app verificada en e
 
 ## Bloqueos
 - Lector de pantalla (NVDA/VoiceOver) no disponible en el entorno: el recorrido lo tiene que hacer el propietario.
-- Fase 3 (Anexo IV): falta la sección de requisitos de la plataforma.
+- Fase 3b: decidir si el informe del tutor vive aquí o en `local_customreport`, y confirmar con el servicio público de empleo qué norma se aplica a los certificados actuales (ver `docs/conformidad_sepe.md`).
 
 ## Siguiente paso
-Fase 3 en cuanto llegue el Anexo IV. Pendiente del propietario: probar la app en un dispositivo físico, recorrido con lector de pantalla, decisión sobre logotipos públicos, fusionar en `main` con la etiqueta v0.8.0 y, tras un piloto, pasar a BETA y enviarlo al directorio de plugins.
+Fase 3b, empezando por las carencias de prioridad 1 de `docs/conformidad_sepe.md`: informe de seguimiento por módulo para el alumno, datos para el tutor y aviso cuando falta el seguimiento de finalización. Pendiente del propietario: probar la app en un dispositivo físico, recorrido con lector de pantalla, decisión sobre logotipos públicos, fusionar en `main` con la etiqueta v0.8.0 y, tras un piloto, pasar a BETA y enviarlo al directorio de plugins.
 
 ## Siguiente paso (histórico)
 Hito 2: hero con «Continuar», rejilla Tiles responsive, estados y progreso por sección (con MUC).
