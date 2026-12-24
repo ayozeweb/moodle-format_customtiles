@@ -105,6 +105,40 @@ final class course_data_test extends \advanced_testcase {
     }
 
     /**
+     * The empty general section is not drawn and is not a neighbour; with content it is both.
+     */
+    public function test_empty_general_section_is_not_listed(): void {
+        $this->resetAfterTest();
+        [$course, $user] = $this->setup_course();
+        $this->setUser($user);
+        $data = new course_data(course_get_format($course));
+        $listed = $data->get_listed_sections();
+        $this->assertSame([1, 2], array_column($listed, 'num'));
+        $this->assertSame([1, 2], array_column($listed, 'position'));
+        $this->assertNull($data->get_section_view($listed[0]['id'])['previous']);
+
+        $this->getDataGenerator()->create_module('page', ['course' => $course->id, 'section' => 0]);
+        $data = new course_data(course_get_format($course->id));
+        $listed = $data->get_listed_sections();
+        $this->assertSame([0, 1, 2], array_column($listed, 'num'));
+        $this->assertSame(0, $data->get_section_view($listed[1]['id'])['previous']['num']);
+    }
+
+    /**
+     * With something completed the course is continued, even if no activity is remembered.
+     */
+    public function test_continue_after_completing_without_remembered_activity(): void {
+        $this->resetAfterTest();
+        [$course, $user, $cms] = $this->setup_course();
+        $this->setUser($user);
+        $completion = new \completion_info(get_course($course->id));
+        $completion->update_state(get_fast_modinfo($course)->get_cm($cms[0]->cmid), COMPLETION_COMPLETE, $user->id);
+        $target = (new course_data(course_get_format($course->id)))->get_continue();
+        $this->assertSame((int)$cms[1]->cmid, $target['cmid']);
+        $this->assertFalse($target['isfirst']);
+    }
+
+    /**
      * Restricted sections are reported as locked with a reason.
      */
     public function test_locked_section(): void {

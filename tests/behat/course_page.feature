@@ -27,17 +27,18 @@ Feature: Custom tiles course page
     Then I should see "Learn the basics" in the ".fct-hero" "css_element"
     And I should not see "Secure coding" in the ".fct-hero" "css_element"
     And I should see "Start the course" in the ".fct-hero" "css_element"
-    And I should see "2 activities" in the ".fct-tile:nth-child(2)" "css_element"
-    And I should see "Not started" in the ".fct-tile:nth-child(2)" "css_element"
+    And I should see "2 activities" in the ".fct-tile:nth-child(1)" "css_element"
+    And I should see "Not started" in the ".fct-tile:nth-child(1)" "css_element"
     And ".fct-tiles" "css_element" should exist
+    And I should not see "General" in the ".fct-tiles" "css_element"
 
   @javascript
   Scenario: Progress and the continue button follow the completion of activities
     Given I am on the "Page A" "page activity" page logged in as "student1"
     And I toggle the manual completion state of "Page A"
     When I am on the "C1" "course" page
-    Then I should see "1 of 2 completed" in the ".fct-tile:nth-child(2)" "css_element"
-    And I should see "In progress" in the ".fct-tile:nth-child(2)" "css_element"
+    Then I should see "1 of 2 completed" in the ".fct-tile:nth-child(1)" "css_element"
+    And I should see "In progress" in the ".fct-tile:nth-child(1)" "css_element"
     And I should see "Continue where you left off" in the ".fct-hero" "css_element"
 
   Scenario: The course map lists every section and activity
@@ -61,19 +62,19 @@ Feature: Custom tiles course page
 
   Scenario: Opening a section shows its header, its activities and the way to the next one
     Given I am on the "C1" "course" page logged in as "student1"
-    When I click on "New section" "link" in the ".fct-tile:nth-child(2)" "css_element"
+    When I click on "New section" "link" in the ".fct-tile:nth-child(1)" "css_element"
     Then I should see "Section 1 of 3" in the ".fct-ctxbar" "css_element"
     And I should see "2 activities" in the ".fct-sechead" "css_element"
     And I should see "Page A"
     And I should see "Next section" in the ".fct-secnav" "css_element"
-    And I should see "General" in the ".fct-secnav" "css_element"
+    And I should not see "Previous section" in the ".fct-secnav" "css_element"
     And I click on "Next section" "link"
     And I should see "Section 2 of 3" in the ".fct-ctxbar" "css_element"
     And I should see "Page C"
 
   Scenario: An empty section says so
     Given I am on the "C1" "course" page logged in as "student1"
-    When I click on "New section" "link" in the ".fct-tile:nth-child(4)" "css_element"
+    When I click on "New section" "link" in the ".fct-tile:nth-child(3)" "css_element"
     Then I should see "This section has no activities yet."
 
   Scenario: The course name can be repeated in the header when the theme hides it
@@ -98,7 +99,7 @@ Feature: Custom tiles course page
       | assign   | Late essay | C1     | 2       | ##2 days ago## |
       | assign   | Far essay  | C1     | 2       | ##+60 days##   |
     And I am on the "C1" "course" page logged in as "student1"
-    When I click on "New section" "link" in the ".fct-tile:nth-child(3)" "css_element"
+    When I click on "New section" "link" in the ".fct-tile:nth-child(2)" "css_element"
     Then I should see "Due in 3 days" in the "Essay" "activity"
     And I should not see "Due in" in the "Far essay" "activity"
     And I should not see "Overdue" in the "Far essay" "activity"
@@ -111,9 +112,9 @@ Feature: Custom tiles course page
       | activity | name      | course | section | completion |
       | page     | Unit page | C1     | 4       | 1          |
     And I am on the "C1" "course" page logged in as "student1"
-    And I should see "1 unit" in the ".fct-tile:nth-child(4)" "css_element"
-    And I should see "1 activity" in the ".fct-tile:nth-child(4)" "css_element"
-    When I click on "New section" "link" in the ".fct-tile:nth-child(4)" "css_element"
+    And I should see "1 unit" in the ".fct-tile:nth-child(3)" "css_element"
+    And I should see "1 activity" in the ".fct-tile:nth-child(3)" "css_element"
+    When I click on "New section" "link" in the ".fct-tile:nth-child(3)" "css_element"
     Then I should see "Unit A" in the ".fct-sechead" "css_element"
     And I click on "Unit A" "link" in the ".fct-sechead" "css_element"
     And I should see "Unit 1 of 1" in the ".fct-ctxbar" "css_element"

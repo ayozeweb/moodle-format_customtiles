@@ -206,10 +206,17 @@
   max-inline-size: calc(100% - 20px - var(--fct-space-2));
 }
 
-// On phones the map and progress buttons fill their row instead of leaving gaps.
-@container fct-main (max-width: 30rem) {
-  .fct-hero__actions .fct-btn--secondary {
-    flex: 1 1 auto;
+// Way in from the course header, beside the progress ring.
+.fct-hero__report {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  min-block-size: var(--fct-touch);
+  color: var(--fct-primary);
+  font-weight: 600;
+
+  i {
+    font-size: .75em;
   }
 }
 
@@ -253,6 +260,7 @@
     }
   }
 
+  .fct-hero__report,
   .fct-sechead__report {
     display: none;
   }

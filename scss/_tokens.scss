@@ -26,8 +26,10 @@
   --fct-radius-s: .5rem;
   --fct-radius: 1rem;
   --fct-radius-l: 1.5rem;
-  --fct-shadow-1: 0 1px 2px rgb(15 23 42 / 8%), 0 1px 3px rgb(15 23 42 / 6%);
-  --fct-shadow-2: 0 4px 12px rgb(15 23 42 / 10%), 0 2px 4px rgb(15 23 42 / 6%);
+  // Hairline that draws the edge of every surface; elevation is only a soft, wide shadow.
+  --fct-line: color-mix(in srgb, var(--fct-border) 28%, transparent);
+  --fct-shadow-1: 0 0 0 1px var(--fct-line), 0 1px 2px rgb(15 23 42 / 4%);
+  --fct-shadow-2: 0 0 0 1px var(--fct-line), 0 12px 28px -8px rgb(15 23 42 / 18%);
   --fct-space-1: .25rem;
   --fct-space-2: .5rem;
   --fct-space-3: 1rem;

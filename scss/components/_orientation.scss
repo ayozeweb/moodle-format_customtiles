@@ -119,7 +119,7 @@
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  background: var(--fct-surface2);
+  background: var(--fct-surface);
   color: var(--fct-text);
   box-shadow: inset 0 0 0 1px var(--fct-border);
 
@@ -127,7 +127,7 @@
   &:focus-visible {
     color: var(--fct-text);
     text-decoration: none;
-    background: var(--fct-surface);
+    background: var(--fct-surface2);
   }
 
   &:focus-visible {

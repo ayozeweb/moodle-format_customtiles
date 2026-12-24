@@ -96,9 +96,9 @@ function xmldb_format_customtiles_upgrade($oldversion) {
         upgrade_plugin_savepoint(true, 2026122400, 'format', 'customtiles');
     }
 
-    if ($oldversion < 2026122402) {
+    if ($oldversion < 2026122403) {
         // 0.9.0: progress report, web services and a new capability; the shape of the caches does not change.
-        upgrade_plugin_savepoint(true, 2026122402, 'format', 'customtiles');
+        upgrade_plugin_savepoint(true, 2026122403, 'format', 'customtiles');
     }
 
     return true;

@@ -35,8 +35,8 @@
     content: "";
     position: absolute;
     inset-block: var(--fct-node) 0;
-    inset-inline-start: calc(var(--fct-node) / 2 - 2px);
-    inline-size: 4px;
+    inset-inline-start: calc(var(--fct-node) / 2 - 1px);
+    inline-size: 2px;
     border-radius: 2px;
     background: color-mix(in srgb, var(--fct-border) 45%, var(--fct-surface));
   }
@@ -54,10 +54,10 @@
   inline-size: var(--fct-node);
   block-size: var(--fct-node);
   border-radius: 50%;
-  border: 3px solid var(--fct-primary);
+  border: 2px solid var(--fct-border);
   background: var(--fct-surface);
-  color: var(--fct-primary);
-  font-weight: 800;
+  color: var(--fct-text);
+  font-weight: 700;
 
   .fct-step--completed & {
     background: var(--fct-success);
@@ -66,8 +66,10 @@
   }
 
   .fct-step--inprogress & {
+    border-color: var(--fct-primary);
     background: var(--fct-primary);
     color: var(--fct-onprimary);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--fct-primary) 18%, transparent);
   }
 
   .fct-step--locked & {
@@ -96,6 +98,11 @@
 
 .fct-path .fct-item__summary {
   display: block;
+}
+
+// What is done takes less room, so the step in progress stands out.
+.fct-step--completed :is(.fct-item__summary, .fct-item__subtitle, .fct-progress) {
+  display: none;
 }
 
 .fct-step.fct-item:focus-within {

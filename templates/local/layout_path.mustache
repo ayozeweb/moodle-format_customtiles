@@ -42,7 +42,7 @@
             <span class="fct-step__node" aria-hidden="true">
                 {{#iscompleted}}<i class="fa-solid fa-check"></i>{{/iscompleted}}
                 {{#islocked}}<i class="fa-solid fa-lock"></i>{{/islocked}}
-                {{^iscompleted}}{{^islocked}}{{position}}{{/islocked}}{{/iscompleted}}
+                {{^iscompleted}}{{^islocked}}{{#displaynum}}{{displaynum}}{{/displaynum}}{{^displaynum}}<i class="fa-solid fa-circle-info"></i>{{/displaynum}}{{/islocked}}{{/iscompleted}}
             </span>
             <div class="fct-step__card">
                 {{> format_customtiles/local/tile_body }}

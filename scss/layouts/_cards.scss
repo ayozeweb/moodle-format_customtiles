@@ -48,19 +48,6 @@
   display: grid;
   place-items: center;
   aspect-ratio: 16 / 6;
-  background: linear-gradient(135deg, var(--fct-primary), color-mix(in srgb, var(--fct-primary) 40%, var(--fct-accent)));
-  color: var(--fct-onprimary);
-
-  .fct-card--locked & {
-    background: var(--fct-surface2);
-    color: var(--fct-muted);
-  }
-}
-
-.fct-card__num {
-  font-size: 2.25rem;
-  font-weight: 800;
-  line-height: 1;
 }
 
 .fct-card__body {

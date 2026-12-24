@@ -62,37 +62,7 @@
   display: grid;
   place-items: center;
   aspect-ratio: 16 / 10;
-  background: linear-gradient(135deg, var(--fct-primary), color-mix(in srgb, var(--fct-primary) 40%, var(--fct-accent)));
-  color: var(--fct-onprimary);
-
-  .fct-tile:nth-child(4n + 2) & {
-    background: linear-gradient(135deg, color-mix(in srgb, var(--fct-primary) 70%, var(--fct-accent)), var(--fct-accent));
-  }
-
-  .fct-tile:nth-child(4n + 3) & {
-    background: linear-gradient(135deg, var(--fct-accent), color-mix(in srgb, var(--fct-accent) 55%, var(--fct-primary)));
-  }
-
-  .fct-tile:nth-child(4n) & {
-    background: linear-gradient(135deg, color-mix(in srgb, var(--fct-primary) 55%, var(--fct-text)), var(--fct-primary));
-  }
-
-  .fct-tile--locked & {
-    background: var(--fct-surface2);
-    --fct-hatch: color-mix(in srgb, var(--fct-border) 25%, transparent);
-
-    background-image: repeating-linear-gradient(45deg, transparent 0 8px, var(--fct-hatch) 8px 16px);
-    color: var(--fct-muted);
-  }
 }
-
-.fct-tile__num {
-  font-size: 2rem;
-  font-weight: 800;
-  line-height: 1;
-  opacity: .92;
-}
-
 
 @container fct-main (min-width: 37.5rem) {
   .fct-tiles {

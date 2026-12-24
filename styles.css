@@ -63,8 +63,9 @@
     --fct-radius-s: .5rem;
     --fct-radius: 1rem;
     --fct-radius-l: 1.5rem;
-    --fct-shadow-1: 0 1px 2px rgb(15 23 42 / 8%), 0 1px 3px rgb(15 23 42 / 6%);
-    --fct-shadow-2: 0 4px 12px rgb(15 23 42 / 10%), 0 2px 4px rgb(15 23 42 / 6%);
+    --fct-line: color-mix(in srgb, var(--fct-border) 28%, transparent);
+    --fct-shadow-1: 0 0 0 1px var(--fct-line), 0 1px 2px rgb(15 23 42 / 4%);
+    --fct-shadow-2: 0 0 0 1px var(--fct-line), 0 12px 28px -8px rgb(15 23 42 / 18%);
     --fct-space-1: .25rem;
     --fct-space-2: .5rem;
     --fct-space-3: 1rem;
@@ -123,24 +124,21 @@
 }
 
 .fct-hero {
+    --fct-tint-a: color-mix(in srgb, var(--fct-primary) 12%, var(--fct-surface));
+    --fct-tint-b: color-mix(in srgb, var(--fct-accent) 12%, var(--fct-surface));
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     margin-block: var(--fct-space-3) var(--fct-space-4);
-    background: var(--fct-surface);
+    background: radial-gradient(110% 160% at 100% 0%, var(--fct-tint-b), transparent 65%), linear-gradient(135deg, var(--fct-tint-a), var(--fct-surface) 75%), var(--fct-surface);
     border-radius: var(--fct-radius-l);
-    box-shadow: var(--fct-shadow-2);
+    box-shadow: var(--fct-shadow-1);
     overflow: hidden;
 }
 
 .fct-hero__media {
     aspect-ratio: 16/7;
     inline-size: 100%;
-    max-block-size: 11rem;
-    --fct-glow: color-mix(in srgb, var(--fct-accent) 55%, transparent);
-    --fct-hero-end: color-mix(in srgb, var(--fct-primary) 45%, var(--fct-accent));
-    --fct-hero-glow: radial-gradient(120% 140% at 100% 0%, var(--fct-glow), transparent 60%);
-    --fct-hero-base: linear-gradient(135deg, var(--fct-primary), var(--fct-hero-end));
-    background: var(--fct-hero-glow), var(--fct-hero-base);
+    max-block-size: 9rem;
 }
 .fct-hero__media img {
     display: block;
@@ -181,7 +179,7 @@
 .fct-pills {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--fct-space-2);
+    gap: var(--fct-space-1) var(--fct-space-3);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -191,19 +189,29 @@
     display: inline-flex;
     align-items: center;
     gap: 0.4rem;
-    padding: 0.25rem 0.75rem;
-    border-radius: 999px;
-    background: var(--fct-surface2);
-    color: var(--fct-text);
+    color: var(--fct-muted);
     font-size: 0.875rem;
     line-height: 1.5;
+}
+
+.fct-hero__progress {
+    display: flex;
+    align-items: center;
+    gap: var(--fct-space-3);
+    flex: 1 1 100%;
+}
+
+.fct-hero__done {
+    margin: 0;
+    color: var(--fct-text);
+    font-weight: 600;
 }
 
 .fct-ring {
     position: relative;
     flex: none;
-    inline-size: 4.5rem;
-    block-size: 4.5rem;
+    inline-size: 4rem;
+    block-size: 4rem;
 }
 .fct-ring svg {
     display: block;
@@ -217,7 +225,7 @@
 }
 
 .fct-ring__track {
-    stroke: var(--fct-surface2);
+    stroke: color-mix(in srgb, var(--fct-border) 30%, transparent);
 }
 
 .fct-ring__value {
@@ -252,7 +260,7 @@
 }
 
 .fct-btn--primary {
-    flex: 1 1 14rem;
+    flex: 1 1 12rem;
     background: var(--fct-primary);
     color: var(--fct-onprimary);
     box-shadow: var(--fct-shadow-1);
@@ -285,8 +293,30 @@
     grid-row: 1/span 2;
 }
 
+.fct-hero__map {
+    gap: 0.5rem;
+    min-inline-size: 3.5rem;
+}
+
+@container fct-hero (max-width: 29.99rem) {
+    .fct-hero__maplabel {
+        position: absolute;
+        inline-size: 1px;
+        block-size: 1px;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
+}
+
+@container fct-hero (min-width: 40rem) {
+    .fct-hero__progress {
+        flex: 0 1 auto;
+    }
+}
+
 @container fct-hero (min-width: 48rem) {
-    .fct-hero {
+    .fct-hero--image {
         grid-template-columns: minmax(0, 1fr) minmax(16rem, 38%);
     }
     .fct-hero__media {
@@ -299,12 +329,15 @@
         padding: var(--fct-space-4);
         align-content: center;
     }
+    .fct-hero__summary {
+        font-size: 1.0625rem;
+    }
 }
 .fct-progress {
-    block-size: 0.5rem;
+    flex: none;
+    block-size: 0.375rem;
     border-radius: 999px;
-    background: var(--fct-surface2);
-    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--fct-border) 40%, transparent);
+    background: color-mix(in srgb, var(--fct-border) 28%, transparent);
     overflow: hidden;
 }
 
@@ -315,6 +348,10 @@
     border-radius: inherit;
     background: var(--fct-primary);
     transition: inline-size calc(var(--fct-dur) * 3) var(--fct-ease);
+}
+
+:is(.fct-tile--completed, .fct-card--completed, .fct-slide--completed, .fct-step--completed, .fct-row--completed) .fct-progress__bar {
+    background: var(--fct-success);
 }
 
 .fct-state {
@@ -359,8 +396,9 @@
 .fct-item__title {
     margin: 0;
     font-family: var(--fct-font-heading);
-    font-size: 1rem;
+    font-size: 1.0625rem;
     font-weight: 700;
+    letter-spacing: -0.01em;
     line-height: 1.3;
     overflow-wrap: anywhere;
 }
@@ -404,7 +442,16 @@
     font-size: 0.875rem;
 }
 
-.fct-item .fct-state {
+.fct-item__foot {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--fct-space-1) var(--fct-space-3);
+}
+
+.fct-item :is(.fct-tile__body, .fct-card__body, .fct-slide__body) > .fct-progress,
+.fct-item :is(.fct-tile__body, .fct-card__body, .fct-slide__body) > .fct-item__foot:not(.fct-progress + *) {
     margin-block-start: auto;
 }
 
@@ -542,30 +589,6 @@
     display: grid;
     place-items: center;
     aspect-ratio: 16/10;
-    background: linear-gradient(135deg, var(--fct-primary), color-mix(in srgb, var(--fct-primary) 40%, var(--fct-accent)));
-    color: var(--fct-onprimary);
-}
-.fct-tile:nth-child(4n+2) .fct-tile__cover {
-    background: linear-gradient(135deg, color-mix(in srgb, var(--fct-primary) 70%, var(--fct-accent)), var(--fct-accent));
-}
-.fct-tile:nth-child(4n+3) .fct-tile__cover {
-    background: linear-gradient(135deg, var(--fct-accent), color-mix(in srgb, var(--fct-accent) 55%, var(--fct-primary)));
-}
-.fct-tile:nth-child(4n) .fct-tile__cover {
-    background: linear-gradient(135deg, color-mix(in srgb, var(--fct-primary) 55%, var(--fct-text)), var(--fct-primary));
-}
-.fct-tile--locked .fct-tile__cover {
-    background: var(--fct-surface2);
-    --fct-hatch: color-mix(in srgb, var(--fct-border) 25%, transparent);
-    background-image: repeating-linear-gradient(45deg, transparent 0 8px, var(--fct-hatch) 8px 16px);
-    color: var(--fct-muted);
-}
-
-.fct-tile__num {
-    font-size: 2rem;
-    font-weight: 800;
-    line-height: 1;
-    opacity: 0.92;
 }
 
 @container fct-main (min-width: 37.5rem) {
@@ -640,18 +663,6 @@
     display: grid;
     place-items: center;
     aspect-ratio: 16/6;
-    background: linear-gradient(135deg, var(--fct-primary), color-mix(in srgb, var(--fct-primary) 40%, var(--fct-accent)));
-    color: var(--fct-onprimary);
-}
-.fct-card--locked .fct-card__cover {
-    background: var(--fct-surface2);
-    color: var(--fct-muted);
-}
-
-.fct-card__num {
-    font-size: 2.25rem;
-    font-weight: 800;
-    line-height: 1;
 }
 
 .fct-card__body {
@@ -702,8 +713,8 @@
     content: "";
     position: absolute;
     inset-block: var(--fct-node) 0;
-    inset-inline-start: calc(var(--fct-node) / 2 - 2px);
-    inline-size: 4px;
+    inset-inline-start: calc(var(--fct-node) / 2 - 1px);
+    inline-size: 2px;
     border-radius: 2px;
     background: color-mix(in srgb, var(--fct-border) 45%, var(--fct-surface));
 }
@@ -719,10 +730,10 @@
     inline-size: var(--fct-node);
     block-size: var(--fct-node);
     border-radius: 50%;
-    border: 3px solid var(--fct-primary);
+    border: 2px solid var(--fct-border);
     background: var(--fct-surface);
-    color: var(--fct-primary);
-    font-weight: 800;
+    color: var(--fct-text);
+    font-weight: 700;
 }
 .fct-step--completed .fct-step__node {
     background: var(--fct-success);
@@ -730,8 +741,10 @@
     color: var(--fct-surface);
 }
 .fct-step--inprogress .fct-step__node {
+    border-color: var(--fct-primary);
     background: var(--fct-primary);
     color: var(--fct-onprimary);
+    box-shadow: 0 0 0 5px color-mix(in srgb, var(--fct-primary) 18%, transparent);
 }
 .fct-step--locked .fct-step__node {
     border-style: dashed;
@@ -756,6 +769,10 @@
 
 .fct-path .fct-item__summary {
     display: block;
+}
+
+.fct-step--completed :is(.fct-item__summary, .fct-item__subtitle, .fct-progress) {
+    display: none;
 }
 
 .fct-step.fct-item:focus-within {
@@ -799,7 +816,7 @@
     background: var(--fct-surface);
     box-shadow: var(--fct-shadow-2);
     overflow: hidden;
-    min-block-size: min(70vh, 32rem);
+    min-block-size: min(60vh, 28rem);
 }
 .fct-slide--locked {
     background: var(--fct-surface2);
@@ -812,18 +829,6 @@
     display: grid;
     place-items: center;
     aspect-ratio: 16/9;
-    background: linear-gradient(135deg, var(--fct-primary), color-mix(in srgb, var(--fct-primary) 40%, var(--fct-accent)));
-    color: var(--fct-onprimary);
-}
-.fct-slide--locked .fct-slide__cover {
-    background: var(--fct-surface2);
-    color: var(--fct-muted);
-}
-
-.fct-slide__num {
-    font-size: 3rem;
-    font-weight: 800;
-    line-height: 1;
 }
 
 .fct-slide__body {
@@ -872,16 +877,16 @@
     content: "";
     position: absolute;
     inset: 50% auto auto 50%;
-    inline-size: 0.75rem;
-    block-size: 0.75rem;
-    border-radius: 50%;
+    inline-size: 0.5rem;
+    block-size: 0.5rem;
+    border-radius: 999px;
     background: var(--fct-border);
     transform: translate(-50%, -50%);
-    transition: transform var(--fct-dur) var(--fct-ease), background var(--fct-dur) var(--fct-ease);
+    transition: inline-size var(--fct-dur) var(--fct-ease), background var(--fct-dur) var(--fct-ease);
 }
 .fct-carousel__dot[aria-current=true]::before {
     background: var(--fct-primary);
-    transform: translate(-50%, -50%) scale(1.4);
+    inline-size: 1.5rem;
 }
 
 @container fct-main (min-width: 48rem) {
@@ -898,41 +903,69 @@
     .fct-tiles--bento .fct-tile {
         grid-column: span 2;
     }
+    .fct-tiles--bento .fct-tile__cover {
+        aspect-ratio: 16/7;
+    }
     .fct-tiles--bento .fct-tile:nth-child(5n+1) {
         grid-column: span 2;
         grid-row: span 2;
     }
     .fct-tiles--bento .fct-tile:nth-child(5n+1) .fct-tile__cover {
-        aspect-ratio: 16/11;
+        flex: 1 1 14rem;
+        aspect-ratio: auto;
+    }
+    .fct-tiles--bento .fct-tile:nth-child(5n+1) .fct-tile__body {
+        flex: none;
+        padding: var(--fct-space-4);
+    }
+    .fct-tiles--bento .fct-tile:nth-child(5n+1) .fct-item__title {
+        font-size: 1.5rem;
+    }
+    .fct-tiles--bento .fct-tile:nth-child(5n+1) .fct-item__summary {
+        display: block;
     }
     .fct-tiles--bento .fct-tile:nth-child(5n+4),
     .fct-tiles--bento .fct-tile:nth-child(5n) {
         grid-column: span 1;
     }
+    .fct-tiles--bento .fct-tile:nth-child(5n+4) .fct-tile__cover,
+    .fct-tiles--bento .fct-tile:nth-child(5n) .fct-tile__cover {
+        aspect-ratio: 16/10;
+    }
 }
 .fct-list {
-    display: grid;
-    gap: var(--fct-space-2);
     margin: 0;
     padding: 0;
     list-style: none;
+    border-radius: var(--fct-radius);
+    background: var(--fct-surface);
+    box-shadow: var(--fct-shadow-1);
+    overflow: hidden;
 }
 
 .fct-row {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: center;
-    gap: var(--fct-space-2) var(--fct-space-3);
-    min-block-size: 3.5rem;
-    padding: var(--fct-space-2) var(--fct-space-3);
-    border-radius: var(--fct-radius);
-    background: var(--fct-surface);
-    box-shadow: var(--fct-shadow-1);
+    gap: var(--fct-space-1) var(--fct-space-3);
+    min-block-size: 4rem;
+    padding: var(--fct-space-3);
+    transition: background var(--fct-dur) var(--fct-ease);
+}
+.fct-row + .fct-row {
+    border-block-start: 1px solid var(--fct-line);
+}
+.fct-row:hover {
+    background: color-mix(in srgb, var(--fct-primary) 5%, var(--fct-surface));
+}
+.fct-row:focus-within {
+    outline-offset: -3px;
 }
 .fct-row--current {
-    box-shadow: 0 0 0 2px var(--fct-primary), var(--fct-shadow-1);
+    box-shadow: inset 0 0 0 2px var(--fct-primary);
 }
-.fct-row--locked {
+.fct-row--locked,
+.fct-row--locked:hover {
     background: var(--fct-surface2);
 }
 .fct-row .fct-state {
@@ -945,9 +978,9 @@
     inline-size: 2.25rem;
     block-size: 2.25rem;
     border-radius: 50%;
-    background: var(--fct-primary);
-    color: var(--fct-onprimary);
-    font-weight: 800;
+    background: color-mix(in srgb, var(--fct-primary) 12%, var(--fct-surface));
+    color: var(--fct-text);
+    font-weight: 700;
 }
 
 .fct-row__main {
@@ -973,6 +1006,40 @@
     overflow: hidden;
 }
 
+.fct-tile__cover,
+.fct-card__cover,
+.fct-slide__cover,
+.fct-sechead__cover {
+    --fct-glow: color-mix(in srgb, var(--fct-cover-b, var(--fct-accent)) 45%, var(--fct-surface));
+    --fct-from: color-mix(in srgb, var(--fct-cover-a, var(--fct-primary)) 30%, var(--fct-surface));
+    --fct-to: color-mix(in srgb, var(--fct-cover-a, var(--fct-primary)) 12%, var(--fct-surface));
+    background: radial-gradient(75% 130% at 100% 0%, var(--fct-glow), transparent 70%), linear-gradient(135deg, var(--fct-from), var(--fct-to));
+    color: var(--fct-text);
+}
+
+.fct-item:nth-child(3n+2) {
+    --fct-cover-a: var(--fct-accent);
+    --fct-cover-b: var(--fct-primary);
+}
+
+.fct-item:nth-child(3n) {
+    --fct-cover-a: color-mix(in srgb, var(--fct-primary) 50%, var(--fct-accent));
+    --fct-cover-b: var(--fct-primary);
+}
+
+.fct-item:is(.fct-tile--locked, .fct-card--locked, .fct-slide--locked) :is(.fct-tile__cover, .fct-card__cover, .fct-slide__cover) {
+    background: color-mix(in srgb, var(--fct-border) 16%, var(--fct-surface));
+    color: var(--fct-muted);
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .fct-item .fct-cover__img {
+        transition: transform 0.5s var(--fct-ease);
+    }
+    .fct-item:hover .fct-cover__img {
+        transform: scale(1.04);
+    }
+}
 .fct-cover__img {
     position: absolute;
     inset: 0;
@@ -982,8 +1049,9 @@
 }
 
 .fct-cover__num {
-    font-size: 2rem;
-    font-weight: 800;
+    font-size: 2.5rem;
+    font-weight: 700;
+    letter-spacing: -0.03em;
     line-height: 1;
 }
 
@@ -1207,7 +1275,7 @@
     flex: 0 0 auto;
     align-items: center;
     justify-content: center;
-    background: var(--fct-surface2);
+    background: var(--fct-surface);
     color: var(--fct-text);
     box-shadow: inset 0 0 0 1px var(--fct-border);
 }
@@ -1215,7 +1283,7 @@
 .fct-btn--secondary:focus-visible {
     color: var(--fct-text);
     text-decoration: none;
-    background: var(--fct-surface);
+    background: var(--fct-surface2);
 }
 .fct-btn--secondary:focus-visible {
     outline: 3px solid var(--fct-text);
@@ -1397,6 +1465,23 @@
     background: var(--fct-surface2);
     color: var(--fct-text);
 }
+.fct-root--section .activity-item .btn {
+    border-radius: 999px;
+    background: var(--fct-surface);
+}
+.fct-root--section .activity-item .btn-subtle-success {
+    border-color: transparent;
+    background: color-mix(in srgb, var(--fct-success) 5%, var(--fct-surface));
+    color: var(--fct-success);
+}
+
+@media (max-width: 35.99rem) {
+    .fct-root--section .activity-grid:not(:has(.fct-catbadge)) .activity-completion:has(.btn-subtle-success) {
+        grid-area: actions;
+        inline-size: auto;
+        margin-block-start: 0;
+    }
+}
 .fct-root--section .activity-item .activity-afterlink {
     border-color: color-mix(in srgb, var(--fct-border) 35%, transparent);
 }
@@ -1475,8 +1560,6 @@
     display: grid;
     place-items: center;
     block-size: 4rem;
-    background: linear-gradient(135deg, var(--fct-primary), color-mix(in srgb, var(--fct-primary) 40%, var(--fct-accent)));
-    color: var(--fct-onprimary);
     overflow: hidden;
 }
 
@@ -1872,11 +1955,18 @@
     max-inline-size: calc(100% - 20px - var(--fct-space-2));
 }
 
-@container fct-main (max-width: 30rem) {
-    .fct-hero__actions .fct-btn--secondary {
-        flex: 1 1 auto;
-    }
+.fct-hero__report {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    min-block-size: var(--fct-touch);
+    color: var(--fct-primary);
+    font-weight: 600;
 }
+.fct-hero__report i {
+    font-size: 0.75em;
+}
+
 .fct-notice {
     display: flex;
     gap: var(--fct-space-2);
@@ -1912,6 +2002,7 @@
     .fct-reportpage .fct-report__link {
         display: none;
     }
+    .fct-hero__report,
     .fct-sechead__report {
         display: none;
     }

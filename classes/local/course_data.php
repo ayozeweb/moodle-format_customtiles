@@ -399,6 +399,31 @@ class course_data {
     }
 
     /**
+     * Whether an exported section is the general one with nothing to show (Moodle always creates it).
+     *
+     * @param array $item
+     * @return bool
+     */
+    private static function is_empty_general(array $item): bool {
+        return $item['num'] === 0 && !$item['activities'] && !$item['hasunits'] && !$item['hascover']
+            && $item['summary'] === '' && (string)($item['subtitle'] ?? '') === '';
+    }
+
+    /**
+     * Sections to draw on the course page: all of them except an empty general section.
+     *
+     * @return array[]
+     */
+    public function get_listed_sections(): array {
+        $sections = array_values(array_filter($this->get_sections(), fn($s) => !self::is_empty_general($s)));
+        foreach ($sections as $index => $section) {
+            $sections[$index]['position'] = $index + 1;
+            $sections[$index]['eager'] = $index < 4;
+        }
+        return $sections;
+    }
+
+    /**
      * One section or unit by id, with what is needed to move around it.
      *
      * @param int $sectionid
@@ -406,7 +431,7 @@ class course_data {
      */
     public function get_section_view(int $sectionid): ?array {
         $sections = $this->get_sections();
-        $open = array_values(array_filter($sections, fn($s) => !$s['locked']));
+        $open = array_values(array_filter($sections, fn($s) => !$s['locked'] && !self::is_empty_general($s)));
         foreach ($sections as $section) {
             if ($section['id'] === $sectionid) {
                 $index = array_search($sectionid, array_column($open, 'id'));
@@ -601,7 +626,8 @@ class course_data {
             'name' => $cm->get_formatted_name(),
             'cmid' => (int)$cm->id,
             'iscomplete' => $iscomplete,
-            'isfirst' => !$last,
+            // Somebody who already completed something continues, even without a remembered activity.
+            'isfirst' => !$last && !$progress['done'],
         ];
     }
 

@@ -81,7 +81,8 @@ final class format_customtiles_test extends \advanced_testcase {
         $this->assertTrue($data->variants[0]['iscards']);
         $this->assertTrue($data->variants[1]['iscarousel']);
         $this->assertTrue($data->hascarousel);
-        $this->assertSame(3, $data->tilecount);
+        // The general section is empty, so only the two sections are drawn.
+        $this->assertSame(2, $data->tilecount);
     }
 
     /**
@@ -96,7 +97,7 @@ final class format_customtiles_test extends \advanced_testcase {
         $this->assertTrue(xmldb_format_customtiles_upgrade(2026110400));
         $this->assertTrue($DB->get_manager()->table_exists('format_customtiles_cat'));
         $this->assertTrue($DB->get_manager()->table_exists('format_customtiles_cmcat'));
-        $this->assertEquals(2026122402, get_config('format_customtiles', 'version'));
+        $this->assertEquals(2026122403, get_config('format_customtiles', 'version'));
     }
 
     /**
