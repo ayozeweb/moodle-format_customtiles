@@ -65,9 +65,10 @@
         {{> format_customtiles/local/ctxbar }}
     {{/hasctx}}
     {{#sechead}}
-        <div class="fct-main">
+        <div class="fct-main" data-region="fct-sechead" data-contextid="{{contextid}}" data-sectionid="{{id}}">
             {{> format_customtiles/local/section_header }}
         </div>
+        <p class="accesshide" role="status" data-region="fct-secstatus"></p>
     {{/sechead}}
     {{#hastrackingnotice}}
         {{#trackingnotice}}
@@ -155,6 +156,11 @@
         require(['format_customtiles/mapsheet'], function(mapsheet) {
             mapsheet.init();
         });
+        {{#sechead}}
+        require(['format_customtiles/sectionprogress'], function(sectionprogress) {
+            sectionprogress.init();
+        });
+        {{/sechead}}
         {{#hassecnav}}
         require(['format_customtiles/swipenav'], function(swipenav) {
             swipenav.init();

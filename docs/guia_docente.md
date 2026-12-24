@@ -36,7 +36,8 @@ y configura la finalización de las actividades.
   o a la siguiente pendiente (Anexo IV: reanudar en el punto donde se dejó).
 - **Secciones** con portada, número, progreso y **estado** con icono y texto (nunca solo color): sin empezar,
   en curso, completada, bloqueada (con el motivo de la restricción), oculta y **nueva** (añadida desde la visita
-  anterior del alumno).
+  anterior del alumno). Las que no tienen nada que completar no muestran estado. Se numeran según lo que ve cada
+  persona: si ocultas una sección, el alumnado ve las siguientes con un número menos que tú.
 - **Página de sección**: cabecera de la sección, barra «Sección 2 de 6» con vuelta atrás y mapa, actividades y
   navegación anterior/siguiente (también deslizando el dedo).
 - **Mapa del curso**: estructura completa con el estado de cada sección y actividad, a un toque desde la cabecera

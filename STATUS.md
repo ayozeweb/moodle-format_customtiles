@@ -45,7 +45,11 @@ Plan de mejora: fases 0, 1, 2, 4, 5, 6 y 7 hechas (0.8.0; la app verificada en e
 
 - **Plan de mejora, Fase 3b, carencias de prioridad 1 y 3 (0.9.0, versión `2026122403`)**: informe «Mi progreso» imprimible (curso, sección o unidad), aviso al docente cuando falta el seguimiento de finalización, API y servicios web de estructura y progreso con capacidad propia (`docs/api.md`), actividades restringidas en el mapa y nombre del curso en su título. Corregido un error fatal en la portada con secciones bloqueadas por varias condiciones. 95 tests PHPUnit en local (PostgreSQL 16).
 
+- **0.9.0 — arreglos de la revisión de usabilidad (24-12-2026)**: progreso de la cabecera de sección al marcar una actividad sin recargar (fragmento `sectionheader`), secciones bloqueadas que ya no dicen estar vacías, sin estado donde no hay nada que completar, numeración única, botón «Continuar» libre del botón del índice en móvil, validación y selector del color de acento, aviso de los colores automáticos, vista previa con el degradado del tema, carrusel que abre donde va el alumno y unidades bajo su módulo al asignar categorías. Comprobado con Playwright a 360 y 1280 px. Pendiente de la revisión: portada y mapa más cortos en móvil, confirmar antes de descartar cambios de aspecto, orden de sus campos y asignar categorías por sección.
+
 ## Decisiones
+- **Numeración según lo que ve cada persona**: el alumnado no ve huecos por las secciones ocultas. A cambio, el docente (que las ve) puede tener otro número para la misma sección; al hablar con el alumnado conviene usar el nombre.
+- **La duración del curso no incluye las secciones bloqueadas**: cuentan en el total de secciones, pero no se adelanta nada de su contenido.
 - **«General» vacía no se pinta** en la portada ni cuenta como sección anterior; sigue en el índice del core, en el mapa y en edición.
 - **Portadas suaves por defecto**: los degradados intensos quedan para las secciones con color propio, que es una elección del docente.
 - **Sin librerías ni tipografías nuevas**: el cambio es CSS sobre los tokens existentes, así que los temas del administrador lo heredan.

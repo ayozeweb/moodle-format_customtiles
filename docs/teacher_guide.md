@@ -35,7 +35,8 @@ conditions on the activities.
   a progress ring and **"Continue where you left off"**, which opens the last activity visited or the next one to do.
 - **Sections** with cover, number, progress and a **state** with icon and text (never colour alone): not started,
   in progress, completed, locked (with the reason of the restriction), hidden and **new** (added since the
-  student's previous visit).
+  student's previous visit). Those with nothing to complete show no state. They are numbered as each person sees the
+  course: if you hide a section, students see the next ones with one number less than you do.
 - **Section page**: section header, a "Section 2 of 6" bar with a back link and the map, the activities, and
   previous/next navigation (also by swiping).
 - **Course map**: the whole structure with the state of every section and activity, one tap away from the header

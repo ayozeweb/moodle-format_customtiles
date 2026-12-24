@@ -22,6 +22,7 @@
  */
 
 import {getString} from 'core/str';
+import {attach as attachPickers} from 'format_customtiles/colourpicker';
 import {normalise, contrast, mix, readableOn} from 'format_customtiles/local/colour';
 
 /**
@@ -42,30 +43,7 @@ const setup = (root) => {
     const image = region('coverimg');
     const mark = region('focusmark');
 
-    // A native colour picker next to each colour field, kept in sync with the text.
-    form.querySelectorAll('[data-fct-colour]').forEach((input) => {
-        if (input.nextElementSibling && input.nextElementSibling.dataset.fctPicker) {
-            return;
-        }
-        const picker = document.createElement('input');
-        picker.type = 'color';
-        picker.className = 'fct-colourpicker';
-        picker.dataset.fctPicker = '1';
-        const label = form.querySelector('label[for="' + input.id + '"]');
-        picker.setAttribute('aria-label', label ? label.textContent.trim() : input.name);
-        picker.value = normalise(input.value) || '#1d4ed8';
-        picker.addEventListener('input', () => {
-            input.value = picker.value;
-            input.dispatchEvent(new Event('input', {bubbles: true}));
-        });
-        input.addEventListener('input', () => {
-            const hex = normalise(input.value);
-            if (hex) {
-                picker.value = hex;
-            }
-        });
-        input.after(picker);
-    });
+    attachPickers(form);
 
     // Percentage typed in a field; the centre when it is empty (0 is the edge of the image, not "empty").
     const percentage = (name) => {

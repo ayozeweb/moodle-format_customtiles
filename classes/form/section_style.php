@@ -28,6 +28,7 @@ use context;
 use context_course;
 use core_form\dynamic_form;
 use format_customtiles\local\color;
+use format_customtiles\local\skin;
 use format_customtiles\local\section_style as style;
 use format_customtiles\local\text;
 use moodle_url;
@@ -120,6 +121,8 @@ class section_style extends dynamic_form {
         $format = \core_courseformat\base::instance($section->course);
         $look = style::export($section, (int)$section->course);
         $name = text::plain($format->get_section_name($section));
+        // Without the tokens of the course theme the cover would have no colours of its own to show.
+        $skin = skin::for_format($format);
 
         $mform->addElement('hidden', 'sectionid');
         $mform->setType('sectionid', PARAM_INT);
@@ -150,7 +153,8 @@ class section_style extends dynamic_form {
             \html_writer::tag('p', get_string('focushelp', 'format_customtiles'), ['class' => 'fct-sectionpreview__hint',
                 'data-region' => 'focushint', 'hidden' => empty($look['hascover']) ? 'hidden' : null]),
             'fct-root fct-sectionpreview',
-            ['data-region' => 'fct-sectionpreview', 'data-name' => $name]
+            ['data-region' => 'fct-sectionpreview', 'data-name' => $name, 'data-fct-skin' => $skin['skin'],
+                'style' => $skin['tokens']]
         );
         $mform->addElement('html', $preview);
 

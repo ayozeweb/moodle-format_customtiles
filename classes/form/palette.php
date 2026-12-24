@@ -180,6 +180,8 @@ class palette extends dynamic_form {
                 'ct_color2' => $series[$index]['color2'],
             ]);
         }
+        // The page is loaded again after saving, and shows this message.
+        \core\notification::success(get_string('palettedone', 'format_customtiles', count($targets)));
         return ['count' => count($targets)];
     }
 }

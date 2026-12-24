@@ -49,6 +49,8 @@ class course_data {
     public const STATE_COMPLETED = 'completed';
     /** @var string State: content added since the user's previous visit. */
     public const STATE_NEW = 'new';
+    /** @var string State: nothing in it is tracked, so there is no progress to talk about. */
+    public const STATE_NONE = 'none';
 
     /** @var array Progress row of a section without figures. */
     private const EMPTY_ROW = ['activities' => 0, 'tracked' => 0, 'done' => 0, 'new' => false, 'units' => []];
@@ -64,6 +66,7 @@ class course_data {
         self::STATE_INPROGRESS => 'fa-circle-half-stroke',
         self::STATE_COMPLETED => 'fa-circle-check',
         self::STATE_NEW => 'fa-star',
+        self::STATE_NONE => '',
     ];
 
     /** @var format_base */
@@ -361,12 +364,15 @@ class course_data {
         $progress = $this->get_progress();
         $out = [];
         $position = 0;
+        $number = 0;
         foreach ($this->modinfo->get_listed_section_info_all() as $num => $section) {
             if (!$this->format->is_section_visible($section)) {
                 continue;
             }
             $row = $progress['sections'][$num] ?? self::EMPTY_ROW;
             $item = $this->export_section($section, $row, ++$position);
+            // Numbered as the user sees the course, so the number matches "Section x of y" and the total.
+            $item['displaynum'] = (string)($num > 0 ? ++$number : 0);
             // The first row of a grid is on screen at once: its covers are not lazy.
             $item['eager'] = $position <= 4;
             $units = [];
@@ -479,20 +485,21 @@ class course_data {
         $item = [
             'id' => (int)$section->id,
             'num' => (int)$section->section,
-            // Number shown to the user: units are numbered inside their section ("5.2").
+            // Number shown to the user, set by get_sections(): units are numbered inside their section ("5.2").
             'displaynum' => (string)$section->section,
             'position' => $position,
             'name' => $this->format->get_section_name($section),
             'url' => $locked ? '' : $this->section_url($section),
             'state' => $state,
-            'statelabel' => get_string('state_' . $state, 'format_customtiles'),
+            'statelabel' => $state === self::STATE_NONE ? '' : get_string('state_' . $state, 'format_customtiles'),
             'stateicon' => self::STATE_ICONS[$state],
             'is' . $state => true,
             'locked' => $locked,
             'reason' => $locked ? self::reason($section, $this->course) : '',
             'summary' => $locked ? '' : $this->excerpt($section, $context),
             'activities' => $row['activities'],
-            'activitieslabel' => plural::activities((int)$row['activities']),
+            // The activities of a locked section are not visible: "0 activities" would be false.
+            'activitieslabel' => $locked ? '' : plural::activities((int)$row['activities']),
             'hasprogress' => $percent !== null,
             'done' => $row['done'],
             'tracked' => $row['tracked'],
@@ -557,7 +564,10 @@ class course_data {
         if ($row['done'] > 0) {
             return self::STATE_INPROGRESS;
         }
-        return $row['new'] ? self::STATE_NEW : self::STATE_PENDING;
+        if ($row['new']) {
+            return self::STATE_NEW;
+        }
+        return $row['tracked'] > 0 ? self::STATE_PENDING : self::STATE_NONE;
     }
 
     /**
@@ -632,6 +642,23 @@ class course_data {
     }
 
     /**
+     * Section where the carousel opens: the one that holds the activity of the continue button.
+     *
+     * @return int section id, 0 to open at the beginning
+     */
+    public function get_start_section(): int {
+        $target = $this->get_continue();
+        if (!$target || $target['isfirst'] || $target['iscomplete']) {
+            return 0;
+        }
+        $section = $this->modinfo->cms[$target['cmid']]->get_section_info();
+        if ($section->is_delegated()) {
+            $section = $section->get_component_instance()?->get_parent_section() ?? $section;
+        }
+        return (int)$section->id;
+    }
+
+    /**
      * Course-level figures for the "context pills".
      *
      * @return array ['sections', 'units', 'activities', 'minutes']
@@ -642,10 +669,14 @@ class course_data {
         $units = 0;
         $minutes = 0;
         foreach ($this->get_sections() as $section) {
-            if ($section['num'] === 0 || $section['locked']) {
+            if ($section['num'] === 0) {
                 continue;
             }
             $sections++;
+            if ($section['locked']) {
+                // It counts as a section, but nothing is said about what is inside.
+                continue;
+            }
             $units += count($section['units']);
             $minutes += (int)$section['minutes'];
         }

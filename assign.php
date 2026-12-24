@@ -58,8 +58,21 @@ if ($categories && data_submitted() && confirm_sesskey()) {
     redirect($url, get_string('categorysavedall', 'format_customtiles'), null, notification::NOTIFY_SUCCESS);
 }
 
+// In page order: each unit goes right after the section that contains it, with the name of both.
+$listed = [];
+foreach ($modinfo->get_listed_section_info_all() as $num => $section) {
+    $name = get_section_name($course, $section);
+    $listed[] = [$section->section, $name];
+    foreach ($modinfo->sections[$num] ?? [] as $cmid) {
+        $unit = $modinfo->cms[$cmid]->get_delegated_section_info();
+        if ($unit) {
+            $listed[] = [$unit->section, $name . ' › ' . get_section_name($course, $unit)];
+        }
+    }
+}
+
 $sections = [];
-foreach ($modinfo->get_section_info_all() as $num => $section) {
+foreach ($listed as [$num, $sectionname]) {
     $activities = [];
     foreach ($modinfo->sections[$num] ?? [] as $cmid) {
         $cm = $modinfo->cms[$cmid];
@@ -78,7 +91,7 @@ foreach ($modinfo->get_section_info_all() as $num => $section) {
         $activities[] = ['id' => (int)$cmid, 'name' => $cm->get_formatted_name(), 'options' => $options];
     }
     if ($activities) {
-        $sections[] = ['name' => get_section_name($course, $section), 'activities' => $activities];
+        $sections[] = ['name' => $sectionname, 'activities' => $activities];
     }
 }
 

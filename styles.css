@@ -293,6 +293,11 @@
     grid-row: 1/span 2;
 }
 
+@media (max-width: 767.98px) {
+    body:has(.drawer-left-toggle) .fct-hero__actions .fct-btn--primary {
+        margin-inline-start: 1.75rem;
+    }
+}
 .fct-hero__map {
     gap: 0.5rem;
     min-inline-size: 3.5rem;
@@ -391,6 +396,10 @@
     gap: var(--fct-space-2);
     padding: var(--fct-space-3);
     min-inline-size: 0;
+}
+
+.fct-item__meta:empty {
+    display: none;
 }
 
 .fct-item__title {

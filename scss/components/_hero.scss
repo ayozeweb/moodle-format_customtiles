@@ -201,6 +201,13 @@
   grid-row: 1 / span 2;
 }
 
+// On phones the theme floats the course index button over the start of the page: the main button starts after it.
+@media (max-width: 767.98px) {
+  body:has(.drawer-left-toggle) .fct-hero__actions .fct-btn--primary {
+    margin-inline-start: 1.75rem;
+  }
+}
+
 // On phones the course map is an icon next to the main button; its name stays for assistive technology.
 .fct-hero__map {
   gap: .5rem;

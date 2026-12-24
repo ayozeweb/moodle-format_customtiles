@@ -27,6 +27,7 @@ import Templates from 'core/templates';
 import {add as addToast} from 'core/toast';
 import {getString} from 'core/str';
 import {setUserPreference} from 'core_user/repository';
+import {attach as attachPickers} from 'format_customtiles/colourpicker';
 import {init as initPreview} from 'format_customtiles/sectionpreview';
 
 /**
@@ -128,6 +129,8 @@ export const init = () => {
         if (document.querySelector('[data-region="fct-sectionpreview"]:not([data-fct-ready])')) {
             initPreview();
         }
+        // The automatic colours form has a colour field but no preview.
+        document.querySelectorAll('.modal form').forEach(attachPickers);
     }).observe(document.body, {childList: true, subtree: true});
     document.addEventListener('click', (e) => {
         const view = e.target.closest('[data-action="fct-view"]');

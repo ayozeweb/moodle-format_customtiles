@@ -52,7 +52,7 @@
                 <h3 class="fct-map__sectiontitle">
                     {{#locked}}{{{name}}}{{/locked}}
                     {{^locked}}<a href="{{url}}">{{{name}}}</a>{{/locked}}
-                    <span class="fct-state fct-state--{{state}}"><i class="fa-solid {{stateicon}}" aria-hidden="true"></i> {{statelabel}}</span>
+                    {{#statelabel}}<span class="fct-state fct-state--{{state}}"><i class="fa-solid {{stateicon}}" aria-hidden="true"></i> {{statelabel}}</span>{{/statelabel}}
                 </h3>
                 {{#locked}}<div class="fct-item__reason">{{{reason}}}</div>{{/locked}}
                 {{#hasactivities}}
@@ -74,7 +74,7 @@
                                 <h4 class="fct-map__unittitle">
                                     {{#locked}}{{{name}}}{{/locked}}
                                     {{^locked}}<a href="{{url}}">{{{name}}}</a>{{/locked}}
-                                    <span class="fct-state fct-state--{{state}}"><i class="fa-solid {{stateicon}}" aria-hidden="true"></i> {{statelabel}}</span>
+                                    {{#statelabel}}<span class="fct-state fct-state--{{state}}"><i class="fa-solid {{stateicon}}" aria-hidden="true"></i> {{statelabel}}</span>{{/statelabel}}
                                 </h4>
                                 {{#hasactivities}}
                                     <ul class="fct-map__activities">

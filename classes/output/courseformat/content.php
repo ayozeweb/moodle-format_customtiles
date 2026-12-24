@@ -147,6 +147,7 @@ class content extends content_base {
                 $data->hastiles = !empty($data->tiles);
                 $data->emptycourse = empty($data->tiles);
                 $data->tilecount = count($data->tiles);
+                $data->startsection = $model->get_start_section();
                 $this->export_variants($data, $options);
             }
         }
@@ -177,11 +178,8 @@ class content extends content_base {
         if (!$view) {
             return;
         }
-        $data->sechead = $view['item'] + ['eager' => true, 'priority' => true];
-        if ($view['item']['hasprogress']) {
-            $data->sechead['reporturl'] = progress_report::url((int)$this->format->get_courseid(), $sectionid);
-        }
-        $data->emptysection = $view['item']['activities'] === 0 && !$view['item']['hasunits'];
+        $data->sechead = self::section_header($view['item'], (int)$this->format->get_courseid());
+        $data->emptysection = !$view['item']['locked'] && $view['item']['activities'] === 0 && !$view['item']['hasunits'];
         $previous = $view['previous'];
         $next = $view['next'];
         $data->secnav = [
@@ -198,6 +196,21 @@ class content extends content_base {
             $data->backurl = $view['parent']['url'];
             $data->backlabel = get_string('backto', 'format_customtiles', text::plain($view['parent']['name']));
         }
+    }
+
+    /**
+     * Template data of the header of a section page.
+     *
+     * @param array $item exported section or unit
+     * @param int $courseid
+     * @return array
+     */
+    public static function section_header(array $item, int $courseid): array {
+        $header = $item + ['eager' => true, 'priority' => true];
+        if ($item['hasprogress']) {
+            $header['reporturl'] = progress_report::url($courseid, $item['id']);
+        }
+        return $header;
     }
 
     /**

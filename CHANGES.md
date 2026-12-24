@@ -32,7 +32,20 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 - The title of the course map page includes the course name.
 - README and teacher guides no longer say that the format meets Annex IV on its own.
 
+- Sections are numbered as each person sees the course, so the number on a section, "Section x of y" and the total in the
+  header agree when some are hidden or locked. Locked sections count in the total.
+- Sections with nothing to complete show no state: they said "Not started" for ever.
+- The carousel opens at the section of the "Continue" button instead of at the first one.
+- Activity categories page: each unit is listed under its section, with the name of both.
+- Course settings: the accent colour has a colour picker, as the colours of the sections do.
+
 ### Fixed
+- Section page: the progress in the header changes when an activity is marked as done, without loading the page again.
+- A locked section said that it had no activities.
+- On phones the course index button of the theme covered the start of the "Continue" button.
+- An accent colour that is not a colour was dropped without a message; now the form shows an error.
+- Appearance form: the preview was blank for sections without an image or a colour.
+- Automatic colours: a message confirms how many sections changed.
 - The course page failed with an error when a section was locked by two or more conditions, and the reason of a condition on
   another activity showed internal tags instead of its name.
 - The main button said "Start the course" to students with completed activities but no remembered one.

@@ -36,7 +36,7 @@
     <div class="fct-tile__body">
         <h3 class="fct-item__title" data-region="name">{{{name}}}</h3>
         {{#subtitle}}<p class="fct-item__subtitle">{{subtitle}}</p>{{/subtitle}}
-        <p class="fct-item__meta">{{#hasunits}}{{unitslabel}} · {{/hasunits}}{{activitieslabel}}{{#timelabel}} · {{timelabel}}{{/timelabel}}</p>
+        <p class="fct-item__meta">{{#hasunits}}{{unitslabel}} · {{/hasunits}}{{activitieslabel}}{{#timelabel}}{{#activitieslabel}} · {{/activitieslabel}}{{timelabel}}{{/timelabel}}</p>
         {{^visible}}<p class="fct-state fct-state--hidden"><i class="fa-solid fa-eye-slash" aria-hidden="true"></i> {{#str}} state_hidden, format_customtiles {{/str}}</p>{{/visible}}
         <button type="button" class="fct-designtile__edit" data-action="fct-editstyle" data-sectionid="{{id}}">
             <i class="fa-solid fa-pen" aria-hidden="true"></i> {{#str}} editappearance, format_customtiles {{/str}}<span class="visually-hidden">: {{{name}}}</span>

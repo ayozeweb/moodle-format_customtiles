@@ -96,7 +96,7 @@
                 <li class="fct-report__section">
                     <h3 class="fct-report__sectiontitle">
                         <span>{{{name}}}</span>
-                        <span class="fct-state fct-state--{{state}}"><i class="fa-solid {{stateicon}}" aria-hidden="true"></i> {{statelabel}}</span>
+                        {{#statelabel}}<span class="fct-state fct-state--{{state}}"><i class="fa-solid {{stateicon}}" aria-hidden="true"></i> {{statelabel}}</span>{{/statelabel}}
                     </h3>
                     {{#locked}}<div class="fct-item__reason">{{{reason}}}</div>{{/locked}}
                     {{#hasprogress}}{{> format_customtiles/local/report_progress }}{{/hasprogress}}
@@ -108,7 +108,7 @@
                                 <li class="fct-report__unit">
                                     <h4 class="fct-report__unittitle">
                                         <span>{{{name}}}</span>
-                                        <span class="fct-state fct-state--{{state}}"><i class="fa-solid {{stateicon}}" aria-hidden="true"></i> {{statelabel}}</span>
+                                        {{#statelabel}}<span class="fct-state fct-state--{{state}}"><i class="fa-solid {{stateicon}}" aria-hidden="true"></i> {{statelabel}}</span>{{/statelabel}}
                                     </h4>
                                     {{#hasprogress}}{{> format_customtiles/local/report_progress }}{{/hasprogress}}
                                     {{#reporturl}}<a class="fct-report__link" href="{{reporturl}}" aria-label="{{reportlabel}}">{{#str}} followupreport, format_customtiles {{/str}}</a>{{/reporturl}}

@@ -35,9 +35,11 @@
     <ul class="fct-units" aria-label="{{unitslabel}}">
         {{#units}}
             <li class="fct-unit fct-unit--{{state}}">
-                <span class="fct-unit__state fct-state fct-state--{{state}}" title="{{statelabel}}">
-                    <i class="fa-solid {{stateicon}}" aria-hidden="true"></i>
-                    <span class="visually-hidden">{{statelabel}}</span>
+                <span class="fct-unit__state fct-state fct-state--{{state}}"{{#statelabel}} title="{{statelabel}}"{{/statelabel}}>
+                    {{#statelabel}}
+                        <i class="fa-solid {{stateicon}}" aria-hidden="true"></i>
+                        <span class="visually-hidden">{{statelabel}}</span>
+                    {{/statelabel}}
                 </span>
                 {{#locked}}<span class="fct-unit__name">{{{name}}}</span>{{/locked}}
                 {{^locked}}<a class="fct-unit__link" href="{{url}}">{{{name}}}</a>{{/locked}}

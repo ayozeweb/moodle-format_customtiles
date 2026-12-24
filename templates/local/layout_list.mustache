@@ -41,7 +41,7 @@
                     {{^locked}}<a class="fct-item__link" href="{{url}}">{{{name}}}</a>{{/locked}}
                 </h3>
                 {{#locked}}<div class="fct-item__reason">{{{reason}}}</div>{{/locked}}
-                <p class="fct-item__meta">{{#hasunits}}{{unitslabel}} · {{/hasunits}}{{activitieslabel}}{{#timelabel}} · {{timelabel}}{{/timelabel}}</p>
+                <p class="fct-item__meta">{{#hasunits}}{{unitslabel}} · {{/hasunits}}{{activitieslabel}}{{#timelabel}}{{#activitieslabel}} · {{/activitieslabel}}{{timelabel}}{{/timelabel}}</p>
                 {{#hasprogress}}
                     <div class="fct-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"
                          aria-valuenow="{{percent}}" aria-label="{{progresslabel}}">
@@ -49,7 +49,7 @@
                     </div>
                 {{/hasprogress}}
             </div>
-            <p class="fct-state fct-state--{{state}}"><i class="fa-solid {{stateicon}}" aria-hidden="true"></i> <span>{{statelabel}}</span></p>
+            {{#statelabel}}<p class="fct-state fct-state--{{state}}"><i class="fa-solid {{stateicon}}" aria-hidden="true"></i> <span>{{statelabel}}</span></p>{{/statelabel}}
         </li>
     {{/tiles}}
 </ol>

@@ -63,7 +63,7 @@
             <li class="fct-app-tile fct-app-tile--{{state}}">
                 {{^locked}}
                 <button type="button" class="fct-app-tile__button" (click)="fctOpen({{id}}, $event)"
-                        aria-label="{{name}}. {{statelabel}}{{#hasprogress}}. {{progresslabel}}{{/hasprogress}}">
+                        aria-label="{{name}}{{#statelabel}}. {{statelabel}}{{/statelabel}}{{#hasprogress}}. {{progresslabel}}{{/hasprogress}}">
                 {{/locked}}
                 {{#locked}}
                 <div class="fct-app-tile__button">
@@ -76,12 +76,12 @@
                     <span class="fct-app-tile__body">
                         <span class="fct-app-tile__name">{{name}}</span>
                         {{#subtitle}}<span class="fct-app-tile__subtitle">{{subtitle}}</span>{{/subtitle}}
-                        <span class="fct-app-tile__meta">{{activitieslabel}}{{#timelabel}} · {{timelabel}}{{/timelabel}}{{#unitslabel}} · {{unitslabel}}{{/unitslabel}}</span>
+                        <span class="fct-app-tile__meta">{{activitieslabel}}{{#timelabel}}{{#activitieslabel}} · {{/activitieslabel}}{{timelabel}}{{/timelabel}}{{#unitslabel}} · {{unitslabel}}{{/unitslabel}}</span>
                         {{#hasprogress}}
                         <span class="fct-app-progress__bar" aria-hidden="true"><span style="width: {{percent}}%"></span></span>
                         {{/hasprogress}}
                         <span class="fct-app-state">
-                            <ion-icon name="{{stateappicon}}" aria-hidden="true"></ion-icon> {{statelabel}}
+                            {{#statelabel}}<ion-icon name="{{stateappicon}}" aria-hidden="true"></ion-icon> {{statelabel}}{{/statelabel}}
                             {{#hasprogress}}<span class="fct-app-state__count">{{progresslabel}}</span>{{/hasprogress}}
                         </span>
                         {{#reasontext}}<span class="fct-app-tile__reason">{{reasontext}}</span>{{/reasontext}}
@@ -116,14 +116,14 @@
             <div class="fct-app-sechead__body">
                 <h2 class="fct-app-sechead__name">{{name}}</h2>
                 {{#subtitle}}<p class="fct-app-tile__subtitle">{{subtitle}}</p>{{/subtitle}}
-                <p class="fct-app-tile__meta">{{activitieslabel}}{{#timelabel}} · {{timelabel}}{{/timelabel}}</p>
+                <p class="fct-app-tile__meta">{{activitieslabel}}{{#timelabel}}{{#activitieslabel}} · {{/activitieslabel}}{{timelabel}}{{/timelabel}}</p>
                 {{#hasprogress}}
                 <div class="fct-app-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100"
                      aria-valuenow="{{percent}}" aria-label="{{progresslabel}}">
                     <div class="fct-app-progress__bar"><span style="width: {{percent}}%"></span></div>
                 </div>
                 {{/hasprogress}}
-                <p class="fct-app-state"><ion-icon name="{{stateappicon}}" aria-hidden="true"></ion-icon> {{statelabel}}
+                <p class="fct-app-state">{{#statelabel}}<ion-icon name="{{stateappicon}}" aria-hidden="true"></ion-icon> {{statelabel}}{{/statelabel}}
                     {{#hasprogress}}<span class="fct-app-state__count">{{progresslabel}}</span>{{/hasprogress}}</p>
             </div>
         </div>

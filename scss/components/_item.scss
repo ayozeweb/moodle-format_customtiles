@@ -31,6 +31,11 @@
   min-inline-size: 0;
 }
 
+// A locked section has no activity count to show.
+.fct-item__meta:empty {
+  display: none;
+}
+
 .fct-item__title {
   margin: 0;
   font-family: var(--fct-font-heading);

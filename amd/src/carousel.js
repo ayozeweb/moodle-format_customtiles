@@ -134,6 +134,11 @@ const setup = (root) => {
             e.preventDefault();
         }
     });
+    // Open where the student is. A track that is not on screen (the other layout of the course) has no width.
+    const start = slides.findIndex((slide) => root.dataset.start && slide.dataset.sectionId === root.dataset.start);
+    if (start > 0 && track.clientWidth > 0) {
+        track.scrollTo({left: slides[start].offsetLeft - track.offsetLeft, behavior: 'instant'});
+    }
     update();
 };
 

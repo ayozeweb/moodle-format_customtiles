@@ -41,6 +41,15 @@ Feature: Custom tiles course page
     And I should see "In progress" in the ".fct-tile:nth-child(1)" "css_element"
     And I should see "Continue where you left off" in the ".fct-hero" "css_element"
 
+  @javascript
+  Scenario: The progress of a section changes as soon as an activity is marked as done
+    Given I am on the "C1" "course" page logged in as "student1"
+    And I click on ".fct-tile:nth-child(1) .fct-item__link" "css_element"
+    And I should see "0 of 2 completed" in the ".fct-sechead" "css_element"
+    When I toggle the manual completion state of "Page A"
+    Then I should see "1 of 2 completed" in the ".fct-sechead" "css_element"
+    And I should see "In progress" in the ".fct-sechead" "css_element"
+
   Scenario: The course map lists every section and activity
     When I am on the "C1" "course" page logged in as "student1"
     And I follow "Course map"

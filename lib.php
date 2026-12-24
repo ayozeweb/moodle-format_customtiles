@@ -270,7 +270,7 @@ class format_customtiles extends core_courseformat\base {
                     'help' => 'basecolor',
                     'help_component' => 'format_customtiles',
                     'element_type' => 'text',
-                    'element_attributes' => [['maxlength' => 7, 'size' => 8, 'placeholder' => '#1d4ed8']],
+                    'element_attributes' => [['maxlength' => 7, 'size' => 8, 'placeholder' => '#1d4ed8', 'data-fct-colour' => '1']],
                 ],
                 'showherotitle' => [
                     'label' => new lang_string('showherotitle', 'format_customtiles'),
@@ -440,11 +440,14 @@ class format_customtiles extends core_courseformat\base {
      * @return array
      */
     public function create_edit_form_elements(&$mform, $forsection = false) {
-        global $COURSE;
+        global $COURSE, $PAGE;
         preview_choice::register();
         $elements = parent::create_edit_form_elements($mform, $forsection);
         if ($forsection) {
             $elements = array_merge($elements, $this->add_section_cover_elements($mform));
+        }
+        if (!$forsection) {
+            $PAGE->requires->js_call_amd('format_customtiles/colourpicker', 'init');
         }
         if (!$forsection && (empty($COURSE->id) || $COURSE->id == SITEID)) {
             $courseconfig = get_config('moodlecourse');
@@ -457,6 +460,23 @@ class format_customtiles extends core_courseformat\base {
     }
 
     /**
+     * An accent colour that is not a colour is reported instead of being dropped when saving.
+     *
+     * @param array $data
+     * @param array $files
+     * @param array $errors
+     * @return array
+     */
+    #[\Override]
+    public function edit_form_validation($data, $files, $errors) {
+        $colour = trim((string)($data['basecolor'] ?? ''));
+        if ($colour !== '' && \format_customtiles\local\color::normalise($colour) === null) {
+            return ['basecolor' => get_string('badcolor', 'format_customtiles')];
+        }
+        return [];
+    }
+
+    /**
      * Cover image element and live preview of the section tile.
      *
      * @param MoodleQuickForm $mform
@@ -464,6 +484,7 @@ class format_customtiles extends core_courseformat\base {
      */
     protected function add_section_cover_elements($mform): array {
         global $PAGE;
+        $skin = skin::for_format($this);
         $elements = [];
         $elements[] = $mform->addElement(
             'filemanager',
@@ -477,7 +498,8 @@ class format_customtiles extends core_courseformat\base {
             'static',
             'ct_preview',
             get_string('sectionpreview', 'format_customtiles'),
-            '<div class="fct-root fct-sectionpreview" data-region="fct-sectionpreview" aria-live="polite">' .
+            '<div class="fct-root fct-sectionpreview" data-region="fct-sectionpreview" aria-live="polite" ' .
+            'data-fct-skin="' . s($skin['skin']) . '" style="' . s($skin['tokens']) . '">' .
             '<div class="fct-tile fct-item"><div class="fct-tile__cover" data-region="cover" aria-hidden="true">' .
             '<i class="fa-solid fct-cover__icon" data-region="icon"></i></div>' .
             '<div class="fct-tile__body"><p class="fct-item__title" data-region="title"></p>' .
@@ -706,6 +728,34 @@ function format_customtiles_user_preferences(): array {
             'permissioncallback' => [core_user::class, 'is_current_user'],
         ],
     ];
+}
+
+/**
+ * Fragment: header of a section page with the progress of the current user, drawn again after an activity is completed.
+ *
+ * @param array $args 'context' (course context, set by the core), 'sectionid'
+ * @return string
+ */
+function format_customtiles_output_fragment_sectionheader(array $args): string {
+    global $PAGE;
+    $context = $args['context'];
+    if ($context->contextlevel != CONTEXT_COURSE) {
+        throw new coding_exception('A section header needs a course context');
+    }
+    // Access to the course was already checked by core_get_fragment; sections the user cannot see are not exported.
+    $format = course_get_format($context->instanceid);
+    if ($format->get_format() !== 'customtiles') {
+        return '';
+    }
+    $sectionid = clean_param($args['sectionid'] ?? 0, PARAM_INT);
+    $view = (new \format_customtiles\local\course_data($format))->get_section_view($sectionid);
+    if (!$view) {
+        return '';
+    }
+    return $PAGE->get_renderer('format_customtiles')->render_from_template(
+        'format_customtiles/local/section_header',
+        \format_customtiles\output\courseformat\content::section_header($view['item'], (int)$context->instanceid)
+    );
 }
 
 /**
