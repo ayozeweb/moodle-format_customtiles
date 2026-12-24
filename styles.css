@@ -1907,6 +1907,8 @@
 }
 
 .fct-choice__radio {
+    position: relative;
+    z-index: 1;
     flex: none;
     inline-size: 1.25rem;
     block-size: 1.25rem;
