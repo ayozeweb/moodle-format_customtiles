@@ -35,9 +35,8 @@ Feature: Personalise the sections of a Custom tiles course
 
   Scenario: A colour without enough contrast is accepted and corrected on the course page
     Given I am on the "C1" "course editing" page logged in as "teacher1"
-    When I set the following fields to these values:
-      | Visual theme  | Light   |
-      | Accent colour | #ffff00 |
+    When I set the field "Light" to "1"
+    And I set the field "Accent colour" to "#ffff00"
     And I press "Save and display"
     Then I should see "The colour was adjusted to reach AA contrast."
 

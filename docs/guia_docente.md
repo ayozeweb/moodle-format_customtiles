@@ -14,9 +14,9 @@ para el empleo (SEPE/SCE, Orden TMS/369/2019, Anexo IV).
 
 | Ajuste | Para qué sirve |
 |---|---|
-| **Diseño del curso** | Cómo se muestran las secciones: Tiles (mosaico), Tarjetas grandes, Itinerario, Carrusel, Bento o Lista compacta. |
+| **Diseño del curso** | Cómo se muestran las secciones: Tiles (mosaico), Tarjetas grandes, Itinerario, Carrusel, Bento o Lista compacta. Se elige en una tarjeta con su dibujo. |
 | **Diseño en móvil** | Otro diseño solo para pantallas pequeñas (por ejemplo, Tarjetas en ordenador y Carrusel en móvil). |
-| **Tema visual** | Claro, Oscuro, Corporativo, Vibrante, Minimal, Alto contraste o los que añada la administración. Todos cumplen el contraste WCAG AA. Si el sitio tiene activado el modo oscuro y el alumno lo elige, «Claro» se ve como «Oscuro». |
+| **Tema visual** | Se elige en una tarjeta que muestra sus colores, esquinas y letra: Claro, Oscuro, Corporativo, Vibrante, Minimal, Alto contraste o los que añada la administración. Todos cumplen el contraste WCAG AA. Si el sitio tiene activado el modo oscuro y el alumno lo elige, «Claro» se ve como «Oscuro». |
 | **Color de acento** | Opcional. El formato genera a partir de él una paleta legible; si el color no tiene contraste suficiente, lo ajusta. |
 | **Mostrar franja institucional** | Logotipos (entidades financiadoras…) que sube la administración, al pie del curso. |
 | **Repetir el nombre del curso en la cabecera** | Solo si tu tema no muestra ya el nombre del curso como título. |

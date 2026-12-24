@@ -1,7 +1,7 @@
 # STATUS
 
 ## Hito actual
-Plan de mejora: fases 0, 1, 2, 4, 5, 6 y 7 hechas (0.8.0; la app verificada en el navegador), más la jerarquía módulo → unidad. Queda la 3 (Anexo IV).
+Plan de mejora: fases 0, 1, 2, 4, 5, 6 y 7 hechas (0.8.0; la app verificada en el navegador), más la jerarquía módulo → unidad. La 0.9.0 (en revisión) añade el selector de diseño y tema con miniaturas. Queda la 3 (Anexo IV).
 
 ## Hecho
 - Plugin `format_customtiles` 0.1.0 ALPHA (Moodle 5.3, `requires 2026100200`), instala sin errores.
@@ -39,7 +39,13 @@ Plan de mejora: fases 0, 1, 2, 4, 5, 6 y 7 hechas (0.8.0; la app verificada en e
 
 - **Revisión previa a publicar la 0.8.0 (24-12-2026, versión `2026122400`)**: fallos reproducidos con tests y corregidos: la portada se perdía al duplicar una sección, sus archivos quedaban huérfanos al borrarla, el progreso seguía mostrando cifras antiguas hasta 15 minutos tras reiniciar el curso, los nombres con «&» salían como «&amp;amp;» (línea de contexto, insignias, leyenda, páginas de categorías y app), el título del formulario de aspecto interpretaba el nombre de la sección como HTML y el punto focal 0 se previsualizaba como 50. 74 tests PHPUnit.
 
+- **Plan de mejora, Fase 2 (0.9.0) — selector de diseño y tema con miniaturas**: en los ajustes del curso, tarjetas con miniatura, nombre y descripción en lugar de dos desplegables (`classes/form/preview_choice.php`, `templates/local/preview_choice.mustache`, `layout_thumb`, `skin_thumb`, `scss/components/_choice.scss`). Incluye los temas del administrador. 6 tests PHPUnit nuevos (80 en total) y 2 escenarios Behat. Comprobado con Playwright a 360, 768 y 1280 px: sin scroll horizontal, tarjetas de 151 px o más, flechas y tabulador, nombre y descripción de cada opción en el árbol de accesibilidad y axe sin violaciones en el bloque «Formato de curso». Falta probarlo con un lector de pantalla real.
+
 ## Decisiones
+- **Selector con botones de radio nativos y sin JavaScript**: el teclado y el lector de pantalla los resuelve el navegador, y el valor enviado es el mismo que el del desplegable, así que no cambia nada en base de datos ni en copias de seguridad.
+- **El elemento del selector se presenta como «static» ante el core**: Moodle solo busca plantillas de elementos en `core_form`; así se reutiliza su envoltorio (etiqueta y ayuda) sin sobrescribir el renderer.
+- **«Diseño en móvil» sigue siendo un desplegable**: el plan pedía sustituir dos; un tercer juego de tarjetas alargaría mucho el formulario en el móvil, y sus opciones ya se ven dibujadas justo encima.
+- **Las miniaturas de tema no reflejan el color de acento del curso**: muestran el tema tal como es; el color se aplica al guardar.
 - **Misma 0.8.0, `$plugin->version` nueva**: la 0.8.0 no se había etiquetado; se sube solo el número interno para que quien instaló la rama reciba los observadores nuevos.
 - **Reinicio de curso**: se vacía toda la caché de progreso (las claves son usuario_curso y el core no emite un evento por usuario); el core hace lo mismo con la suya.
 - **Nombres formateados**: `format_string()` devuelve HTML; si van a un atributo o a `{{ }}` se pasan antes por `local\text::plain()`.
@@ -57,7 +63,7 @@ Plan de mejora: fases 0, 1, 2, 4, 5, 6 y 7 hechas (0.8.0; la app verificada en e
 - **La vista de diseño no reemplaza a la de estructura**: mover, añadir y borrar siguen en la lista del core (estado reactivo y arrastrar y soltar intactos). La elección se guarda como preferencia de usuario.
 - **En la vista de diseño no se exporta la lista del core**: exportarla registraba JavaScript de desplegables que no se pintan (errores en consola).
 - **Formularios dinámicos**: el JavaScript añadido al definirlos no llega al navegador, así que la vista previa del modal se inicializa desde `designer.js` con un observador.
-- **Pendiente de la Fase 2**: selector de layout y tema con miniaturas en los ajustes del curso, plantillas de curso y buscador de iconos. En el modal, axe señala dos cosas del core: la lista vacía del selector múltiple y los botones pequeños del gestor de archivos.
+- **Pendiente de la Fase 2**: plantillas de curso y buscador de iconos. En el modal, axe señala dos cosas del core: la lista vacía del selector múltiple y los botones pequeños del gestor de archivos.
 - **Error que había**: el progreso de una sección ignoraba lo que hubiera dentro de sus subsecciones (en el curso de prueba, 3 de 10 actividades), y «Continuar» mandaba esas actividades al final del curso. Corregido al agregar en el orden de la página.
 - **Tiempo estimado**: si la sección tiene tiempo propio, manda; si no, es la suma de sus unidades.
 - **Nombre neutro «unidad»** en la interfaz (no «UF»), porque el formato no es solo para SEPE; el nombre real lo pone el docente en cada subsección.
