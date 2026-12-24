@@ -43,9 +43,12 @@ Plan de mejora: fases 0, 1, 2, 4, 5, 6 y 7 hechas (0.8.0; la app verificada en e
 
 - **0.9.0 — revisión visual con criterios actuales**: capturados todos los diseños con un curso realista y retocados cabecera, tarjetas, itinerario, carrusel, bento, lista y página de sección (detalle en `CHANGES.md`). En la portada de prueba a 360 px las secciones empiezan unos 160 px más arriba (693 px frente a 855). axe sin violaciones y sin scroll horizontal en los 6 diseños y los 6 temas a 360, 768 y 1280 px. Un test nuevo comprueba el contraste del texto sobre los tintes en todos los temas.
 
-- **Plan de mejora, Fase 3b, carencias de prioridad 1 y 3 (0.9.0, versión `2026122403`)**: informe «Mi progreso» imprimible (curso, sección o unidad), aviso al docente cuando falta el seguimiento de finalización, API y servicios web de estructura y progreso con capacidad propia (`docs/api.md`), actividades restringidas en el mapa y nombre del curso en su título. Corregido un error fatal en la portada con secciones bloqueadas por varias condiciones. 95 tests PHPUnit en local (PostgreSQL 16).
+- **Plan de mejora, Fase 3b, carencias de prioridad 1 y 3 (0.9.0, versión `2026122403`)**: informe «Mi progreso» imprimible (curso, sección o unidad), aviso al docente cuando falta el seguimiento de finalización, API y servicios web de estructura y progreso con capacidad propia (`docs/api.md`), actividades restringidas en el mapa y nombre del curso en su título. Corregido un error fatal en la portada con secciones bloqueadas por varias condiciones. 97 tests PHPUnit en local (PostgreSQL 16).
+
+- **0.9.0 — correcciones tras la revisión de seguridad (24-12-2026)**: escapado de la arroba en la plantilla de la app, «Continuar» y el progreso se recalculan si el alumno pierde el acceso a una actividad, y las secciones bloqueadas solo muestran nombre y motivo. Con tests.
 
 ## Decisiones
+- **Caché de progreso**: al leerla se comprueba que el alumno sigue viendo cada actividad guardada (sin consultas a la base de datos); así no depende de observar cada evento que puede cambiar el acceso.
 - **«General» vacía no se pinta** en la portada ni cuenta como sección anterior; sigue en el índice del core, en el mapa y en edición.
 - **Portadas suaves por defecto**: los degradados intensos quedan para las secciones con color propio, que es una elección del docente.
 - **Sin librerías ni tipografías nuevas**: el cambio es CSS sobre los tokens existentes, así que los temas del administrador lo heredan.

@@ -48,6 +48,8 @@ que **escapar las llaves como entidades HTML (`&#123;`) no protege**: Angular de
 buscar expresiones. El escapado final (`mobile::escape()`) sustituye cada llave por la expresión constante que
 documenta Angular (`{{ '{' }}`). Con nombres, subtítulos y resúmenes hostiles, el análisis de la plantilla no
 encuentra ninguna expresión que no sea esa constante, y una llave suelta tampoco rompe la plantilla.
+La arroba, que en Angular inicia un bloque, se escribe siempre como entidad (`&#64;`), que es lo que Angular
+documenta para mostrarla como texto.
 `tests/mobile_test.php` fija este comportamiento.
 
 ## 4. Verificación

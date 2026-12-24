@@ -39,6 +39,10 @@ Format based on [Keep a Changelog](https://keepachangelog.com/). Versions follow
 - The numbers of the learning path count the general section no more: they match the numbers of the other layouts.
 - A theme of the administrator whose id is made only of digits could not be chosen in the course settings.
 - When the stored theme or layout no longer exists, the settings show the default one, as the course page does.
+- Moodle app: texts with an at sign, such as an e-mail address in the course summary, are always shown as plain text.
+- "Continue" and the progress follow at once a change in what the student can open (a group left, for example),
+  instead of up to 15 minutes later.
+- Locked sections no longer show their subtitle and estimated time, only their name and the reason.
 
 ## [0.8.0] - 2026-12-24
 

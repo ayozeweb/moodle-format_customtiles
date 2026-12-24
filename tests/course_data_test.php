@@ -145,6 +145,10 @@ final class course_data_test extends \advanced_testcase {
         global $DB;
         $this->resetAfterTest();
         [$course, $user] = $this->setup_course();
+        $section = get_fast_modinfo($course)->get_section_info(2);
+        course_get_format($course)->update_section_format_options(
+            ['id' => $section->id, 'ct_subtitle' => 'Inside details', 'ct_minutes' => 77]
+        );
         $future = time() + YEARSECS;
         $restriction = json_encode(['op' => '&', 'c' => [['type' => 'date', 'd' => '>=', 't' => $future]], 'showc' => [true]]);
         $DB->set_field('course_sections', 'availability', $restriction, ['course' => $course->id, 'section' => 2]);
@@ -155,6 +159,37 @@ final class course_data_test extends \advanced_testcase {
         $this->assertTrue($sections[2]['locked']);
         $this->assertNotEmpty($sections[2]['reason']);
         $this->assertSame('', $sections[2]['url']);
+        // Nothing about what is inside.
+        $this->assertSame('', $sections[2]['subtitle']);
+        $this->assertSame(0, $sections[2]['minutes']);
+        $this->assertSame('', $sections[2]['timelabel']);
+    }
+
+    /**
+     * Losing access to an activity (here, leaving a group) counts at once, without waiting for the cache to expire.
+     */
+    public function test_access_lost_refreshes_cached_progress(): void {
+        global $DB;
+        $this->resetAfterTest();
+        [$course, $user, $cms] = $this->setup_course();
+        $group = $this->getDataGenerator()->create_group(['courseid' => $course->id]);
+        groups_add_member($group, $user);
+        $availability = json_encode(\core_availability\tree::get_root_json(
+            [\availability_group\condition::get_json($group->id)]
+        ));
+        $DB->set_field('course_modules', 'availability', $availability, ['id' => $cms[0]->cmid]);
+        rebuild_course_cache($course->id, true);
+        $this->setUser($user);
+        $data = new course_data(course_get_format($course->id));
+        $this->assertSame((int)$cms[0]->cmid, $data->get_continue()['cmid']);
+        $this->assertSame(4, $data->get_overall()['total']);
+
+        groups_remove_member($group, $user);
+        \core_courseformat\base::reset_course_cache($course->id);
+        get_fast_modinfo(0, 0, true);
+        $data = new course_data(course_get_format($course->id));
+        $this->assertSame((int)$cms[1]->cmid, $data->get_continue()['cmid']);
+        $this->assertSame(3, $data->get_overall()['total']);
     }
 
     /**

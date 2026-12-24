@@ -145,7 +145,8 @@ JS;
      * The app compiles the result as an Angular template, where "{{" starts an expression (and a lone "{"
      * is a syntax error). HTML entities do not help: Angular decodes them before looking for expressions.
      * So the escaping also turns every brace into the constant expression Angular documents for a literal
-     * brace, and text written by teachers (section names, summaries) can never become Angular code.
+     * brace. An at sign starts a block in Angular's template syntax, and there the entity is what Angular
+     * documents for a literal one. Text written by teachers (section names, summaries) is always plain text.
      *
      * @param string $name template name, without extension
      * @param array $data
@@ -160,7 +161,7 @@ JS;
     }
 
     /**
-     * Escape a value for the app template: HTML, and braces for Angular (see render()).
+     * Escape a value for the app template: HTML, and braces and at signs for Angular (see render()).
      *
      * @param mixed $value
      * @return string
@@ -168,7 +169,7 @@ JS;
     public static function escape($value): string {
         return strtr(
             htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'),
-            ['{' => "{{ '{' }}", '}' => "{{ '}' }}"]
+            ['{' => "{{ '{' }}", '}' => "{{ '}' }}", '@' => '&#64;']
         );
     }
 

@@ -91,8 +91,13 @@ class course_data {
         $this->course = $format->get_course();
         $this->userid = $userid ?? (int)$USER->id;
         // For another user (progress API), what counts is what that user can see, not the current one.
-        $this->modinfo = $this->userid === (int)$USER->id
-            ? $format->get_modinfo() : get_fast_modinfo($this->course, $this->userid);
+        if ($this->userid === (int)$USER->id) {
+            $this->modinfo = $format->get_modinfo();
+        } else {
+            // What the user can see is checked activity by activity: load all the contexts at once.
+            \context_helper::preload_course($this->course->id);
+            $this->modinfo = get_fast_modinfo($this->course, $this->userid);
+        }
     }
 
     /**
@@ -197,7 +202,7 @@ class course_data {
         $cache = \cache::make('format_customtiles', 'progress');
         $key = $this->userid . '_' . $this->course->id;
         $stored = $cache->get($key);
-        if (is_array($stored) && ($stored['rev'] ?? null) === (int)$this->course->cacherev) {
+        if (is_array($stored) && ($stored['rev'] ?? null) === (int)$this->course->cacherev && $this->can_open_all($stored['all'])) {
             return $this->progress = $stored;
         }
         $this->progress = $this->compute_progress();
@@ -216,8 +221,6 @@ class course_data {
         if ($this->userid === (int)$USER->id) {
             return null;
         }
-        // What the user can see is checked activity by activity: load all the contexts at once.
-        \context_helper::preload_course($this->course->id);
         return $DB->get_records_sql_menu(
             "SELECT cmc.coursemoduleid, cmc.completionstate
                FROM {course_modules_completion} cmc
@@ -225,6 +228,22 @@ class course_data {
               WHERE cm.course = :courseid AND cmc.userid = :userid",
             ['courseid' => $this->course->id, 'userid' => $this->userid]
         );
+    }
+
+    /**
+     * Whether the user can still open every activity of the cached figures. Access can change without a new
+     * course revision (a group left, a date reached), and then the figures have to be computed again.
+     *
+     * @param int[] $cmids
+     * @return bool
+     */
+    private function can_open_all(array $cmids): bool {
+        foreach ($cmids as $cmid) {
+            if (empty($this->modinfo->cms[$cmid]->uservisible)) {
+                return false;
+            }
+        }
+        return true;
     }
 
     /**
@@ -509,6 +528,10 @@ class course_data {
             'hasunits' => false,
         ] + section_style::export($section, (int)$this->course->id);
         if ($locked) {
+            // Only the name and the reason, as the core does: no details of what is inside.
+            $item['subtitle'] = '';
+            $item['minutes'] = 0;
+            $item['timelabel'] = '';
             $item['hascolor'] = false;
             $item['hascover'] = false;
         }
